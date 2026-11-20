@@ -1,24 +1,59 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Compare flight booking options with Omora Travels. Search domestic flights across India."><meta name="theme-color" content="#081a33"><title>Omora Travels — Compare flights, choose your deal</title><link rel="stylesheet" href="/styles.css"></head><body>
-<div id="contact" class="contact-popup">
-  <div class="contact-box">
-    <a href="#" class="close-contact">×</a>
-    <h2>Contact Us</h2>
-    <p>Get in touch with Omora Travels.</p>
-    <h4>Email Us</h4>
-    <p>travelsomora@gmail.com</p>
-    <h4>Our Location</h4>
-    <p>Devanahalli, Bengaluru, Karnataka, India</p>
-    <a class="contact-btn"
-       href="mailto:travelsomora@gmail.com">
-       Send an Enquiry
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <img src="/logo.jpeg" alt="Omora Travels"
+           style="height:65px;width:auto;">
+      <span style="margin-left:10px;">
+        OMORA TRAVELS
+        <small style="display:block;color:#a38440;font-size:10px;">
+          Your Journey, Our Priority
+        </small>
+      </span>
     </a>
-  </div>
-</div>
+
+    <nav>
+      <a href="/">Home</a>
+      <a href="#search">Search Flights</a>
+      <a href="#how">How It Works</a>
       <a href="#about">About Us</a>
-      <a class="contact-btn" href="#contact">Contact Us</a>
+
+      <button onclick="document.getElementById('contactDialog').showModal()"
+        style="background:#081a33;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;">
+        Contact Us
+      </button>
     </nav>
   </div>
 </header>
+
+<dialog id="contactDialog"
+  style="border:1px solid #ddd;border-radius:16px;padding:30px;width:420px;max-width:85%;box-shadow:0 15px 80px #0004;">
+
+  <button onclick="document.getElementById('contactDialog').close()"
+    style="float:right;border:0;background:none;font-size:24px;cursor:pointer;">
+    &times;
+  </button>
+
+  <h2>Contact Us</h2>
+  <p>Get in touch with Omora Travels.</p>
+  <hr>
+
+  <h4>Email Us</h4>
+  <p>
+    <a href="mailto:travelsomora@gmail.com">
+      travelsomora@gmail.com
+    </a>
+  </p>
+
+  <h4>Our Location</h4>
+  <p>Devanahalli, Bengaluru, Karnataka, India</p>
+
+  <a href="mailto:travelsomora@gmail.com"
+    style="display:inline-block;background:#081a33;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;">
+    Send an Enquiry
+  </a>
+</dialog>
 <main><section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">FLIGHT SEARCH · INDIA</div><h1>Compare flights.<br><em>Find your way.</em></h1><p>Discover flight options and compare booking providers in one place. Choose the offer that works best for your journey.</p><div class="hero-points"><span>✓ Compare provider offers</span><span>✓ Sort by lowest price</span><span>✓ Book with the provider</span></div></div>
 <div class="search-card" id="search"><div class="card-top"><div><b>Find your flight</b><small>Search domestic routes across India</small></div><span class="pill">✦ OMORA SEARCH</span></div><form id="searchForm"><div class="trip-toggle"><label><input type="radio" name="tripType" value="oneway" checked> One way</label><label><input type="radio" name="tripType" value="return"> Return</label></div><div class="fields"><label class="field"><span>FROM · AIRPORT CODE</span><input name="origin" value="BLR" maxlength="3" pattern="[A-Za-z]{3}" required><small>Bengaluru</small></label><label class="field"><span>TO · AIRPORT CODE</span><input name="destination" value="DEL" maxlength="3" pattern="[A-Za-z]{3}" required><small>New Delhi</small></label><label class="field"><span>DEPARTURE</span><input name="date" type="date" required></label><label class="field"><span>TRAVELLERS</span><select name="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div><button class="search-btn" type="submit">Search flights <span>→</span></button><div class="form-foot">No payment on Omora. Booking takes place with the selected provider.</div></form></div></div></section>
 <section class="results-section" id="resultsSection"><div class="wrap"><div class="results-head"><div><div class="eyebrow dark">FLIGHT COMPARISON</div><h2 id="resultsTitle">Your next journey starts here</h2><p id="resultsSub">Enter your route and travel date to explore flight options.</p></div><div id="modeBadge" class="mode-badge hidden"></div></div><div id="notice" class="notice hidden"></div><div id="results" class="results-grid"></div></div></section>
