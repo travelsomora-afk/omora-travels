@@ -876,3 +876,265 @@ footer .brand img {
     19.445% { opacity: 0; }
     100% { opacity: 0; }
 }
+
+/* POPULAR DESTINATIONS */
+
+.destinations {
+    padding: 65px 0;
+    background: #ffffff;
+}
+
+.destinations .section-title p,
+.why-omora .section-title p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.destination-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 280px;
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            0deg,
+            rgba(5, 17, 35, .95),
+            rgba(5, 17, 35, .15) 75%
+        ),
+        var(--photo),
+        #17466b;
+    background-size: cover;
+    background-position: center;
+    text-align: left;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #081a3312;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px #081a3330;
+}
+
+.destination-tag {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: rgba(255, 255, 255, .92);
+    color: #081a33;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 750;
+    border-radius: 30px;
+}
+
+.destination-info {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    right: 22px;
+}
+
+.destination-info h3 {
+    font-size: 29px;
+    letter-spacing: -.03em;
+    margin: 0 0 5px;
+    color: #ffffff;
+}
+
+.destination-info p {
+    font-size: 13px;
+    color: #e4edf6;
+    margin: 0 0 15px;
+}
+
+.destination-info span {
+    font-size: 12px;
+    font-weight: 750;
+    color: #67ded5;
+}
+
+
+/* WHY CHOOSE OMORA */
+
+.why-omora {
+    background: #f5f8fc;
+    padding: 65px 0;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.benefit-card {
+    background: #ffffff;
+    padding: 28px 20px;
+    border: 1px solid #e3eaf1;
+    border-radius: 18px;
+    text-align: center;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #081a3310;
+}
+
+.benefit-icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    background: #e6f8f6;
+    color: #079a92;
+    border-radius: 18px;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 auto 20px;
+}
+
+.benefit-card h3 {
+    color: #081a33;
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.benefit-card p {
+    color: #708096;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* IMPROVED FLIGHT RESULTS SECTION */
+
+.results-section {
+    padding: 35px 0;
+    min-height: 0;
+    border-bottom: 1px solid #e3eaf1;
+}
+
+
+/* IMPROVED HOW IT WORKS */
+
+.how {
+    padding: 65px 0;
+}
+
+.steps article {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e3eaf1;
+    padding: 28px;
+    box-shadow: 0 6px 20px #081a3308;
+    transition: transform .3s;
+}
+
+.steps article:hover {
+    transform: translateY(-5px);
+}
+
+.steps article > span {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #e6f8f6;
+    color: #079a92;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.steps h3 {
+    font-size: 20px;
+}
+
+.steps p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 850px) {
+
+    .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+
+    .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .destination-card {
+        height: 220px;
+    }
+
+    .destination-info {
+        left: 12px;
+        right: 12px;
+        bottom: 15px;
+    }
+
+    .destination-info h3 {
+        font-size: 22px;
+    }
+
+    .destination-info p {
+        font-size: 11px;
+    }
+
+    .destination-tag {
+        top: 10px;
+        left: 10px;
+        font-size: 8px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .benefit-card {
+        padding: 20px 12px;
+    }
+
+    .destinations,
+    .why-omora,
+    .how {
+        padding: 40px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .destination-card,
+    .benefit-card,
+    .steps article {
+        transition: none;
+    }
+}
