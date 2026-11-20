@@ -172,6 +172,178 @@
 </section>
 
 <section class="how" id="how">
+  
+<!-- POPULAR DESTINATIONS -->
+
+<section class="destinations" id="destinations">
+    <div class="wrap">
+
+        <div class="section-title">
+            <div class="eyebrow dark">EXPLORE INCREDIBLE INDIA</div>
+            <h2>Discover Your Next Destination</h2>
+            <p>Incredible places. Unforgettable journeys.</p>
+        </div>
+
+        <div class="destination-grid">
+
+            <button type="button" class="destination-card"
+                data-airport="GOI" data-city="Goa"
+                style="--photo:url('/goa.jpg')">
+                <span class="destination-tag">Beach Escape</span>
+                <div class="destination-info">
+                    <h3>Goa</h3>
+                    <p>Sun, sand &amp; serenity</p>
+                    <span>Explore flights →</span>
+                </div>
+            </button>
+
+            <button type="button" class="destination-card"
+                data-airport="SXR" data-city="Srinagar"
+                style="--photo:url('/kashmir.jpg')">
+                <span class="destination-tag">Mountain Escape</span>
+                <div class="destination-info">
+                    <h3>Kashmir</h3>
+                    <p>Paradise on Earth</p>
+                    <span>Explore flights →</span>
+                </div>
+            </button>
+
+            <button type="button" class="destination-card"
+                data-airport="JAI" data-city="Jaipur"
+                style="--photo:url('/jaipur.jpg')">
+                <span class="destination-tag">Heritage</span>
+                <div class="destination-info">
+                    <h3>Jaipur</h3>
+                    <p>Discover royalty</p>
+                    <span>Explore flights →</span>
+                </div>
+            </button>
+
+            <button type="button" class="destination-card"
+                data-airport="BOM" data-city="Mumbai"
+                style="--photo:url('/mumbai.jpg')">
+                <span class="destination-tag">City Life</span>
+                <div class="destination-info">
+                    <h3>Mumbai</h3>
+                    <p>The city of dreams</p>
+                    <span>Explore flights →</span>
+                </div>
+            </button>
+
+            <button type="button" class="destination-card"
+                data-airport="COK" data-city="Kochi"
+                style="--photo:url('/kerala.jpg')">
+                <span class="destination-tag">Nature Retreat</span>
+                <div class="destination-info">
+                    <h3>Kerala</h3>
+                    <p>Escape into nature</p>
+                    <span>Explore flights →</span>
+                </div>
+            </button>
+
+            <button type="button" class="destination-card"
+                data-airport="IXZ" data-city="Port Blair"
+                style="--photo:url('/andaman.jpg')">
+                <span class="destination-tag">Island Escape</span>
+                <div class="destination-info">
+                    <h3>Andaman</h3>
+                    <p>Your tropical getaway</p>
+                    <span>Explore flights →</span>
+                </div>
+            </button>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- WHY CHOOSE OMORA -->
+
+<section class="why-omora">
+    <div class="wrap">
+
+        <div class="section-title">
+            <div class="eyebrow dark">THE OMORA EXPERIENCE</div>
+            <h2>Why Choose Omora Travels?</h2>
+            <p>Designed around you and your journey.</p>
+        </div>
+
+        <div class="benefits-grid">
+
+            <article class="benefit-card">
+                <div class="benefit-icon">₹</div>
+                <h3>Smart Price Comparison</h3>
+                <p>Explore flight options and compare available offers in one place.</p>
+            </article>
+
+            <article class="benefit-card">
+                <div class="benefit-icon">✓</div>
+                <h3>Transparent Pricing</h3>
+                <p>Make informed travel decisions with clear pricing information.</p>
+            </article>
+
+            <article class="benefit-card">
+                <div class="benefit-icon">✈</div>
+                <h3>Easy Flight Discovery</h3>
+                <p>Discover domestic destinations with a simple search experience.</p>
+            </article>
+
+            <article class="benefit-card">
+                <div class="benefit-icon">✉</div>
+                <h3>Travel Assistance</h3>
+                <p>Connect with our team for travel-related enquiries.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- DESTINATION CLICK FUNCTION -->
+
+<script>
+document.querySelectorAll('.destination-card').forEach(card => {
+
+    card.addEventListener('click', function () {
+
+        const destination = document.querySelector(
+            '#searchForm input[name="destination"]'
+        );
+
+        if (!destination) return;
+
+        destination.value = this.dataset.airport;
+
+        destination.dispatchEvent(
+            new Event('input', { bubbles: true })
+        );
+
+        destination.dispatchEvent(
+            new Event('change', { bubbles: true })
+        );
+
+        const cityLabel = destination
+            .closest('.field')
+            .querySelector('small');
+
+        if (cityLabel) {
+            cityLabel.textContent = this.dataset.city;
+        }
+
+        document.getElementById('search')
+            .scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+        document.querySelector(
+            '#searchForm input[name="date"]'
+        ).focus({ preventScroll: true });
+
+    });
+
+});
+</script>
   <div class="wrap">
     <div class="section-title">
       <div class="eyebrow dark">SIMPLE BY DESIGN</div>
