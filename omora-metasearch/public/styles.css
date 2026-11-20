@@ -17,3 +17,55 @@ footer .brand img {
     object-fit: contain;
     border-radius: 5px;
 }
+.top .brand {
+    gap: 12px;
+}
+
+.top .brand small {
+    display: block;
+    font-size: 10px;
+    color: #a38440;
+    letter-spacing: 0.5px;
+}
+
+.contact-btn {
+    background: #081a33;
+    color: white !important;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.contact-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-popup:target {
+    display: flex;
+}
+
+.contact-box {
+    position: relative;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    width: 420px;
+    max-width: 90%;
+    color: #081a33;
+}
+
+.close-contact {
+    position: absolute;
+    right: 18px;
+    top: 10px;
+    font-size: 28px;
+    text-decoration: none;
+    color: #081a33;
+}
