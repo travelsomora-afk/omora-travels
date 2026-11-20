@@ -1138,3 +1138,16 @@ footer .brand img {
         transition: none;
     }
 }
+/* DESTINATION IMAGE RENDERING FIX */
+
+.destination-card {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.destination-card:hover {
+    transform: translate3d(0, -6px, 0);
+}
