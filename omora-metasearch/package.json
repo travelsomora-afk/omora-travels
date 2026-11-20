@@ -1,0 +1,1 @@
+{"name":"omora-travels-metasearch","version":"0.1.0","private":true,"description":"Omora Travels India flight metasearch starter","scripts":{"start":"node server.js","dev":"node --watch server.js"},"engines":{"node":">=20"}}
