@@ -858,3 +858,21 @@ footer .brand img {
         opacity: 1;
     }
 }
+/* SIX PHOTO SLIDESHOW UPDATE */
+
+.hero-slideshow .slide {
+    animation-duration: 36s;
+}
+
+.slide6 {
+    background-image: url('/bg6.jpg');
+    animation-delay: 29s !important;
+}
+
+@keyframes scenicSlideshow {
+    0% { opacity: 0; }
+    2.778% { opacity: 1; }
+    16.667% { opacity: 1; }
+    19.445% { opacity: 0; }
+    100% { opacity: 0; }
+}
