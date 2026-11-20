@@ -1151,3 +1151,32 @@ footer .brand img {
 .destination-card:hover {
     transform: translate3d(0, -6px, 0);
 }
+/* ANDAMAN CARD ALIGNMENT FIX */
+
+.destination-card[data-airport="IXZ"] .destination-info {
+    position: absolute !important;
+    bottom: 22px !important;
+    left: 22px !important;
+    right: 22px !important;
+    text-align: left !important;
+}
+
+.destination-card[data-airport="IXZ"] h3 {
+    font-size: 29px !important;
+    font-weight: 700 !important;
+    letter-spacing: -.03em;
+    margin: 0 0 5px !important;
+    color: #ffffff !important;
+}
+
+.destination-card[data-airport="IXZ"] p {
+    font-size: 13px !important;
+    color: #e4edf6 !important;
+    margin: 0 0 15px !important;
+}
+
+.destination-card[data-airport="IXZ"] .destination-info span {
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    color: #67ded5 !important;
+}
