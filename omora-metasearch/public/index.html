@@ -1064,24 +1064,22 @@
       <fieldset class="om-concessions">
         <legend>🎟️ Fare Category / Special Concessions</legend>
 
-        <div class="om-fare-options" role="radiogroup" aria-label="Fare category">
-          <label>
-            <input type="radio" name="fareType" value="regular" checked>
-            <span>🎫 Regular</span>
-          </label>
-          <label>
-            <input type="radio" name="fareType" value="student">
-            <span>🎓 Student</span>
-          </label>
-          <label>
-            <input type="radio" name="fareType" value="senior">
-            <span>👴 Senior Citizen</span>
-          </label>
-          <label>
-            <input type="radio" name="fareType" value="armed">
-            <span>🪖 Armed Forces</span>
-          </label>
-        </div>
+       <div class="fare-section">
+  <div class="fare-section-head">
+    <h4>Fare Category / Special Concessions</h4>
+  </div>
+
+  <div class="fare-chip-row">
+    <button type="button" class="fare-chip active" data-fare="regular">Regular</button>
+    <button type="button" class="fare-chip" data-fare="student">Student</button>
+    <button type="button" class="fare-chip" data-fare="senior">Senior Citizen</button>
+    <button type="button" class="fare-chip" data-fare="armed">Armed Forces</button>
+  </div>
+
+  <p class="fare-note">
+    Regular fare selected. Special concessions vary by airline, route, eligibility and booking channel.
+  </p>
+</div>
 
         <p id="fareInfo" role="status">
           Regular fare selected. Special concessions vary by airline,
