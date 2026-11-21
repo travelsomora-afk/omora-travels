@@ -20,9 +20,7 @@
     --bg:#f4f6fa;
   }
 
-  *, *::before, *::after {
-    box-sizing:border-box;
-  }
+  *, *::before, *::after { box-sizing:border-box; }
 
   body {
     margin:0;
@@ -31,27 +29,16 @@
     background:white;
   }
 
-  [hidden] {
-    display:none!important;
-  }
-
-  button, input, select {
-    font:inherit;
-  }
-
-  button {
-    cursor:pointer;
-  }
+  [hidden] { display:none!important; }
+  button, input, select { font:inherit; }
+  button { cursor:pointer; }
 
   .om-wrap {
     width:min(1180px,calc(100% - 32px));
     margin:auto;
   }
 
-  .om-header {
-    background:var(--navy);
-    color:white;
-  }
+  .om-header { background:var(--navy); color:white; }
 
   .om-nav {
     display:flex;
@@ -85,17 +72,8 @@
     color:#d7b873;
   }
 
-  .om-links {
-    display:flex;
-    flex-wrap:wrap;
-    gap:18px;
-  }
-
-  .om-links a {
-    color:#eef3ff;
-    text-decoration:none;
-    font-size:13px;
-  }
+  .om-links { display:flex; flex-wrap:wrap; gap:18px; }
+  .om-links a { color:#eef3ff; text-decoration:none; font-size:13px; }
 
   .om-hero {
     position:relative;
@@ -164,21 +142,12 @@
 
   .om-fields {
     display:grid;
-    grid-template-columns:
-      repeat(2,minmax(0,1.5fr))
-      repeat(2,minmax(0,1fr))
-      minmax(0,1.25fr);
+    grid-template-columns:repeat(2,minmax(0,1.5fr)) repeat(2,minmax(0,1fr)) minmax(0,1.25fr);
     gap:12px;
   }
 
-  .om-field {
-    min-width:0;
-    position:relative;
-  }
-
-  .om-field:focus-within {
-    z-index:30;
-  }
+  .om-field { min-width:0; position:relative; }
+  .om-field:focus-within { z-index:30; }
 
   .om-field label {
     display:block;
@@ -276,48 +245,45 @@
   }
 
   .om-traveller-pop {
-    position:static;
-    width:100%;
-    margin:19px 0 0;
-    padding:20px 22px;
-    background:#f7fafc;
-    border:1px solid #d7e4ef;
-    border-radius:15px;
+    position:absolute;
+    top:76px;
+    right:0;
+    width:320px;
+    max-width:calc(100vw - 36px);
+    padding:17px;
+    background:white;
+    border:1px solid var(--line);
+    box-shadow:0 18px 40px #081a3340;
+    border-radius:14px;
+    z-index:320;
   }
 
   .om-pax-row {
     display:flex;
     justify-content:space-between;
-    gap:12px;
+    gap:8px;
     align-items:center;
-    padding:14px 0;
+    padding:12px 0;
     border-bottom:1px solid #edf0f4;
   }
 
-  .om-pax-row strong {
-    display:block;
-    font-size:17px;
-  }
-
-  .om-pax-row small {
-    color:var(--muted);
-    font-size:13px;
-  }
+  .om-pax-row strong { display:block; font-size:14px; }
+  .om-pax-row small { color:var(--muted); font-size:11px; }
 
   .om-counter {
     display:flex;
     align-items:center;
-    gap:12px;
+    gap:10px;
   }
 
   .om-counter button {
-    width:43px;
-    height:43px;
+    width:32px;
+    height:32px;
     border:1px solid var(--line);
     background:#f4f7fc;
     color:var(--navy);
     border-radius:8px;
-    font-size:23px;
+    font-size:18px;
   }
 
   .om-counter button:disabled {
@@ -326,14 +292,13 @@
   }
 
   .om-counter output {
-    min-width:23px;
+    min-width:16px;
     text-align:center;
-    font-size:19px;
     font-weight:800;
   }
 
   .om-pax-note {
-    font-size:13px;
+    font-size:11px;
     color:var(--muted);
     line-height:1.6;
   }
@@ -342,234 +307,30 @@
     background:var(--navy);
     border:0;
     color:white;
-    padding:14px 20px;
+    padding:10px 20px;
     border-radius:9px;
     width:100%;
     font-weight:700;
   }
 
   .om-search-btn {
-    margin-top:20px;
+    margin-top:19px;
     width:100%;
     border:0;
     background:var(--teal);
     color:white;
     font-weight:800;
-    font-size:18px;
-    padding:17px;
+    font-size:15px;
+    padding:15px;
     border-radius:11px;
   }
 
   .om-legal {
-    font-size:12px;
+    font-size:11px;
     color:var(--muted);
     margin:12px 0 0;
     text-align:center;
   }
-
-  /* FARE CONCESSIONS */
-
-  .om-concessions {
-    margin:22px 0 0;
-    padding:18px 0 0;
-    border:0;
-    border-top:1px solid var(--line);
-    min-width:0;
-  }
-
-  .om-concessions legend {
-    color:var(--navy);
-    font-size:17px;
-    font-weight:900;
-    padding:8px 0;
-  }
-
-  .om-fare-options {
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:10px;
-  }
-
-  .om-fare-options label {
-    position:relative;
-    cursor:pointer;
-    min-width:0;
-  }
-
-  .om-fare-options label input {
-    position:absolute;
-    width:1px;
-    height:1px;
-    opacity:0;
-  }
-
-  .om-fare-options label span {
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:52px;
-    text-align:center;
-    color:#122d4b;
-    background:#f7f9fc;
-    border:1px solid var(--line);
-    border-radius:11px;
-    padding:10px 8px;
-    font-size:15px;
-    font-weight:800;
-    line-height:1.4;
-  }
-
-  .om-fare-options input:checked + span {
-    border:2px solid var(--teal);
-    background:#e8faf6;
-    color:#075951;
-  }
-
-  .om-fare-options input:focus-visible + span {
-    outline:3px solid var(--gold);
-    outline-offset:2px;
-  }
-
-  #fareInfo {
-    font-size:13px;
-    color:var(--muted);
-    line-height:1.6;
-  }
-
-  /* PERFECT ALIGNMENT OF SEARCH FIELDS */
-
-  #search .om-fields {
-    display:grid!important;
-    grid-template-columns:
-      minmax(0,1.4fr)
-      minmax(0,1.4fr)
-      minmax(0,1fr)
-      minmax(0,1fr)
-      minmax(0,1.18fr)!important;
-    align-items:start!important;
-    gap:14px!important;
-  }
-
-  #search .om-field {
-    display:grid!important;
-    grid-template-rows:25px 56px 20px;
-    align-content:start!important;
-    align-items:stretch!important;
-    gap:7px!important;
-    min-width:0!important;
-  }
-
-  #search .om-field > label {
-    display:flex!important;
-    align-items:center!important;
-    height:25px!important;
-    min-height:25px!important;
-    padding:0!important;
-    margin:0!important;
-    white-space:nowrap!important;
-    font-size:13px!important;
-    font-weight:800!important;
-    line-height:1.1!important;
-  }
-
-  #search .om-field > input:not([type=hidden]),
-  #search .om-field > .om-traveller-trigger {
-    display:flex!important;
-    align-items:center!important;
-    height:56px!important;
-    min-height:56px!important;
-    max-height:56px!important;
-    width:100%!important;
-    margin:0!important;
-    padding:12px!important;
-    border-radius:11px!important;
-    line-height:1.2!important;
-  }
-
-  #search .om-field > .om-hint {
-    display:block!important;
-    height:20px!important;
-    min-height:20px!important;
-    margin:0!important;
-    line-height:20px!important;
-    font-size:12px!important;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-
-  #search .om-form {
-    position:relative;
-    isolation:isolate;
-    overflow:visible!important;
-    padding:30px!important;
-  }
-
-  #search .om-trip {
-    display:flex!important;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-bottom:23px;
-  }
-
-  #search .om-trip label {
-    display:inline-flex!important;
-    align-items:center;
-    gap:9px;
-    background:#f3f6fa!important;
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:12px 17px;
-    color:#102a49!important;
-    font-size:17px!important;
-    font-weight:800!important;
-    opacity:1!important;
-  }
-
-  #search .om-trip label:has(input:checked) {
-    background:#e8faf6!important;
-    border-color:var(--teal);
-  }
-
-  #search .om-trip input {
-    width:19px!important;
-    height:19px!important;
-    accent-color:var(--teal);
-    opacity:1!important;
-    margin:0;
-  }
-
-  #search .om-title h1 {
-    color:white!important;
-  }
-
-  #search .om-title p {
-    color:#eaf3ff!important;
-    font-size:16px!important;
-  }
-
-  #search .om-menu {
-    top:89px!important;
-    max-width:min(340px,90vw);
-  }
-
-  #search .om-traveller-pop {
-    position:static!important;
-    width:100%!important;
-    max-width:none!important;
-    box-shadow:none!important;
-    margin:19px 0 0!important;
-    background:#f7fafc!important;
-    z-index:auto!important;
-  }
-
-  #search .om-search-btn {
-    font-size:18px!important;
-    padding:17px 20px!important;
-  }
-
-  /* FLIGHT RESULTS */
 
   .om-results {
     background:var(--bg);
@@ -583,7 +344,7 @@
 
   .om-results-sub {
     color:var(--muted);
-    font-size:14px;
+    font-size:13px;
     margin:0 0 19px;
   }
 
@@ -593,9 +354,9 @@
     border:1px solid #f1d69f;
     border-radius:11px;
     padding:13px 15px;
-    font-size:13px;
+    font-size:12px;
     line-height:1.6;
-    margin-bottom:17px;
+    margin:0 0 17px;
   }
 
   .om-results-layout {
@@ -613,7 +374,7 @@
   }
 
   .om-filters summary {
-    font-size:19px;
+    font-size:17px;
     font-weight:800;
     cursor:pointer;
   }
@@ -627,20 +388,21 @@
   }
 
   .om-filter-set legend {
-    font-size:15px;
+    font-size:13px;
     font-weight:800;
     padding-top:10px;
   }
 
   .om-filter-set label {
     display:flex;
-    align-items:center;
     gap:8px;
+    align-items:center;
     margin-top:10px;
-    font-size:14px;
+    font-size:12px;
   }
 
-  .om-filter-set input[type=checkbox] {
+  .om-filter-set input[type=checkbox],
+  .om-filter-set input[type=radio] {
     accent-color:var(--teal);
   }
 
@@ -664,6 +426,7 @@
     border:1px solid var(--gold);
     border-radius:9px;
     font-weight:700;
+    color:var(--navy);
     margin-top:13px;
   }
 
@@ -682,21 +445,21 @@
     padding:12px 14px;
     background:#e6edf7;
     border-radius:11px;
-    font-size:16px;
+    font-size:14px;
     font-weight:800;
     margin-bottom:10px;
   }
 
   .om-flight {
-    display:block;
-    width:100%;
-    background:white;
     border:2px solid transparent;
-    border-radius:13px;
+    background:white;
     color:var(--navy);
+    border-radius:13px;
+    width:100%;
     text-align:left;
     padding:13px;
-    margin-bottom:11px;
+    margin:0 0 11px;
+    display:block;
     box-shadow:0 4px 14px #081a3309;
   }
 
@@ -709,7 +472,7 @@
     display:flex;
     align-items:center;
     gap:8px;
-    font-size:16px;
+    font-size:14px;
     font-weight:800;
     margin-bottom:14px;
   }
@@ -731,22 +494,9 @@
     gap:8px;
   }
 
-  .om-schedule strong {
-    font-size:19px;
-  }
-
-  .om-schedule small {
-    color:var(--muted);
-    display:block;
-    font-size:12px;
-    margin-top:3px;
-  }
-
-  .om-middle {
-    color:var(--muted);
-    text-align:center;
-    font-size:12px;
-  }
+  .om-schedule strong { font-size:17px; }
+  .om-schedule small { color:var(--muted); display:block; font-size:11px; margin-top:3px; }
+  .om-middle { color:var(--muted); text-align:center; font-size:11px; }
 
   .om-fare {
     display:flex;
@@ -758,14 +508,8 @@
     padding-top:11px;
   }
 
-  .om-fare strong {
-    font-size:21px;
-  }
-
-  .om-fare small {
-    color:#977638;
-    font-weight:700;
-  }
+  .om-fare strong { font-size:18px; }
+  .om-fare small { color:#977638; font-weight:700; }
 
   .om-no-flights {
     background:white;
@@ -786,47 +530,28 @@
     gap:15px;
     border-radius:12px;
     padding:17px;
+    box-shadow:0 9px 24px #081a3329;
     margin-top:15px;
   }
 
-  .om-total strong {
-    font-size:25px;
-  }
-
-  .om-total small,
-  .om-total p {
-    color:#d6e1ed;
-    font-size:12px;
-  }
+  .om-total strong { font-size:25px; }
+  .om-total small { color:#d6e1ed; font-size:11px; display:block; }
+  .om-total p { margin:4px 0 0; font-size:11px; color:#d6e1ed; }
 
   .om-total button {
     background:#dec58e;
     border:0;
     border-radius:9px;
     padding:11px 14px;
+    color:#29200e;
     font-weight:800;
   }
 
-  .om-total button:disabled {
-    opacity:.7;
-    cursor:not-allowed;
-  }
+  .om-total button:disabled { cursor:not-allowed; opacity:.7; }
 
-  /* OTHER SECTIONS */
-
-  .om-section {
-    padding:52px 0;
-  }
-
-  .om-section h2 {
-    font-size:clamp(23px,3vw,30px);
-    margin:0 0 10px;
-  }
-
-  .om-section p {
-    line-height:1.7;
-    color:#55677d;
-  }
+  .om-section { padding:52px 0; }
+  .om-section h2 { font-size:clamp(23px,3vw,30px); margin:0 0 10px; }
+  .om-section p { line-height:1.7; color:#55677d; }
 
   .om-destinations {
     display:grid;
@@ -838,9 +563,7 @@
   .om-destination {
     min-height:190px;
     padding:16px;
-    background-image:
-      linear-gradient(0deg,#081a33d9,#081a3322),
-      var(--photo);
+    background-image:linear-gradient(0deg,#081a33d9,#081a3322),var(--photo);
     background-position:center;
     background-size:cover;
     border:0;
@@ -874,91 +597,320 @@
     font-size:12px;
   }
 
-  /* MOBILE */
-
-  @media(max-width:1100px) {
-    #search .om-fields {
-      grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    }
-
-    .om-results-layout {
-      grid-template-columns:minmax(0,1fr);
-    }
+  #contactDialog {
+    border:0;
+    border-radius:16px;
+    padding:25px;
+    max-width:min(440px,calc(100vw - 36px));
   }
 
+  #contactDialog::backdrop { background:#081a339c; }
+  .om-close { float:right; border:0; background:#f2f4f7; border-radius:7px; padding:8px 12px; }
+
   @media(max-width:960px) {
-    .om-fare-options {
-      grid-template-columns:repeat(2,minmax(0,1fr));
+    .om-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .om-results-layout { grid-template-columns:minmax(0,1fr); }
+    .om-filters { padding:14px; }
+  }
+
+  @media(max-width:680px) {
+    .om-nav { flex-direction:column; }
+    .om-links { justify-content:center; gap:12px; }
+    .om-hero { padding:38px 0 45px; }
+    .om-form { padding:16px; }
+    .om-fields { grid-template-columns:minmax(0,1fr); }
+    .om-menu { width:100%; max-width:100%; }
+    .om-traveller-pop { left:0; right:auto; width:min(320px,100%); }
+    .om-columns { grid-template-columns:minmax(0,1fr); }
+    .om-steps { grid-template-columns:minmax(0,1fr); }
+    .om-destinations { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .om-destination { min-height:150px; font-size:16px; }
+    .om-total { flex-wrap:wrap; }
+  }
+
+  /* Readable labels and mobile-friendly search card */
+
+  #search .om-form {
+    position:relative;
+    isolation:isolate;
+    overflow:visible!important;
+    padding:30px!important;
+  }
+
+  #search .om-trip {
+    display:flex!important;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px!important;
+    margin:0 0 23px!important;
+  }
+
+  #search .om-trip label {
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:9px!important;
+    color:#102a49!important;
+    opacity:1!important;
+    font-size:17px!important;
+    font-weight:800!important;
+    background:#f3f6fa!important;
+    border:1px solid #dce4ee!important;
+    border-radius:12px;
+    padding:12px 17px!important;
+    line-height:1.35!important;
+    cursor:pointer;
+  }
+
+  #search .om-trip label:has(input:checked) {
+    border-color:#0da69b!important;
+    background:#e8faf6!important;
+  }
+
+  #search .om-trip label input {
+    width:19px!important;
+    height:19px!important;
+    accent-color:#0c9f94;
+    margin:0;
+    opacity:1!important;
+  }
+
+  #search .om-title h1 { color:#ffffff!important; }
+  #search .om-title p { font-size:16px!important; color:#eaf3ff!important; }
+
+  #search .om-field label {
+    color:#314963!important;
+    font-size:13px!important;
+    line-height:1.45!important;
+    font-weight:800!important;
+  }
+
+  #search .om-field input,
+  #search .om-traveller-trigger {
+    font-size:17px!important;
+    min-height:56px!important;
+    height:auto!important;
+    color:#081a33!important;
+  }
+
+  #search .om-hint {
+    color:#516681!important;
+    font-size:13px!important;
+    margin-top:7px;
+    line-height:1.3;
+  }
+
+  #search .om-search-btn {
+    font-size:18px!important;
+    padding:17px 20px!important;
+    margin-top:20px!important;
+  }
+
+  #search .om-legal { font-size:12px!important; }
+  #search .om-traveller-trigger { color:#081a33!important; font-weight:800!important; }
+
+  #search .om-traveller-pop {
+    position:static!important;
+    width:100%!important;
+    max-width:none!important;
+    box-shadow:none!important;
+    margin:19px 0 0!important;
+    border:1px solid #d7e4ef!important;
+    border-radius:15px!important;
+    padding:20px 22px!important;
+    background:#f7fafc!important;
+    z-index:auto!important;
+  }
+
+  #search .om-traveller-pop > strong {
+    display:block!important;
+    font-size:19px!important;
+    color:#081a33!important;
+    margin-bottom:8px!important;
+  }
+
+  #search .om-pax-row { gap:12px!important; padding:14px 0!important; }
+  #search .om-pax-row strong { color:#081a33!important; font-size:17px!important; }
+  #search .om-pax-row small { color:#556d83!important; font-size:13px!important; display:block!important; margin-top:4px; }
+  #search .om-counter { gap:12px!important; }
+  #search .om-counter button { width:43px!important; height:43px!important; font-size:24px!important; font-weight:700; }
+  #search .om-counter output { min-width:24px; font-size:19px!important; }
+  #search .om-pax-note { color:#526b85!important; font-size:13px!important; }
+  #search .om-done { padding:14px!important; font-size:16px!important; }
+
+  .om-concessions {
+    margin:22px 0 0;
+    padding:18px 0 0;
+    border:0;
+    border-top:1px solid #dce4ee;
+    min-width:0;
+  }
+
+  #search .om-concessions legend {
+    color:#102a49!important;
+    font-size:17px!important;
+    font-weight:900!important;
+    padding:8px 0;
+  }
+
+  .om-fare-options {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .om-fare-options label { position:relative; cursor:pointer; min-width:0; }
+  .om-fare-options label input { position:absolute; width:1px; height:1px; opacity:0; }
+
+  #search .om-fare-options label span {
+    display:flex!important;
+    justify-content:center;
+    align-items:center;
+    min-height:52px;
+    text-align:center;
+    color:#122d4b!important;
+    background:#f7f9fc!important;
+    border:1px solid #dce4ee!important;
+    border-radius:11px;
+    padding:10px 8px;
+    font-size:15px!important;
+    font-weight:800!important;
+    line-height:1.4;
+    white-space:normal;
+  }
+
+  #search .om-fare-options label input:checked + span {
+    border:2px solid #08a499!important;
+    background:#e8faf6!important;
+    color:#075951!important;
+  }
+
+  #search .om-fare-options label input:focus-visible + span {
+    outline:3px solid #b4934d;
+    outline-offset:2px;
+  }
+
+  #search #fareInfo {
+    color:#506680!important;
+    font-size:13px!important;
+    line-height:1.6;
+    margin:10px 0 0;
+  }
+
+  #search .om-menu { top:84px; }
+  #search .om-option { font-size:15px!important; }
+  #search .om-option small { font-size:12px!important; }
+
+  #resultsSection .om-filters summary { font-size:19px!important; }
+  #resultsSection .om-filter-set legend { font-size:15px!important; }
+  #resultsSection .om-filter-set label { font-size:14px!important; }
+  #resultsSection .om-col-title { font-size:16px!important; }
+  #resultsSection .om-airline { font-size:16px!important; }
+  #resultsSection .om-schedule strong { font-size:19px!important; }
+  #resultsSection .om-schedule small,
+  #resultsSection .om-middle { font-size:12px!important; }
+  #resultsSection .om-fare strong { font-size:21px!important; }
+  #resultsSection .om-results-sub { font-size:14px!important; }
+  #resultsSection .om-warning { font-size:13px!important; }
+
+  @media(max-width:960px) {
+    .om-fare-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+
+  @media(max-width:680px) {
+    #search .om-form { padding:18px!important; }
+    #search .om-trip label { padding:12px!important; font-size:15px!important; flex:1; justify-content:center; }
+    #search .om-traveller-pop { padding:15px!important; }
+    #search .om-counter button { width:40px!important; height:40px!important; }
+    .om-fare-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #search .om-fare-options label span { font-size:14px!important; }
+  }
+
+  /* Aligned flight form and One Way / Round Trip fix */
+
+  #search .om-fields {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.18fr)!important;
+    align-items:start!important;
+    gap:14px!important;
+  }
+
+  #search .om-fields.is-oneway {
+    grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.18fr)!important;
+  }
+
+  /* Important: overrides display:grid!important on .om-field */
+  #search #returnField[hidden] {
+    display:none!important;
+  }
+
+  #search .om-field {
+    display:grid!important;
+    grid-template-rows:25px 56px 20px;
+    align-content:start!important;
+    align-items:stretch!important;
+    gap:7px!important;
+    min-width:0!important;
+  }
+
+  #search .om-field > label {
+    display:flex!important;
+    align-items:center!important;
+    height:25px!important;
+    min-height:25px!important;
+    padding:0!important;
+    margin:0!important;
+    white-space:nowrap!important;
+    font-size:13px!important;
+    line-height:1.1!important;
+    overflow:visible!important;
+  }
+
+  #search .om-field > input:not([type=hidden]),
+  #search .om-field > .om-traveller-trigger {
+    display:flex!important;
+    align-items:center!important;
+    height:56px!important;
+    min-height:56px!important;
+    max-height:56px!important;
+    width:100%!important;
+    margin:0!important;
+    padding:12px!important;
+    border-radius:11px!important;
+    box-sizing:border-box!important;
+    line-height:1.2!important;
+  }
+
+  #search .om-field > .om-hint {
+    display:block!important;
+    height:20px!important;
+    min-height:20px!important;
+    margin:0!important;
+    line-height:20px!important;
+    font-size:12px!important;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  #search .om-traveller-trigger { justify-content:space-between!important; }
+  #search .om-menu { top:89px!important; max-width:min(340px,90vw); }
+
+  @media(max-width:1100px) {
+    #search .om-fields,
+    #search .om-fields.is-oneway {
+      grid-template-columns:repeat(2,minmax(0,1fr))!important;
     }
   }
 
   @media(max-width:680px) {
-    .om-nav {
-      flex-direction:column;
-    }
-
-    .om-links {
-      justify-content:center;
-      gap:12px;
-    }
-
-    .om-hero {
-      padding:38px 0 45px;
-    }
-
-    #search .om-form {
-      padding:18px!important;
-    }
-
-    #search .om-fields {
+    #search .om-fields,
+    #search .om-fields.is-oneway {
       grid-template-columns:minmax(0,1fr)!important;
       gap:15px!important;
     }
 
-    #search .om-field > label {
-      font-size:14px!important;
-    }
-
-    #search .om-menu {
-      width:100%!important;
-      max-width:100%!important;
-    }
-
-    #search .om-trip label {
-      padding:12px;
-      font-size:15px!important;
-      flex:1;
-      justify-content:center;
-    }
-
-    #search .om-traveller-pop {
-      padding:15px!important;
-    }
-
-    .om-fare-options {
-      grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-
-    .om-columns {
-      grid-template-columns:minmax(0,1fr);
-    }
-
-    .om-steps {
-      grid-template-columns:minmax(0,1fr);
-    }
-
-    .om-destinations {
-      grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-
-    .om-destination {
-      min-height:150px;
-      font-size:16px;
-    }
-
-    .om-total {
-      flex-wrap:wrap;
-    }
+    #search .om-field > label { font-size:14px!important; }
+    #search .om-menu { width:100%!important; max-width:100%!important; }
   }
 </style>
 </head>
@@ -974,8 +926,7 @@
         <small>Your Journey, Our Priority</small>
       </span>
     </a>
-
-    <nav class="om-links">
+    <nav class="om-links" aria-label="Main navigation">
       <a href="#search">Search Flights</a>
       <a href="#resultsSection">Compare</a>
       <a href="#destinations">Destinations</a>
@@ -988,7 +939,6 @@
 <main>
 
 <section class="om-hero hero" id="search">
-
   <div class="hero-slideshow" aria-hidden="true">
     <div class="slide slide1"></div>
     <div class="slide slide2"></div>
@@ -999,7 +949,6 @@
   </div>
 
   <div class="om-wrap">
-
     <div class="om-title">
       <h1>Compare flights. Find your way.</h1>
       <p>Explore domestic and international journeys with Omora Travels</p>
@@ -1012,40 +961,29 @@
           <input type="radio" name="tripType" value="oneway" checked>
           ✈️ One Way
         </label>
-
         <label>
           <input type="radio" name="tripType" value="return">
           🔁 Round Trip
         </label>
       </div>
 
-      <div class="om-fields">
+      <div class="om-fields is-oneway" id="flightSearchFields">
 
         <div class="om-field" id="originField">
           <label for="origin">🛫 FROM</label>
-          <input
-            id="origin"
-            name="origin"
-            value="BLR"
-            autocomplete="off"
-            spellcheck="false"
-            required
-          >
-          <div id="originList" class="om-menu" hidden></div>
+          <input id="origin" name="origin" value="BLR"
+                 autocomplete="off" spellcheck="false"
+                 aria-controls="originList" required>
+          <div id="originList" class="om-menu" role="listbox" hidden></div>
           <small class="om-hint" id="originHint">Bengaluru, India</small>
         </div>
 
         <div class="om-field" id="destinationField">
           <label for="destination">🛬 TO</label>
-          <input
-            id="destination"
-            name="destination"
-            value="DEL"
-            autocomplete="off"
-            spellcheck="false"
-            required
-          >
-          <div id="destinationList" class="om-menu" hidden></div>
+          <input id="destination" name="destination" value="DEL"
+                 autocomplete="off" spellcheck="false"
+                 aria-controls="destinationList" required>
+          <div id="destinationList" class="om-menu" role="listbox" hidden></div>
           <small class="om-hint" id="destinationHint">New Delhi, India</small>
         </div>
 
@@ -1063,30 +1001,21 @@
 
         <div class="om-field" id="travellersField">
           <label for="travellerTrigger">👨‍👩‍👧‍👦 TRAVELLERS</label>
-
-          <button
-            type="button"
-            id="travellerTrigger"
-            class="om-traveller-trigger"
-            aria-expanded="false"
-          >
+          <button type="button" id="travellerTrigger"
+                  class="om-traveller-trigger"
+                  aria-expanded="false"
+                  aria-controls="travellerPop">
             <span id="travellerText">👤 1 Adult</span>
             <span>⌄</span>
           </button>
-
           <small class="om-hint">Adults, children &amp; infants</small>
-
           <input type="hidden" name="adults" id="adultsValue" value="1">
           <input type="hidden" name="children" id="childrenValue" value="0">
           <input type="hidden" name="infants" id="infantsValue" value="0">
         </div>
-
       </div>
 
-      <!-- TRAVELLER PANEL INSIDE SEARCH CARD -->
-
       <div id="travellerPop" class="om-traveller-pop" hidden>
-
         <strong>👨‍👩‍👧‍👦 Choose Travellers</strong>
 
         <div class="om-pax-row">
@@ -1095,9 +1024,9 @@
             <small>Age 12+</small>
           </span>
           <div class="om-counter">
-            <button type="button" data-type="adults" data-step="-1">−</button>
+            <button type="button" data-type="adults" data-step="-1" aria-label="Remove adult">−</button>
             <output id="adultsCount">1</output>
-            <button type="button" data-type="adults" data-step="1">+</button>
+            <button type="button" data-type="adults" data-step="1" aria-label="Add adult">+</button>
           </div>
         </div>
 
@@ -1107,9 +1036,9 @@
             <small>Age 2–11</small>
           </span>
           <div class="om-counter">
-            <button type="button" data-type="children" data-step="-1">−</button>
+            <button type="button" data-type="children" data-step="-1" aria-label="Remove child">−</button>
             <output id="childrenCount">0</output>
-            <button type="button" data-type="children" data-step="1">+</button>
+            <button type="button" data-type="children" data-step="1" aria-label="Add child">+</button>
           </div>
         </div>
 
@@ -1119,59 +1048,45 @@
             <small>Under 2 years</small>
           </span>
           <div class="om-counter">
-            <button type="button" data-type="infants" data-step="-1">−</button>
+            <button type="button" data-type="infants" data-step="-1" aria-label="Remove infant">−</button>
             <output id="infantsCount">0</output>
-            <button type="button" data-type="infants" data-step="1">+</button>
+            <button type="button" data-type="infants" data-step="1" aria-label="Add infant">+</button>
           </div>
         </div>
 
         <p class="om-pax-note">
-          Maximum 9 travellers. At least 1 adult.
-          Not more than 1 infant per adult.
-          Exact policies depend on the airline.
+          Maximum 9 travellers. At least 1 adult; not more than
+          1 infant per adult. Age limits vary by airline.
         </p>
-
-        <button type="button" id="travellerDone" class="om-done">
-          Done ✓
-        </button>
-
+        <button type="button" id="travellerDone" class="om-done">Done</button>
       </div>
 
-      <!-- FARE CATEGORIES -->
-
       <fieldset class="om-concessions">
-
         <legend>🎟️ Fare Category / Special Concessions</legend>
 
-        <div class="om-fare-options">
-
+        <div class="om-fare-options" role="radiogroup" aria-label="Fare category">
           <label>
             <input type="radio" name="fareType" value="regular" checked>
             <span>🎫 Regular</span>
           </label>
-
           <label>
             <input type="radio" name="fareType" value="student">
             <span>🎓 Student</span>
           </label>
-
           <label>
             <input type="radio" name="fareType" value="senior">
             <span>👴 Senior Citizen</span>
           </label>
-
           <label>
             <input type="radio" name="fareType" value="armed">
             <span>🪖 Armed Forces</span>
           </label>
-
         </div>
 
-        <p id="fareInfo">
+        <p id="fareInfo" role="status">
           Regular fare selected. Special concessions vary by airline,
           route, eligibility and booking channel.
         </p>
-
       </fieldset>
 
       <button class="om-search-btn" type="submit">
@@ -1179,51 +1094,40 @@
       </button>
 
       <p class="om-legal">
-        🛡️ Demo only — No live fares, concessions, ticketing or payments
+        🛡️ Demo only · No live fares, concessions, ticketing or payments
         are processed on this page.
       </p>
-
     </form>
   </div>
 </section>
 
-<!-- RESULTS -->
-
 <section class="om-results" id="resultsSection" hidden>
   <div class="om-wrap">
-
-    <h2 id="resultsTitle">Flight Comparison</h2>
+    <h2 id="resultsTitle">Flight comparison</h2>
     <p class="om-results-sub" id="resultsSubtitle"></p>
 
     <p class="om-warning">
-      DEMO DATA ONLY — Flights, fares, times and airlines are illustrative.
-      They are not live offers and cannot be booked.
+      DEMO DATA ONLY — These flights, fares, times and airlines are
+      illustrative. They are not live offers and cannot be booked.
+      Real results require a connected flight-search provider.
     </p>
 
     <div class="om-results-layout">
-
       <details class="om-filters" id="filtersPanel" open>
-
         <summary>🎛️ Flight Filters</summary>
 
         <fieldset class="om-filter-set">
-          <legend>💰 Maximum Price</legend>
-          <input
-            type="range"
-            id="maxPrice"
-            min="3000"
-            max="15000"
-            step="500"
-            value="15000"
-          >
+          <legend>💰 Maximum price · per seat, per leg</legend>
+          <input type="range" id="maxPrice" min="3000" max="15000"
+                 step="500" value="15000" aria-label="Maximum flight price">
           <strong id="priceLabel">₹15,000</strong>
         </fieldset>
 
         <fieldset class="om-filter-set">
           <legend>🛫 Stops</legend>
           <label><input type="checkbox" name="stops" value="0" checked> Non-stop</label>
-          <label><input type="checkbox" name="stops" value="1" checked> 1 Stop</label>
-          <label><input type="checkbox" name="stops" value="2" checked> 2+ Stops</label>
+          <label><input type="checkbox" name="stops" value="1" checked> 1 stop</label>
+          <label><input type="checkbox" name="stops" value="2" checked> 2+ stops</label>
         </fieldset>
 
         <fieldset class="om-filter-set">
@@ -1232,40 +1136,41 @@
         </fieldset>
 
         <fieldset class="om-filter-set">
-          <legend>🌅 Departure Timing</legend>
+          <legend>🌅 Departure timing</legend>
+          <label for="departureBand">Time of departure</label>
           <select id="departureBand">
-            <option value="all">Any Time</option>
-            <option value="early">12 AM – 6 AM</option>
-            <option value="morning">6 AM – 12 PM</option>
-            <option value="afternoon">12 PM – 6 PM</option>
-            <option value="evening">6 PM – 12 AM</option>
+            <option value="all">Any time</option>
+            <option value="early">12 AM–6 AM</option>
+            <option value="morning">6 AM–12 PM</option>
+            <option value="afternoon">12 PM–6 PM</option>
+            <option value="evening">6 PM–12 AM</option>
           </select>
         </fieldset>
 
         <fieldset class="om-filter-set">
-          <legend>🌇 Arrival Timing</legend>
+          <legend>🌇 Arrival timing</legend>
+          <label for="arrivalBand">Time of arrival</label>
           <select id="arrivalBand">
-            <option value="all">Any Time</option>
-            <option value="early">12 AM – 6 AM</option>
-            <option value="morning">6 AM – 12 PM</option>
-            <option value="afternoon">12 PM – 6 PM</option>
-            <option value="evening">6 PM – 12 AM</option>
+            <option value="all">Any time</option>
+            <option value="early">12 AM–6 AM</option>
+            <option value="morning">6 AM–12 PM</option>
+            <option value="afternoon">12 PM–6 PM</option>
+            <option value="evening">6 PM–12 AM</option>
           </select>
         </fieldset>
 
         <fieldset class="om-filter-set">
-          <legend>🔃 Sort By</legend>
+          <legend>🔃 Sort by</legend>
           <select id="sortBy">
-            <option value="price">Lowest Price First</option>
-            <option value="earliest">Earliest Departure</option>
-            <option value="duration">Shortest Duration</option>
+            <option value="price">Lowest price first</option>
+            <option value="earliest">Earliest departure</option>
+            <option value="duration">Shortest duration</option>
           </select>
         </fieldset>
 
         <button class="om-reset" type="button" id="resetFilters">
-          Reset Filters
+          Reset filters
         </button>
-
       </details>
 
       <div>
@@ -1273,77 +1178,73 @@
 
         <div id="fareSummary" class="om-total" hidden>
           <div>
-            <small>ILLUSTRATIVE FARE — NO SPECIAL DISCOUNTS OR INFANT FEES</small>
+            <small>
+              ILLUSTRATIVE SEAT FARE · NO INFANT FEES OR SPECIAL DISCOUNTS
+            </small>
             <strong id="totalFare">₹0</strong>
             <p id="fareBreakdown"></p>
           </div>
-          <button type="button" disabled>
-            Demo — Booking Unavailable
-          </button>
+          <button type="button" disabled>Demo · Booking Unavailable</button>
         </div>
       </div>
-
     </div>
   </div>
 </section>
-
-<!-- DESTINATIONS -->
 
 <section class="om-section" id="destinations">
   <div class="om-wrap">
-
-    <h2>🌴 Discover Your Next Destination</h2>
+    <h2>Discover Your Next Destination</h2>
     <p>Explore incredible places, from India to the world.</p>
 
     <div class="om-destinations">
-      <button class="om-destination" data-airport="GOI" style="--photo:url('/goa.jpg')">Goa</button>
-      <button class="om-destination" data-airport="SXR" style="--photo:url('/kashmir.jpg')">Kashmir</button>
-      <button class="om-destination" data-airport="JAI" style="--photo:url('/jaipur.jpg')">Jaipur</button>
-      <button class="om-destination" data-airport="BOM" style="--photo:url('/mumbai.jpg')">Mumbai</button>
-      <button class="om-destination" data-airport="COK" style="--photo:url('/kerala.jpg')">Kerala</button>
-      <button class="om-destination" data-airport="IXZ" style="--photo:url('/andaman.jpeg')">Andaman</button>
+      <button class="om-destination" data-airport="GOI"
+              style="--photo:url('/goa.jpg')">Goa</button>
+      <button class="om-destination" data-airport="SXR"
+              style="--photo:url('/kashmir.jpg')">Kashmir</button>
+      <button class="om-destination" data-airport="JAI"
+              style="--photo:url('/jaipur.jpg')">Jaipur</button>
+      <button class="om-destination" data-airport="BOM"
+              style="--photo:url('/mumbai.jpg')">Mumbai</button>
+      <button class="om-destination" data-airport="COK"
+              style="--photo:url('/kerala.jpg')">Kerala</button>
+      <button class="om-destination" data-airport="IXZ"
+              style="--photo:url('/andaman.jpeg')">Andaman</button>
     </div>
-
   </div>
 </section>
-
-<!-- HOW IT WORKS -->
 
 <section class="om-section" id="how" style="background:#f2f5fa">
   <div class="om-wrap">
-    <h2>✈️ How Omora Works</h2>
+    <h2>How Omora Works</h2>
 
     <div class="om-steps">
       <div class="om-step">
-        <strong>01 · 🔎 Search</strong>
+        <strong>01 · Search</strong>
         <p>Choose airports, dates and travellers.</p>
       </div>
-
       <div class="om-step">
-        <strong>02 · 📊 Compare</strong>
-        <p>Explore the interface and filters.</p>
+        <strong>02 · Compare</strong>
+        <p>Explore the interface and filters. Live fares are not connected yet.</p>
       </div>
-
       <div class="om-step">
-        <strong>03 · 🎟️ Book</strong>
-        <p>Provider booking will be enabled after API integration.</p>
+        <strong>03 · Book with Provider</strong>
+        <p>
+          Once approved partner access is connected, continue to the
+          provider to complete bookings.
+        </p>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ABOUT -->
 
 <section class="om-section" id="about">
   <div class="om-wrap">
     <h2>About Omora Travels</h2>
-
     <p>
-      Omora Travels is a travel-discovery project based in
-      Devanahalli, Bengaluru. We aim to make flight comparisons
-      easier for domestic and international journeys.
+      Omora Travels is a travel-discovery project based in Devanahalli,
+      Bengaluru. We aim to make flight comparisons easier and clearer
+      for domestic and international journeys.
     </p>
-
     <p>
       Contact:
       <a href="mailto:travelsomora@gmail.com">
@@ -1356,19 +1257,21 @@
 </main>
 
 <footer class="om-footer">
-  © <span id="year"></span> Omora Travels ·
-  Your Journey, Our Priority · Demo only.
+  <div class="om-wrap">
+    © <span id="year"></span> Omora Travels · Your Journey, Our Priority ·
+    This demo does not issue tickets.
+  </div>
 </footer>
 
 <script>
 (() => {
   "use strict";
 
-  /* AIRPORT DATA — DOMESTIC + INTERNATIONAL */
+  // Offline airport autocomplete.
+  // The schedules and prices below remain demo-only.
 
-  const airportText = `
-BLR|Bengaluru|India;DEL|New Delhi|India;BOM|Mumbai|India;HYD|Hyderabad|India;MAA|Chennai|India
-CCU|Kolkata|India;GOI|Goa Dabolim|India;GOX|Goa Mopa|India;PNQ|Pune|India;AMD|Ahmedabad|India
+  const airportText = `BLR|Bengaluru|India;DEL|New Delhi|India;BOM|Mumbai|India;HYD|Hyderabad|India;MAA|Chennai|India
+CCU|Kolkata|India;GOI|Goa (Dabolim)|India;GOX|Goa (Mopa)|India;PNQ|Pune|India;AMD|Ahmedabad|India
 LKO|Lucknow|India;JAI|Jaipur|India;COK|Kochi|India;TRV|Thiruvananthapuram|India;CCJ|Kozhikode|India
 CNN|Kannur|India;IXZ|Port Blair|India;SXR|Srinagar|India;IXL|Leh|India;IXJ|Jammu|India
 ATQ|Amritsar|India;IXC|Chandigarh|India;DED|Dehradun|India;DHM|Dharamshala|India;KUU|Kullu|India
@@ -1376,70 +1279,94 @@ VNS|Varanasi|India;PAT|Patna|India;GAY|Gaya|India;BBI|Bhubaneswar|India;GAU|Guwa
 DIB|Dibrugarh|India;IXB|Bagdogra|India;IXA|Agartala|India;IMF|Imphal|India;AJL|Aizawl|India
 SHL|Shillong|India;DMU|Dimapur|India;VTZ|Visakhapatnam|India;VGA|Vijayawada|India;TIR|Tirupati|India
 RJA|Rajahmundry|India;IXM|Madurai|India;TRZ|Tiruchirappalli|India;CJB|Coimbatore|India;IXE|Mangaluru|India
-HBX|Hubballi|India;MYQ|Mysuru|India;IDR|Indore|India;BHO|Bhopal|India;NAG|Nagpur|India
-STV|Surat|India;BDQ|Vadodara|India;HSR|Rajkot|India;UDR|Udaipur|India;JDH|Jodhpur|India
-JSA|Jaisalmer|India;IXD|Prayagraj|India;GOP|Gorakhpur|India;AGR|Agra|India;RPR|Raipur|India
-IXR|Ranchi|India;DBR|Darbhanga|India;ISK|Nashik|India;KLH|Kolhapur|India
-DXB|Dubai|United Arab Emirates;DWC|Dubai|United Arab Emirates;AUH|Abu Dhabi|United Arab Emirates
-SHJ|Sharjah|United Arab Emirates;DOH|Doha|Qatar;BAH|Manama|Bahrain;MCT|Muscat|Oman
-KWI|Kuwait City|Kuwait;RUH|Riyadh|Saudi Arabia;JED|Jeddah|Saudi Arabia;DMM|Dammam|Saudi Arabia
-MED|Medina|Saudi Arabia;AMM|Amman|Jordan;BEY|Beirut|Lebanon;IST|Istanbul|Turkey
-SAW|Istanbul|Turkey;GYD|Baku|Azerbaijan;TBS|Tbilisi|Georgia;EVN|Yerevan|Armenia
-TAS|Tashkent|Uzbekistan;ALA|Almaty|Kazakhstan;KTM|Kathmandu|Nepal;PKR|Pokhara|Nepal
-DAC|Dhaka|Bangladesh;CMB|Colombo|Sri Lanka;MLE|Male|Maldives;KHI|Karachi|Pakistan
-LHE|Lahore|Pakistan;ISB|Islamabad|Pakistan;PBH|Paro|Bhutan;RGN|Yangon|Myanmar
-SIN|Singapore|Singapore;KUL|Kuala Lumpur|Malaysia;PEN|Penang|Malaysia;LGK|Langkawi|Malaysia
-BKK|Bangkok|Thailand;DMK|Bangkok|Thailand;HKT|Phuket|Thailand;CNX|Chiang Mai|Thailand
-KBV|Krabi|Thailand;USM|Ko Samui|Thailand;DPS|Bali|Indonesia;CGK|Jakarta|Indonesia
-SUB|Surabaya|Indonesia;LOP|Lombok|Indonesia;MNL|Manila|Philippines;CEB|Cebu|Philippines
-HAN|Hanoi|Vietnam;SGN|Ho Chi Minh City|Vietnam;DAD|Da Nang|Vietnam;PQC|Phu Quoc|Vietnam
-SAI|Siem Reap|Cambodia;VTE|Vientiane|Laos;HKG|Hong Kong|Hong Kong;MFM|Macau|Macau
-TPE|Taipei|Taiwan;PVG|Shanghai|China;SHA|Shanghai|China;PEK|Beijing|China
-PKX|Beijing|China;CAN|Guangzhou|China;SZX|Shenzhen|China;CTU|Chengdu|China
-NRT|Tokyo|Japan;HND|Tokyo|Japan;KIX|Osaka|Japan;NGO|Nagoya|Japan
-CTS|Sapporo|Japan;FUK|Fukuoka|Japan;ICN|Seoul|South Korea;GMP|Seoul|South Korea
-PUS|Busan|South Korea;CJU|Jeju|South Korea
-LHR|London|United Kingdom;LGW|London|United Kingdom;STN|London|United Kingdom
-LTN|London|United Kingdom;LCY|London|United Kingdom;MAN|Manchester|United Kingdom
-BHX|Birmingham|United Kingdom;EDI|Edinburgh|United Kingdom;GLA|Glasgow|United Kingdom
-DUB|Dublin|Ireland;CDG|Paris|France;ORY|Paris|France;NCE|Nice|France
-LYS|Lyon|France;AMS|Amsterdam|Netherlands;BRU|Brussels|Belgium
-FRA|Frankfurt|Germany;MUC|Munich|Germany;BER|Berlin|Germany;DUS|Dusseldorf|Germany
-HAM|Hamburg|Germany;ZRH|Zurich|Switzerland;GVA|Geneva|Switzerland
-VIE|Vienna|Austria;PRG|Prague|Czech Republic;BUD|Budapest|Hungary
-WAW|Warsaw|Poland;CPH|Copenhagen|Denmark;OSL|Oslo|Norway
-ARN|Stockholm|Sweden;HEL|Helsinki|Finland;KEF|Reykjavik|Iceland
-FCO|Rome|Italy;MXP|Milan|Italy;VCE|Venice|Italy;NAP|Naples|Italy
-MAD|Madrid|Spain;BCN|Barcelona|Spain;AGP|Malaga|Spain;PMI|Palma de Mallorca|Spain
-IBZ|Ibiza|Spain;LIS|Lisbon|Portugal;OPO|Porto|Portugal
-ATH|Athens|Greece;JTR|Santorini|Greece;JMK|Mykonos|Greece
-ZAG|Zagreb|Croatia;DBV|Dubrovnik|Croatia;BEG|Belgrade|Serbia;OTP|Bucharest|Romania
-JFK|New York|United States;EWR|Newark|United States;LGA|New York|United States
-BOS|Boston|United States;IAD|Washington DC|United States;DCA|Washington DC|United States
-ATL|Atlanta|United States;MIA|Miami|United States;MCO|Orlando|United States
-IAH|Houston|United States;DFW|Dallas|United States;AUS|Austin|United States
-DEN|Denver|United States;PHX|Phoenix|United States;LAS|Las Vegas|United States
-LAX|Los Angeles|United States;SAN|San Diego|United States;SFO|San Francisco|United States
-SJC|San Jose|United States;SEA|Seattle|United States;PDX|Portland|United States
-ORD|Chicago|United States;DTW|Detroit|United States;HNL|Honolulu|United States
-YYZ|Toronto|Canada;YTZ|Toronto|Canada;YVR|Vancouver|Canada;YUL|Montreal|Canada
-YYC|Calgary|Canada;YEG|Edmonton|Canada;YOW|Ottawa|Canada
-MEX|Mexico City|Mexico;CUN|Cancun|Mexico;GDL|Guadalajara|Mexico
-PTY|Panama City|Panama;SJO|San Jose|Costa Rica;HAV|Havana|Cuba
-PUJ|Punta Cana|Dominican Republic;BOG|Bogota|Colombia;MDE|Medellin|Colombia
-LIM|Lima|Peru;CUZ|Cusco|Peru;UIO|Quito|Ecuador;SCL|Santiago|Chile
-EZE|Buenos Aires|Argentina;GRU|Sao Paulo|Brazil;GIG|Rio de Janeiro|Brazil
-JNB|Johannesburg|South Africa;CPT|Cape Town|South Africa;DUR|Durban|South Africa
-NBO|Nairobi|Kenya;MBA|Mombasa|Kenya;KGL|Kigali|Rwanda
-DAR|Dar es Salaam|Tanzania;ZNZ|Zanzibar|Tanzania;ADD|Addis Ababa|Ethiopia
-CAI|Cairo|Egypt;SSH|Sharm El Sheikh|Egypt;CMN|Casablanca|Morocco
-RAK|Marrakech|Morocco;TUN|Tunis|Tunisia;LOS|Lagos|Nigeria;ABV|Abuja|Nigeria
-ACC|Accra|Ghana;SYD|Sydney|Australia;MEL|Melbourne|Australia
-BNE|Brisbane|Australia;PER|Perth|Australia;ADL|Adelaide|Australia
-OOL|Gold Coast|Australia;CNS|Cairns|Australia;AKL|Auckland|New Zealand
-WLG|Wellington|New Zealand;CHC|Christchurch|New Zealand;ZQN|Queenstown|New Zealand
-NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
-`;
+HBX|Hubballi|India;MYQ|Mysuru|India;IDR|Indore|India;BHO|Bhopal|India;JLR|Jabalpur|India
+NAG|Nagpur|India;IXU|Chhatrapati Sambhajinagar|India;STV|Surat|India;BDQ|Vadodara|India;HSR|Rajkot|India
+JGA|Jamnagar|India;UDR|Udaipur|India;JDH|Jodhpur|India;JSA|Jaisalmer|India;IXD|Prayagraj|India
+GOP|Gorakhpur|India;AGR|Agra|India;RPR|Raipur|India;IXR|Ranchi|India;DBR|Darbhanga|India
+ISK|Nashik|India;KLH|Kolhapur|India;HDO|Hindon|India;DIU|Diu|India;DXB|Dubai|United Arab Emirates
+DWC|Dubai|United Arab Emirates;AUH|Abu Dhabi|United Arab Emirates;SHJ|Sharjah|United Arab Emirates;RKT|Ras Al Khaimah|United Arab Emirates;DOH|Doha|Qatar
+BAH|Manama|Bahrain;MCT|Muscat|Oman;SLL|Salalah|Oman;KWI|Kuwait City|Kuwait;RUH|Riyadh|Saudi Arabia
+JED|Jeddah|Saudi Arabia;DMM|Dammam|Saudi Arabia;MED|Medina|Saudi Arabia;AHB|Abha|Saudi Arabia;AMM|Amman|Jordan
+AQJ|Aqaba|Jordan;BEY|Beirut|Lebanon;TLV|Tel Aviv|Israel;EBL|Erbil|Iraq;BGW|Baghdad|Iraq
+IKA|Tehran|Iran;IST|Istanbul|Turkey;SAW|Istanbul|Turkey;AYT|Antalya|Turkey;ESB|Ankara|Turkey
+ADB|Izmir|Turkey;BJV|Bodrum|Turkey;DLM|Dalaman|Turkey;GYD|Baku|Azerbaijan;TBS|Tbilisi|Georgia
+KUT|Kutaisi|Georgia;EVN|Yerevan|Armenia;TAS|Tashkent|Uzbekistan;SKD|Samarkand|Uzbekistan;ALA|Almaty|Kazakhstan
+NQZ|Astana|Kazakhstan;FRU|Bishkek|Kyrgyzstan;DYU|Dushanbe|Tajikistan;KTM|Kathmandu|Nepal;PKR|Pokhara|Nepal
+DAC|Dhaka|Bangladesh;CGP|Chattogram|Bangladesh;ZYL|Sylhet|Bangladesh;CMB|Colombo|Sri Lanka;HRI|Hambantota|Sri Lanka
+MLE|Malé|Maldives;GAN|Addu City|Maldives;KHI|Karachi|Pakistan;LHE|Lahore|Pakistan;ISB|Islamabad|Pakistan
+PEW|Peshawar|Pakistan;SKT|Sialkot|Pakistan;PBH|Paro|Bhutan;RGN|Yangon|Myanmar;MDL|Mandalay|Myanmar
+SIN|Singapore|Singapore;KUL|Kuala Lumpur|Malaysia;SZB|Subang|Malaysia;PEN|Penang|Malaysia;LGK|Langkawi|Malaysia
+BKI|Kota Kinabalu|Malaysia;KCH|Kuching|Malaysia;JHB|Johor Bahru|Malaysia;BKK|Bangkok|Thailand;DMK|Bangkok|Thailand
+HKT|Phuket|Thailand;CNX|Chiang Mai|Thailand;KBV|Krabi|Thailand;USM|Ko Samui|Thailand;HDY|Hat Yai|Thailand
+UTP|Pattaya|Thailand;DPS|Bali|Indonesia;CGK|Jakarta|Indonesia;HLP|Jakarta|Indonesia;SUB|Surabaya|Indonesia
+YIA|Yogyakarta|Indonesia;LOP|Lombok|Indonesia;KNO|Medan|Indonesia;UPG|Makassar|Indonesia;MNL|Manila|Philippines
+CEB|Cebu|Philippines;CRK|Angeles City|Philippines;DVO|Davao|Philippines;PPS|Puerto Princesa|Philippines;MPH|Caticlan|Philippines
+HAN|Hanoi|Vietnam;SGN|Ho Chi Minh City|Vietnam;DAD|Da Nang|Vietnam;CXR|Nha Trang|Vietnam;PQC|Phu Quoc|Vietnam
+KTI|Phnom Penh|Cambodia;SAI|Siem Reap|Cambodia;KOS|Sihanoukville|Cambodia;VTE|Vientiane|Laos;LPQ|Luang Prabang|Laos
+HKG|Hong Kong|Hong Kong;MFM|Macau|Macau;TPE|Taipei|Taiwan;TSA|Taipei|Taiwan;KHH|Kaohsiung|Taiwan
+PVG|Shanghai|China;SHA|Shanghai|China;PEK|Beijing|China;PKX|Beijing|China;CAN|Guangzhou|China
+SZX|Shenzhen|China;CTU|Chengdu|China;TFU|Chengdu|China;XIY|Xi'an|China;HGH|Hangzhou|China
+NKG|Nanjing|China;XMN|Xiamen|China;WUH|Wuhan|China;KMG|Kunming|China;CKG|Chongqing|China
+TAO|Qingdao|China;NRT|Tokyo|Japan;HND|Tokyo|Japan;KIX|Osaka|Japan;ITM|Osaka|Japan
+NGO|Nagoya|Japan;CTS|Sapporo|Japan;FUK|Fukuoka|Japan;OKA|Okinawa|Japan;HIJ|Hiroshima|Japan
+ICN|Seoul|South Korea;GMP|Seoul|South Korea;PUS|Busan|South Korea;CJU|Jeju|South Korea;UBN|Ulaanbaatar|Mongolia
+LHR|London|United Kingdom;LGW|London|United Kingdom;STN|London|United Kingdom;LTN|London|United Kingdom;LCY|London|United Kingdom
+MAN|Manchester|United Kingdom;BHX|Birmingham|United Kingdom;EDI|Edinburgh|United Kingdom;GLA|Glasgow|United Kingdom;BRS|Bristol|United Kingdom
+NCL|Newcastle|United Kingdom;LPL|Liverpool|United Kingdom;BFS|Belfast|United Kingdom;DUB|Dublin|Ireland;ORK|Cork|Ireland
+SNN|Shannon|Ireland;CDG|Paris|France;ORY|Paris|France;BVA|Paris Beauvais|France;NCE|Nice|France
+LYS|Lyon|France;MRS|Marseille|France;TLS|Toulouse|France;BOD|Bordeaux|France;NTE|Nantes|France
+AMS|Amsterdam|Netherlands;RTM|Rotterdam|Netherlands;EIN|Eindhoven|Netherlands;BRU|Brussels|Belgium;CRL|Brussels Charleroi|Belgium
+LUX|Luxembourg|Luxembourg;FRA|Frankfurt|Germany;MUC|Munich|Germany;BER|Berlin|Germany;DUS|Düsseldorf|Germany
+HAM|Hamburg|Germany;STR|Stuttgart|Germany;CGN|Cologne|Germany;HAJ|Hannover|Germany;ZRH|Zurich|Switzerland
+GVA|Geneva|Switzerland;BSL|Basel|Switzerland;VIE|Vienna|Austria;SZG|Salzburg|Austria;INN|Innsbruck|Austria
+PRG|Prague|Czech Republic;BUD|Budapest|Hungary;WAW|Warsaw|Poland;KRK|Krakow|Poland;GDN|Gdansk|Poland
+CPH|Copenhagen|Denmark;BLL|Billund|Denmark;OSL|Oslo|Norway;BGO|Bergen|Norway;ARN|Stockholm|Sweden
+GOT|Gothenburg|Sweden;HEL|Helsinki|Finland;KEF|Reykjavik|Iceland;FCO|Rome|Italy;CIA|Rome|Italy
+MXP|Milan|Italy;LIN|Milan|Italy;BGY|Milan Bergamo|Italy;VCE|Venice|Italy;BLQ|Bologna|Italy
+NAP|Naples|Italy;FLR|Florence|Italy;PSA|Pisa|Italy;CTA|Catania|Italy;PMO|Palermo|Italy
+MAD|Madrid|Spain;BCN|Barcelona|Spain;AGP|Malaga|Spain;ALC|Alicante|Spain;PMI|Palma de Mallorca|Spain
+IBZ|Ibiza|Spain;SVQ|Seville|Spain;VLC|Valencia|Spain;BIO|Bilbao|Spain;LPA|Gran Canaria|Spain
+TFS|Tenerife|Spain;LIS|Lisbon|Portugal;OPO|Porto|Portugal;FAO|Faro|Portugal;FNC|Funchal|Portugal
+ATH|Athens|Greece;SKG|Thessaloniki|Greece;HER|Heraklion|Greece;RHO|Rhodes|Greece;JTR|Santorini|Greece
+JMK|Mykonos|Greece;ZAG|Zagreb|Croatia;SPU|Split|Croatia;DBV|Dubrovnik|Croatia;LJU|Ljubljana|Slovenia
+SJJ|Sarajevo|Bosnia and Herzegovina;BEG|Belgrade|Serbia;TGD|Podgorica|Montenegro;TIV|Tivat|Montenegro;TIA|Tirana|Albania
+SKP|Skopje|North Macedonia;SOF|Sofia|Bulgaria;OTP|Bucharest|Romania;CLJ|Cluj-Napoca|Romania;RIX|Riga|Latvia
+VNO|Vilnius|Lithuania;TLL|Tallinn|Estonia;SVO|Moscow|Russia;DME|Moscow|Russia;VKO|Moscow|Russia
+LED|Saint Petersburg|Russia;JFK|New York|United States;EWR|Newark|United States;LGA|New York|United States;BOS|Boston|United States
+PHL|Philadelphia|United States;IAD|Washington DC|United States;DCA|Washington DC|United States;BWI|Baltimore|United States;ATL|Atlanta|United States
+MIA|Miami|United States;FLL|Fort Lauderdale|United States;MCO|Orlando|United States;TPA|Tampa|United States;CLT|Charlotte|United States
+RDU|Raleigh|United States;BNA|Nashville|United States;MSY|New Orleans|United States;IAH|Houston|United States;HOU|Houston|United States
+DFW|Dallas|United States;DAL|Dallas|United States;AUS|Austin|United States;SAT|San Antonio|United States;DEN|Denver|United States
+PHX|Phoenix|United States;LAS|Las Vegas|United States;SLC|Salt Lake City|United States;LAX|Los Angeles|United States;BUR|Burbank|United States
+SNA|Orange County|United States;SAN|San Diego|United States;SFO|San Francisco|United States;SJC|San Jose|United States;OAK|Oakland|United States
+SEA|Seattle|United States;PDX|Portland|United States;MSP|Minneapolis|United States;ORD|Chicago|United States;MDW|Chicago|United States
+DTW|Detroit|United States;CLE|Cleveland|United States;PIT|Pittsburgh|United States;STL|St Louis|United States;IND|Indianapolis|United States
+MCI|Kansas City|United States;CMH|Columbus|United States;CVG|Cincinnati|United States;HNL|Honolulu|United States;OGG|Maui|United States
+YYZ|Toronto|Canada;YTZ|Toronto|Canada;YVR|Vancouver|Canada;YUL|Montreal|Canada;YOW|Ottawa|Canada
+YYC|Calgary|Canada;YEG|Edmonton|Canada;YWG|Winnipeg|Canada;YHZ|Halifax|Canada;YQB|Quebec City|Canada
+YYJ|Victoria|Canada;YYT|St John's|Canada;MEX|Mexico City|Mexico;NLU|Mexico City|Mexico;CUN|Cancun|Mexico
+GDL|Guadalajara|Mexico;MTY|Monterrey|Mexico;SJD|Los Cabos|Mexico;PVR|Puerto Vallarta|Mexico;TIJ|Tijuana|Mexico
+PTY|Panama City|Panama;SJO|San José|Costa Rica;GUA|Guatemala City|Guatemala;SAL|San Salvador|El Salvador;HAV|Havana|Cuba
+PUJ|Punta Cana|Dominican Republic;SDQ|Santo Domingo|Dominican Republic;KIN|Kingston|Jamaica;MBJ|Montego Bay|Jamaica;NAS|Nassau|Bahamas
+AUA|Oranjestad|Aruba;BOG|Bogotá|Colombia;MDE|Medellín|Colombia;CTG|Cartagena|Colombia;LIM|Lima|Peru
+CUZ|Cusco|Peru;UIO|Quito|Ecuador;GYE|Guayaquil|Ecuador;LPB|La Paz|Bolivia;VVI|Santa Cruz|Bolivia
+SCL|Santiago|Chile;EZE|Buenos Aires|Argentina;AEP|Buenos Aires|Argentina;GRU|São Paulo|Brazil;CGH|São Paulo|Brazil
+VCP|Campinas|Brazil;GIG|Rio de Janeiro|Brazil;SDU|Rio de Janeiro|Brazil;BSB|Brasília|Brazil;CNF|Belo Horizonte|Brazil
+SSA|Salvador|Brazil;REC|Recife|Brazil;FOR|Fortaleza|Brazil;CWB|Curitiba|Brazil;IGU|Foz do Iguaçu|Brazil
+ASU|Asunción|Paraguay;MVD|Montevideo|Uruguay;JNB|Johannesburg|South Africa;CPT|Cape Town|South Africa;DUR|Durban|South Africa
+PLZ|Gqeberha|South Africa;LUN|Lusaka|Zambia;LVI|Livingstone|Zambia;HRE|Harare|Zimbabwe;VFA|Victoria Falls|Zimbabwe
+GBE|Gaborone|Botswana;WDH|Windhoek|Namibia;MPM|Maputo|Mozambique;NBO|Nairobi|Kenya;MBA|Mombasa|Kenya
+EBB|Entebbe|Uganda;KGL|Kigali|Rwanda;DAR|Dar es Salaam|Tanzania;JRO|Kilimanjaro|Tanzania;ZNZ|Zanzibar|Tanzania
+ADD|Addis Ababa|Ethiopia;JIB|Djibouti City|Djibouti;CAI|Cairo|Egypt;SPX|Cairo|Egypt;HRG|Hurghada|Egypt
+SSH|Sharm El Sheikh|Egypt;LXR|Luxor|Egypt;HBE|Alexandria|Egypt;CMN|Casablanca|Morocco;RAK|Marrakech|Morocco
+RBA|Rabat|Morocco;TNG|Tangier|Morocco;AGA|Agadir|Morocco;ALG|Algiers|Algeria;TUN|Tunis|Tunisia
+MIR|Monastir|Tunisia;DJE|Djerba|Tunisia;LOS|Lagos|Nigeria;ABV|Abuja|Nigeria;ACC|Accra|Ghana
+ABJ|Abidjan|Ivory Coast;DSS|Dakar|Senegal;BJL|Banjul|Gambia;FNA|Freetown|Sierra Leone;ROB|Monrovia|Liberia
+SYD|Sydney|Australia;MEL|Melbourne|Australia;AVV|Melbourne|Australia;BNE|Brisbane|Australia;PER|Perth|Australia
+ADL|Adelaide|Australia;CBR|Canberra|Australia;OOL|Gold Coast|Australia;CNS|Cairns|Australia;DRW|Darwin|Australia
+HBA|Hobart|Australia;AKL|Auckland|New Zealand;WLG|Wellington|New Zealand;CHC|Christchurch|New Zealand;ZQN|Queenstown|New Zealand
+DUD|Dunedin|New Zealand;NAN|Nadi|Fiji;SUV|Suva|Fiji;PPT|Papeete|French Polynesia;NOU|Nouméa|New Caledonia
+POM|Port Moresby|Papua New Guinea;GUM|Guam|Guam;APW|Apia|Samoa;TBU|Nuku'alofa|Tonga;VLI|Port Vila|Vanuatu`;
 
   const airports = airportText.trim()
     .split(/[;\n]+/)
@@ -1447,32 +1374,20 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
     .filter(Boolean)
     .map(row => {
       const [code, city, country] = row.split("|");
-      return { code, city, country };
+      return {code,city,country};
     });
 
-  const byCode = new Map(
-    airports.map(a => [a.code, a])
-  );
-
+  const byCode = new Map(airports.map(a => [a.code,a]));
   const el = id => document.getElementById(id);
+  const money = amount => "₹" + amount.toLocaleString("en-IN");
 
-  const money = amount =>
-    "₹" + amount.toLocaleString("en-IN");
+  const tripRadios = [
+    ...document.querySelectorAll('input[name="tripType"]')
+  ];
 
-  const passenger = {
-    adults:1,
-    children:0,
-    infants:0
-  };
-
-  let selected = {
-    out:null,
-    back:null
-  };
-
+  const passenger = {adults:1,children:0,infants:0};
+  let selected = {out:null,back:null};
   let currentSearch = null;
-
-  /* DEMO FLIGHTS */
 
   const demoFlights = {
     out: [
@@ -1483,7 +1398,6 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
       {id:"o5",airline:"IndiGo",start:"19:45",end:"02:10",mins:385,stops:2,price:3900},
       {id:"o6",airline:"Air India",start:"22:15",end:"01:00",mins:165,stops:0,price:8900}
     ],
-
     back: [
       {id:"r1",airline:"IndiGo",start:"06:10",end:"08:55",mins:165,stops:0,price:4900},
       {id:"r2",airline:"Air India",start:"11:40",end:"14:20",mins:160,stops:0,price:7800},
@@ -1493,9 +1407,7 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
     ]
   };
 
-  /* DATE FUNCTIONS */
-
-  function todayLocal() {
+  function dateToday() {
     const d = new Date();
     return [
       d.getFullYear(),
@@ -1505,10 +1417,9 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
   }
 
   el("year").textContent = new Date().getFullYear();
-
-  el("departure").min = todayLocal();
-  el("departure").value = todayLocal();
-  el("returnDate").min = todayLocal();
+  el("departure").min = dateToday();
+  el("departure").value = dateToday();
+  el("returnDate").min = dateToday();
 
   function roundTrip() {
     return el("searchForm").elements.tripType.value === "return";
@@ -1517,14 +1428,19 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
   function updateTrip() {
     const round = roundTrip();
 
+    el("flightSearchFields").classList.toggle("is-oneway",!round);
+
     el("returnField").hidden = !round;
     el("returnDate").disabled = !round;
     el("returnDate").required = round;
 
-    const minimum = el("departure").value || todayLocal();
+    const minimum = el("departure").value || dateToday();
     el("returnDate").min = minimum;
 
-    if (
+    if (!round) {
+      el("returnDate").value = "";
+      el("returnDate").setCustomValidity("");
+    } else if (
       el("returnDate").value &&
       el("returnDate").value < minimum
     ) {
@@ -1536,15 +1452,12 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
     }
   }
 
-  document.querySelectorAll('input[name="tripType"]')
-    .forEach(radio => {
-      radio.addEventListener("change",updateTrip);
-    });
+  tripRadios.forEach(r => {
+    r.addEventListener("change",updateTrip);
+  });
 
   el("departure").addEventListener("change",updateTrip);
   updateTrip();
-
-  /* TRAVELLER SYSTEM */
 
   function updatePassengers() {
     const total =
@@ -1554,18 +1467,24 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
 
     const parts = [
       passenger.adults + " Adult" +
-      (passenger.adults === 1 ? "" : "s")
+      (passenger.adults===1 ? "" : "s")
     ];
 
     if (passenger.children) {
-      parts.push(passenger.children + " Children");
+      parts.push(
+        passenger.children + " Child" +
+        (passenger.children===1 ? "" : "ren")
+      );
     }
 
     if (passenger.infants) {
-      parts.push(passenger.infants + " Infants");
+      parts.push(
+        passenger.infants + " Infant" +
+        (passenger.infants===1 ? "" : "s")
+      );
     }
 
-    el("travellerText").textContent = "👤 " + parts.join(", ");
+    el("travellerText").textContent = parts.join(", ");
 
     for (const type of ["adults","children","infants"]) {
       el(type+"Count").textContent = passenger[type];
@@ -1579,46 +1498,36 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
         const next = passenger[type] + step;
 
         button.disabled =
-          next < (type === "adults" ? 1 : 0) ||
+          next < (type==="adults" ? 1 : 0) ||
           (step > 0 && total >= 9) ||
-          (type === "infants" && next > passenger.adults) ||
-          (type === "adults" && next < passenger.infants);
+          (type==="infants" && next > passenger.adults) ||
+          (type==="adults" && next < passenger.infants);
       });
   }
 
   document.querySelectorAll("[data-type][data-step]")
-    .forEach(button => {
-      button.addEventListener("click", () => {
-        if (button.disabled) return;
+    .forEach(button => button.addEventListener("click",() => {
+      if (button.disabled) return;
+      passenger[button.dataset.type] += Number(button.dataset.step);
+      updatePassengers();
+    }));
 
-        passenger[button.dataset.type] +=
-          Number(button.dataset.step);
-
-        updatePassengers();
-      });
-    });
-
-  function showTravellers(show) {
+  function showPax(show) {
     el("travellerPop").hidden = !show;
-
-    el("travellerTrigger").setAttribute(
-      "aria-expanded",
-      String(show)
-    );
+    el("travellerTrigger")
+      .setAttribute("aria-expanded",String(show));
   }
 
-  el("travellerTrigger").addEventListener("click", () => {
-    showTravellers(el("travellerPop").hidden);
+  el("travellerTrigger").addEventListener("click",() => {
+    showPax(el("travellerPop").hidden);
   });
 
-  el("travellerDone").addEventListener("click", () => {
-    showTravellers(false);
+  el("travellerDone").addEventListener("click",() => {
+    showPax(false);
     el("travellerTrigger").focus();
   });
 
   updatePassengers();
-
-  /* FARE CATEGORIES */
 
   const fareNames = {
     regular:"Regular",
@@ -1628,15 +1537,19 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
   };
 
   const fareMessages = {
-    regular:"🎫 Regular fare selected.",
-    student:"🎓 Student fare selected. Student ID and airline eligibility may be required. No demo discount applied.",
-    senior:"👴 Senior Citizen fare selected. Age proof may be required. No demo discount applied.",
-    armed:"🪖 Armed Forces fare selected. Valid military or dependent documents may be required. No demo discount applied."
+    regular:
+      "🎫 Regular fare selected. Standard fares apply when a real booking provider is connected.",
+    student:
+      "🎓 Student fare: educational proof may be required. Eligibility, route and booking-channel rules depend on the airline. No demo discount is applied.",
+    senior:
+      "👴 Senior Citizen fare: age and ID checks apply; many airlines use age 60+, but verify each airline's rules. No demo discount is applied.",
+    armed:
+      "🪖 Armed Forces fare: valid military or dependent ID and airline-specific eligibility may be required. No demo discount is applied."
   };
 
   document.querySelectorAll('input[name="fareType"]')
     .forEach(input => {
-      input.addEventListener("change", () => {
+      input.addEventListener("change",() => {
         if (input.checked) {
           el("fareInfo").textContent = fareMessages[input.value];
 
@@ -1647,57 +1560,56 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
       });
     });
 
-  /* AIRPORT AUTOCOMPLETE */
+  const dropdownState = {};
 
-  const dropdowns = {};
-
-  function setupAirport(inputId,listId,hintId) {
-    const input = el(inputId);
+  function setupAirport(id,listId,hintId) {
+    const input = el(id);
     const list = el(listId);
     const hint = el(hintId);
-
     let matches = [];
 
-    function close() {
+    const close = () => {
       list.hidden = true;
       input.setAttribute("aria-expanded","false");
-    }
+    };
 
-    function choose(airport) {
-      input.value = airport.code;
-      hint.textContent = airport.city + ", " + airport.country;
+    const choose = a => {
+      input.value = a.code;
+      hint.textContent = a.city + ", " + a.country;
       input.setCustomValidity("");
       close();
-    }
+    };
 
-    function render() {
+    const render = () => {
       const query = input.value.trim().toLowerCase();
 
       matches = query
         ? airports.filter(a =>
             (a.code+" "+a.city+" "+a.country)
-              .toLowerCase().includes(query)
+              .toLowerCase()
+              .includes(query)
           ).slice(0,8)
         : ["BLR","DEL","BOM","DXB","SIN","LHR","JFK","DOH"]
-            .map(code => byCode.get(code))
+            .map(c => byCode.get(c))
             .filter(Boolean);
 
       list.replaceChildren();
 
       if (!matches.length) {
-        const empty = document.createElement("div");
-        empty.className = "om-option";
-        empty.textContent = "No matching airport";
-        list.appendChild(empty);
+        const d = document.createElement("div");
+        d.className = "om-option";
+        d.textContent = "No matching airport";
+        list.appendChild(d);
       }
 
       matches.forEach(a => {
-        const option = document.createElement("button");
-        option.type = "button";
-        option.className = "om-option";
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "om-option";
+        b.setAttribute("role","option");
 
         const description = document.createElement("span");
-        description.textContent = "✈ " + a.city;
+        description.textContent = a.city;
 
         const small = document.createElement("small");
         small.textContent = a.country;
@@ -1707,20 +1619,17 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
         code.className = "om-code";
         code.textContent = a.code;
 
-        option.append(description,code);
+        b.append(description,code);
 
-        option.addEventListener("mousedown",e => {
-          e.preventDefault();
-        });
+        b.addEventListener("mousedown",e => e.preventDefault());
+        b.addEventListener("click",() => choose(a));
 
-        option.addEventListener("click",() => choose(a));
-
-        list.appendChild(option);
+        list.appendChild(b);
       });
 
       list.hidden = false;
       input.setAttribute("aria-expanded","true");
-    }
+    };
 
     input.addEventListener("focus",() => {
       input.select();
@@ -1734,22 +1643,20 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
     });
 
     input.addEventListener("keydown",e => {
-      if (e.key === "Escape") close();
+      if (e.key==="Escape") close();
 
-      if (e.key === "Enter" &&
-          !list.hidden &&
-          matches.length) {
+      if (e.key==="Enter" && !list.hidden && matches.length) {
         e.preventDefault();
         choose(matches[0]);
       }
 
-      if (e.key === "ArrowDown" && !list.hidden) {
+      if (e.key==="ArrowDown" && !list.hidden) {
         e.preventDefault();
         list.querySelector("button")?.focus();
       }
     });
 
-    dropdowns[inputId] = {close};
+    dropdownState[id] = {close};
   }
 
   setupAirport("origin","originList","originHint");
@@ -1757,40 +1664,39 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
 
   document.addEventListener("pointerdown",e => {
     if (!el("originField").contains(e.target)) {
-      dropdowns.origin.close();
+      dropdownState.origin.close();
     }
 
     if (!el("destinationField").contains(e.target)) {
-      dropdowns.destination.close();
+      dropdownState.destination.close();
     }
 
     if (
       !el("travellersField").contains(e.target) &&
       !el("travellerPop").contains(e.target)
     ) {
-      showTravellers(false);
+      showPax(false);
     }
   });
 
   document.addEventListener("keydown",e => {
-    if (e.key === "Escape") showTravellers(false);
+    if (e.key==="Escape") showPax(false);
   });
 
   function resolveAirport(inputId,hintId) {
     const input = el(inputId);
-    const value = input.value.trim();
+    const v = input.value.trim();
 
-    const found = byCode.get(value.toUpperCase()) ||
+    const found =
+      byCode.get(v.toUpperCase()) ||
       airports.find(a =>
-        a.city.toLowerCase() === value.toLowerCase()
+        a.city.toLowerCase()===v.toLowerCase()
       );
 
     if (found) {
       input.value = found.code;
+      el(hintId).textContent = found.city + ", " + found.country;
       input.setCustomValidity("");
-      el(hintId).textContent =
-        found.city + ", " + found.country;
-
       return found;
     }
 
@@ -1803,161 +1709,149 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
     return null;
   }
 
-  /* FILTERS */
-
   const airlines = [
     ...new Set(
-      [...demoFlights.out,...demoFlights.back]
-        .map(f => f.airline)
+      [...demoFlights.out,...demoFlights.back].map(f => f.airline)
     )
   ].sort();
 
   for (const name of airlines) {
     const label = document.createElement("label");
-    const checkbox = document.createElement("input");
+    const check = document.createElement("input");
 
-    checkbox.type = "checkbox";
-    checkbox.value = name;
-    checkbox.name = "airline";
-    checkbox.checked = true;
+    check.type = "checkbox";
+    check.value = name;
+    check.name = "airline";
+    check.checked = true;
 
     label.append(
-      checkbox,
+      check,
       document.createTextNode(" "+name)
     );
 
     el("airlineFilters").appendChild(label);
   }
 
-  function timeBand(time) {
+  function band(time) {
     const hour = Number(time.slice(0,2));
-
-    return hour < 6
+    return hour<6
       ? "early"
-      : hour < 12
+      : hour<12
       ? "morning"
-      : hour < 18
+      : hour<18
       ? "afternoon"
       : "evening";
   }
 
-  function filteredFlights(leg) {
+  function filtered(leg) {
     const ceiling = Number(el("maxPrice").value);
 
     const stops = [
       ...document.querySelectorAll('input[name="stops"]:checked')
     ].map(x => Number(x.value));
 
-    const allowedAirlines = new Set(
-      [...document.querySelectorAll('input[name="airline"]:checked')]
-        .map(x => x.value)
-    );
+    const selectedAirlines = new Set([
+      ...document.querySelectorAll('input[name="airline"]:checked')
+    ].map(x => x.value));
 
-    const departBand = el("departureBand").value;
-    const arriveBand = el("arrivalBand").value;
+    const d = el("departureBand").value;
+    const a = el("arrivalBand").value;
     const sort = el("sortBy").value;
 
     return demoFlights[leg]
       .filter(f =>
-        f.price <= ceiling &&
+        f.price<=ceiling &&
         stops.includes(Math.min(f.stops,2)) &&
-        allowedAirlines.has(f.airline) &&
-        (departBand === "all" ||
-         timeBand(f.start) === departBand) &&
-        (arriveBand === "all" ||
-         timeBand(f.end) === arriveBand)
+        selectedAirlines.has(f.airline) &&
+        (d==="all" || band(f.start)===d) &&
+        (a==="all" || band(f.end)===a)
       )
-      .sort((a,b) =>
-        sort === "price"
-          ? a.price - b.price
-          : sort === "earliest"
-          ? a.start.localeCompare(b.start)
-          : a.mins - b.mins
+      .sort((x,y) =>
+        sort==="price"
+          ? x.price-y.price
+          : sort==="earliest"
+          ? x.start.localeCompare(y.start)
+          : x.mins-y.mins
       );
   }
 
-  /* FLIGHT CARDS */
-
-  function makeNode(tag,className,text) {
-    const node = document.createElement(tag);
-
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-
-    return node;
+  function node(tag,cls,text) {
+    const x = document.createElement(tag);
+    if (cls) x.className = cls;
+    if (text!==undefined) x.textContent = text;
+    return x;
   }
 
-  function createFlight(flight,leg) {
-    const chosen = selected[leg] === flight.id;
+  function createFlight(f,leg) {
+    const chosen = selected[leg]===f.id;
 
-    const card = makeNode(
+    const card = node(
       "button",
-      "om-flight" + (chosen ? " selected" : "")
+      "om-flight"+(chosen ? " selected" : "")
     );
 
     card.type = "button";
     card.setAttribute("aria-pressed",String(chosen));
 
-    const airline = makeNode("div","om-airline");
-
+    const airline = node("div","om-airline");
     airline.append(
-      makeNode("span","om-plane","✈"),
-      makeNode("span","",flight.airline)
+      node("span","om-plane","✈"),
+      node("span","",f.airline)
     );
 
-    const schedule = makeNode("div","om-schedule");
+    const schedule = node("div","om-schedule");
 
-    const left = makeNode("div");
-
+    const left = node("div");
     left.append(
-      makeNode("strong","",flight.start),
-      makeNode("small","",
-        leg === "out"
+      node("strong","",f.start),
+      node("small","",
+        leg==="out"
           ? currentSearch.origin
           : currentSearch.destination)
     );
 
-    const middle = makeNode(
+    const middle = node(
       "div",
       "om-middle",
-      Math.floor(flight.mins/60) + "h " +
-      String(flight.mins%60).padStart(2,"0") + "m"
+      Math.floor(f.mins/60)+"h "+
+      String(f.mins%60).padStart(2,"0")+"m"
     );
 
     middle.append(
-      makeNode("div","",
-        flight.stops === 0
+      node(
+        "div",
+        "",
+        f.stops===0
           ? "Non-stop"
-          : flight.stops === 1
+          : f.stops===1
           ? "1 stop"
-          : "2+ stops")
+          : "2+ stops"
+      )
     );
 
-    const right = makeNode("div");
+    const right = node("div");
     right.style.textAlign = "right";
-
     right.append(
-      makeNode("strong","",flight.end),
-      makeNode("small","",
-        leg === "out"
+      node("strong","",f.end),
+      node("small","",
+        leg==="out"
           ? currentSearch.destination
           : currentSearch.origin)
     );
 
     schedule.append(left,middle,right);
 
-    const fare = makeNode("div","om-fare");
-
+    const fare = node("div","om-fare");
     fare.append(
-      makeNode("strong","",money(flight.price)),
-      makeNode("small","",
+      node("strong","",money(f.price)),
+      node("small","",
         chosen ? "✓ Selected" : "Select sample")
     );
 
     card.append(airline,schedule,fare);
 
     card.addEventListener("click",() => {
-      selected[leg] = flight.id;
+      selected[leg] = f.id;
       renderResults();
     });
 
@@ -1965,47 +1859,48 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
   }
 
   function renderColumn(leg) {
-    const column = makeNode("div");
-    const flights = filteredFlights(leg);
+    const c = node("div");
+    const f = filtered(leg);
 
-    const route = leg === "out"
-      ? currentSearch.origin + " → " + currentSearch.destination
-      : currentSearch.destination + " → " + currentSearch.origin;
-
-    column.append(
-      makeNode("div","om-col-title",route)
+    c.append(
+      node(
+        "div",
+        "om-col-title",
+        leg==="out"
+          ? currentSearch.origin+" → "+currentSearch.destination
+          : currentSearch.destination+" → "+currentSearch.origin
+      )
     );
 
-    if (!flights.length) {
-      column.append(
-        makeNode(
+    if (!f.length) {
+      c.append(
+        node(
           "div",
           "om-no-flights",
-          "No demo flights match these filters. Try Reset Filters."
+          "No demo flights match these filters. Try Reset filters."
         )
       );
     }
 
-    flights.forEach(f => {
-      column.append(createFlight(f,leg));
+    f.forEach(item => {
+      c.append(createFlight(item,leg));
     });
 
-    return column;
+    return c;
   }
 
   function renderResults() {
     if (!currentSearch) return;
 
     const round = currentSearch.round;
+    const visibleOut = filtered("out");
+    const visibleBack = filtered("back");
 
-    const visibleOut = filteredFlights("out");
-    const visibleBack = filteredFlights("back");
-
-    if (!visibleOut.some(f => f.id === selected.out)) {
+    if (!visibleOut.some(f => f.id===selected.out)) {
       selected.out = null;
     }
 
-    if (!visibleBack.some(f => f.id === selected.back)) {
+    if (!visibleBack.some(f => f.id===selected.back)) {
       selected.back = null;
     }
 
@@ -2019,17 +1914,9 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
       columns.append(renderColumn("back"));
     }
 
-    const outgoing = demoFlights.out.find(
-      f => f.id === selected.out
-    );
-
-    const returning = demoFlights.back.find(
-      f => f.id === selected.back
-    );
-
-    const chosen =
-      !!outgoing &&
-      (!round || !!returning);
+    const out = demoFlights.out.find(f => f.id===selected.out);
+    const back = demoFlights.back.find(f => f.id===selected.back);
+    const chosen = !!out && (!round || !!back);
 
     el("fareSummary").hidden = !chosen;
 
@@ -2037,38 +1924,35 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
       const seatCount =
         passenger.adults + passenger.children;
 
-      const total =
-        (outgoing.price + (round ? returning.price : 0)) *
-        seatCount;
+      const base =
+        (out.price+(round ? back.price : 0))*seatCount;
 
-      el("totalFare").textContent = money(total);
+      el("totalFare").textContent = money(base);
 
       el("fareBreakdown").textContent =
-        seatCount + " adult/child seats · " +
-        passenger.infants + " infants excluded · " +
-        currentSearch.fareType + " category · Demo only";
+        seatCount+" adult/child seats · "+
+        passenger.infants+" infants excluded · "+
+        fareNames[currentSearch.fareType]+
+        " (no concession applied) · demo only";
     }
 
     el("priceLabel").textContent =
       money(Number(el("maxPrice").value));
   }
 
-  /* FILTER EVENTS */
+  const filterControls =
+    el("filtersPanel").querySelectorAll("input, select");
 
-  el("filtersPanel")
-    .querySelectorAll("input,select")
-    .forEach(control => {
-      control.addEventListener("input",renderResults);
-    });
+  filterControls.forEach(control => {
+    control.addEventListener("input",renderResults);
+  });
 
   el("resetFilters").addEventListener("click",() => {
     el("maxPrice").value = "15000";
 
     document.querySelectorAll(
       'input[name="stops"],input[name="airline"]'
-    ).forEach(check => {
-      check.checked = true;
-    });
+    ).forEach(c => c.checked=true);
 
     el("departureBand").value = "all";
     el("arrivalBand").value = "all";
@@ -2076,8 +1960,6 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
 
     renderResults();
   });
-
-  /* SEARCH SUBMIT */
 
   el("searchForm").addEventListener("submit",event => {
     event.preventDefault();
@@ -2088,11 +1970,10 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
     const to = resolveAirport("destination","destinationHint");
     if (!to) return;
 
-    if (from.code === to.code) {
+    if (from.code===to.code) {
       el("destination").setCustomValidity(
         "From and To airports must be different."
       );
-
       el("destination").reportValidity();
       return;
     }
@@ -2100,25 +1981,18 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
     const departure = el("departure").value;
     const returnDate = el("returnDate").value;
 
-    if (!departure || departure < todayLocal()) {
-      el("departure").setCustomValidity(
-        "Select a valid departure date."
-      );
-
+    if (!departure || departure<dateToday()) {
       el("departure").reportValidity();
       return;
     }
 
-    el("departure").setCustomValidity("");
-
     if (
       roundTrip() &&
-      (!returnDate || returnDate < departure)
+      (!returnDate || returnDate<departure)
     ) {
       el("returnDate").setCustomValidity(
         "Return date must be on or after departure."
       );
-
       el("returnDate").reportValidity();
       return;
     }
@@ -2137,23 +2011,20 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
       fareType
     };
 
-    selected = {
-      out:null,
-      back:null
-    };
+    selected = {out:null,back:null};
 
     el("resultsTitle").textContent =
       currentSearch.round
-        ? from.code+" → "+to.code+", and back"
-        : from.code+" → "+to.code;
+        ? `${from.code} → ${to.code}, and back`
+        : `${from.code} → ${to.code}`;
 
     el("resultsSubtitle").textContent =
-      departure +
-      (currentSearch.round ? " to "+returnDate : "") +
-      " · "+passenger.adults+" Adults" +
-      " · "+passenger.children+" Children" +
-      " · "+passenger.infants+" Infants" +
-      " · "+fareType+" Fare";
+      `${departure}` +
+      (currentSearch.round ? ` to ${returnDate}` : "") +
+      ` · ${passenger.adults} adults` +
+      ` · ${passenger.children} children` +
+      ` · ${passenger.infants} infants` +
+      ` · 🎟️ ${fareNames[fareType]} (no demo discount)`;
 
     el("resultsSection").hidden = false;
 
@@ -2169,24 +2040,15 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
     el("returnDate").setCustomValidity("");
   });
 
-  el("departure").addEventListener("input",() => {
-    el("departure").setCustomValidity("");
-  });
-
-  /* DESTINATIONS */
-
   document.querySelectorAll(".om-destination")
     .forEach(card => {
       card.addEventListener("click",() => {
-        const airport = byCode.get(card.dataset.airport);
+        const dest = byCode.get(card.dataset.airport);
+        if (!dest) return;
 
-        if (!airport) return;
-
-        el("destination").value = airport.code;
+        el("destination").value = dest.code;
         el("destinationHint").textContent =
-          airport.city+", "+airport.country;
-
-        el("destination").setCustomValidity("");
+          dest.city+", "+dest.country;
 
         el("search").scrollIntoView({
           behavior:"smooth"
@@ -2197,7 +2059,7 @@ NAN|Nadi|Fiji;PPT|Papeete|French Polynesia
 })();
 </script>
 
-<!-- Old app.js intentionally not loaded in demo mode -->
+<!-- Old /app.js intentionally not loaded because it overwrites these demo results. -->
 
 </body>
 </html>
