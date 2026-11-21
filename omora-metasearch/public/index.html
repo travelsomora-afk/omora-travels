@@ -710,6 +710,968 @@ document.querySelectorAll('.destination-card').forEach(card => {
 })();
 </script>
 
+<!-- OMORA TRAVELS - WORLDWIDE AIRPORT AUTOCOMPLETE -->
+<script>
+(() => {
+  "use strict";
+
+  // INDIA + INTERNATIONAL AIRPORTS
+  // Format: IATA CODE | CITY | COUNTRY
+
+  const airportData = `
+BLR|Bengaluru|India
+DEL|New Delhi|India
+BOM|Mumbai|India
+HYD|Hyderabad|India
+MAA|Chennai|India
+CCU|Kolkata|India
+GOI|Goa Dabolim|India
+GOX|North Goa Mopa|India
+PNQ|Pune|India
+AMD|Ahmedabad|India
+LKO|Lucknow|India
+JAI|Jaipur|India
+COK|Kochi|India
+TRV|Thiruvananthapuram|India
+CCJ|Kozhikode|India
+CNN|Kannur|India
+IXZ|Port Blair|India
+SXR|Srinagar|India
+IXL|Leh|India
+IXJ|Jammu|India
+ATQ|Amritsar|India
+IXC|Chandigarh|India
+DED|Dehradun|India
+DHM|Dharamshala|India
+KUU|Kullu|India
+VNS|Varanasi|India
+PAT|Patna|India
+GAY|Gaya|India
+BBI|Bhubaneswar|India
+GAU|Guwahati|India
+DIB|Dibrugarh|India
+IXB|Bagdogra|India
+IXA|Agartala|India
+IMF|Imphal|India
+AJL|Aizawl|India
+SHL|Shillong|India
+DMU|Dimapur|India
+VTZ|Visakhapatnam|India
+VGA|Vijayawada|India
+TIR|Tirupati|India
+RJA|Rajahmundry|India
+IXM|Madurai|India
+TRZ|Tiruchirappalli|India
+CJB|Coimbatore|India
+IXE|Mangaluru|India
+HBX|Hubballi|India
+MYQ|Mysuru|India
+IDR|Indore|India
+BHO|Bhopal|India
+JLR|Jabalpur|India
+NAG|Nagpur|India
+IXU|Chhatrapati Sambhajinagar|India
+STV|Surat|India
+BDQ|Vadodara|India
+HSR|Rajkot|India
+JGA|Jamnagar|India
+UDR|Udaipur|India
+JDH|Jodhpur|India
+JSA|Jaisalmer|India
+IXD|Prayagraj|India
+GOP|Gorakhpur|India
+AGR|Agra|India
+RPR|Raipur|India
+IXR|Ranchi|India
+DBR|Darbhanga|India
+ISK|Nashik|India
+KLH|Kolhapur|India
+HDO|Hindon|India
+DIU|Diu|India
+
+DXB|Dubai|United Arab Emirates
+DWC|Dubai|United Arab Emirates
+AUH|Abu Dhabi|United Arab Emirates
+SHJ|Sharjah|United Arab Emirates
+RKT|Ras Al Khaimah|United Arab Emirates
+DOH|Doha|Qatar
+BAH|Manama|Bahrain
+MCT|Muscat|Oman
+SLL|Salalah|Oman
+KWI|Kuwait City|Kuwait
+RUH|Riyadh|Saudi Arabia
+JED|Jeddah|Saudi Arabia
+DMM|Dammam|Saudi Arabia
+MED|Medina|Saudi Arabia
+AHB|Abha|Saudi Arabia
+AMM|Amman|Jordan
+AQJ|Aqaba|Jordan
+BEY|Beirut|Lebanon
+TLV|Tel Aviv|Israel
+EBL|Erbil|Iraq
+BGW|Baghdad|Iraq
+IKA|Tehran|Iran
+IST|Istanbul|Turkey
+SAW|Istanbul|Turkey
+AYT|Antalya|Turkey
+ESB|Ankara|Turkey
+ADB|Izmir|Turkey
+BJV|Bodrum|Turkey
+DLM|Dalaman|Turkey
+GYD|Baku|Azerbaijan
+TBS|Tbilisi|Georgia
+KUT|Kutaisi|Georgia
+EVN|Yerevan|Armenia
+TAS|Tashkent|Uzbekistan
+SKD|Samarkand|Uzbekistan
+ALA|Almaty|Kazakhstan
+NQZ|Astana|Kazakhstan
+FRU|Bishkek|Kyrgyzstan
+DYU|Dushanbe|Tajikistan
+
+KTM|Kathmandu|Nepal
+PKR|Pokhara|Nepal
+DAC|Dhaka|Bangladesh
+CGP|Chattogram|Bangladesh
+ZYL|Sylhet|Bangladesh
+CMB|Colombo|Sri Lanka
+HRI|Hambantota|Sri Lanka
+MLE|Male|Maldives
+GAN|Addu City|Maldives
+KHI|Karachi|Pakistan
+LHE|Lahore|Pakistan
+ISB|Islamabad|Pakistan
+PEW|Peshawar|Pakistan
+SKT|Sialkot|Pakistan
+PBH|Paro|Bhutan
+RGN|Yangon|Myanmar
+MDL|Mandalay|Myanmar
+
+SIN|Singapore|Singapore
+KUL|Kuala Lumpur|Malaysia
+SZB|Subang|Malaysia
+PEN|Penang|Malaysia
+LGK|Langkawi|Malaysia
+BKI|Kota Kinabalu|Malaysia
+KCH|Kuching|Malaysia
+JHB|Johor Bahru|Malaysia
+BKK|Bangkok|Thailand
+DMK|Bangkok|Thailand
+HKT|Phuket|Thailand
+CNX|Chiang Mai|Thailand
+KBV|Krabi|Thailand
+USM|Ko Samui|Thailand
+HDY|Hat Yai|Thailand
+UTP|Pattaya|Thailand
+DPS|Bali|Indonesia
+CGK|Jakarta|Indonesia
+HLP|Jakarta|Indonesia
+SUB|Surabaya|Indonesia
+YIA|Yogyakarta|Indonesia
+LOP|Lombok|Indonesia
+KNO|Medan|Indonesia
+UPG|Makassar|Indonesia
+MNL|Manila|Philippines
+CEB|Cebu|Philippines
+CRK|Angeles City|Philippines
+DVO|Davao|Philippines
+PPS|Puerto Princesa|Philippines
+MPH|Caticlan|Philippines
+HAN|Hanoi|Vietnam
+SGN|Ho Chi Minh City|Vietnam
+DAD|Da Nang|Vietnam
+CXR|Nha Trang|Vietnam
+PQC|Phu Quoc|Vietnam
+KTI|Phnom Penh|Cambodia
+SAI|Siem Reap|Cambodia
+KOS|Sihanoukville|Cambodia
+VTE|Vientiane|Laos
+LPQ|Luang Prabang|Laos
+HKG|Hong Kong|Hong Kong
+MFM|Macau|Macau
+TPE|Taipei|Taiwan
+TSA|Taipei|Taiwan
+KHH|Kaohsiung|Taiwan
+PVG|Shanghai|China
+SHA|Shanghai|China
+PEK|Beijing|China
+PKX|Beijing|China
+CAN|Guangzhou|China
+SZX|Shenzhen|China
+CTU|Chengdu|China
+TFU|Chengdu|China
+XIY|Xian|China
+HGH|Hangzhou|China
+NKG|Nanjing|China
+XMN|Xiamen|China
+WUH|Wuhan|China
+KMG|Kunming|China
+CKG|Chongqing|China
+TAO|Qingdao|China
+NRT|Tokyo|Japan
+HND|Tokyo|Japan
+KIX|Osaka|Japan
+ITM|Osaka|Japan
+NGO|Nagoya|Japan
+CTS|Sapporo|Japan
+FUK|Fukuoka|Japan
+OKA|Okinawa|Japan
+HIJ|Hiroshima|Japan
+ICN|Seoul|South Korea
+GMP|Seoul|South Korea
+PUS|Busan|South Korea
+CJU|Jeju|South Korea
+UBN|Ulaanbaatar|Mongolia
+
+LHR|London|United Kingdom
+LGW|London|United Kingdom
+STN|London|United Kingdom
+LTN|London|United Kingdom
+LCY|London|United Kingdom
+MAN|Manchester|United Kingdom
+BHX|Birmingham|United Kingdom
+EDI|Edinburgh|United Kingdom
+GLA|Glasgow|United Kingdom
+BRS|Bristol|United Kingdom
+NCL|Newcastle|United Kingdom
+LPL|Liverpool|United Kingdom
+BFS|Belfast|United Kingdom
+DUB|Dublin|Ireland
+ORK|Cork|Ireland
+SNN|Shannon|Ireland
+CDG|Paris|France
+ORY|Paris|France
+BVA|Paris Beauvais|France
+NCE|Nice|France
+LYS|Lyon|France
+MRS|Marseille|France
+TLS|Toulouse|France
+BOD|Bordeaux|France
+NTE|Nantes|France
+AMS|Amsterdam|Netherlands
+RTM|Rotterdam|Netherlands
+EIN|Eindhoven|Netherlands
+BRU|Brussels|Belgium
+CRL|Brussels Charleroi|Belgium
+LUX|Luxembourg|Luxembourg
+FRA|Frankfurt|Germany
+MUC|Munich|Germany
+BER|Berlin|Germany
+DUS|Dusseldorf|Germany
+HAM|Hamburg|Germany
+STR|Stuttgart|Germany
+CGN|Cologne|Germany
+HAJ|Hannover|Germany
+ZRH|Zurich|Switzerland
+GVA|Geneva|Switzerland
+BSL|Basel|Switzerland
+VIE|Vienna|Austria
+SZG|Salzburg|Austria
+INN|Innsbruck|Austria
+PRG|Prague|Czech Republic
+BUD|Budapest|Hungary
+WAW|Warsaw|Poland
+KRK|Krakow|Poland
+GDN|Gdansk|Poland
+CPH|Copenhagen|Denmark
+BLL|Billund|Denmark
+OSL|Oslo|Norway
+BGO|Bergen|Norway
+ARN|Stockholm|Sweden
+GOT|Gothenburg|Sweden
+HEL|Helsinki|Finland
+KEF|Reykjavik|Iceland
+FCO|Rome|Italy
+CIA|Rome|Italy
+MXP|Milan|Italy
+LIN|Milan|Italy
+BGY|Milan Bergamo|Italy
+VCE|Venice|Italy
+BLQ|Bologna|Italy
+NAP|Naples|Italy
+FLR|Florence|Italy
+PSA|Pisa|Italy
+CTA|Catania|Italy
+PMO|Palermo|Italy
+MAD|Madrid|Spain
+BCN|Barcelona|Spain
+AGP|Malaga|Spain
+ALC|Alicante|Spain
+PMI|Palma de Mallorca|Spain
+IBZ|Ibiza|Spain
+SVQ|Seville|Spain
+VLC|Valencia|Spain
+BIO|Bilbao|Spain
+LPA|Gran Canaria|Spain
+TFS|Tenerife|Spain
+LIS|Lisbon|Portugal
+OPO|Porto|Portugal
+FAO|Faro|Portugal
+FNC|Funchal|Portugal
+ATH|Athens|Greece
+SKG|Thessaloniki|Greece
+HER|Heraklion|Greece
+RHO|Rhodes|Greece
+JTR|Santorini|Greece
+JMK|Mykonos|Greece
+ZAG|Zagreb|Croatia
+SPU|Split|Croatia
+DBV|Dubrovnik|Croatia
+LJU|Ljubljana|Slovenia
+SJJ|Sarajevo|Bosnia and Herzegovina
+BEG|Belgrade|Serbia
+TGD|Podgorica|Montenegro
+TIV|Tivat|Montenegro
+TIA|Tirana|Albania
+SKP|Skopje|North Macedonia
+SOF|Sofia|Bulgaria
+OTP|Bucharest|Romania
+CLJ|Cluj-Napoca|Romania
+RIX|Riga|Latvia
+VNO|Vilnius|Lithuania
+TLL|Tallinn|Estonia
+SVO|Moscow|Russia
+DME|Moscow|Russia
+VKO|Moscow|Russia
+LED|Saint Petersburg|Russia
+
+JFK|New York|United States
+EWR|Newark|United States
+LGA|New York|United States
+BOS|Boston|United States
+PHL|Philadelphia|United States
+IAD|Washington DC|United States
+DCA|Washington DC|United States
+BWI|Baltimore|United States
+ATL|Atlanta|United States
+MIA|Miami|United States
+FLL|Fort Lauderdale|United States
+MCO|Orlando|United States
+TPA|Tampa|United States
+CLT|Charlotte|United States
+RDU|Raleigh|United States
+BNA|Nashville|United States
+MSY|New Orleans|United States
+IAH|Houston|United States
+HOU|Houston|United States
+DFW|Dallas|United States
+DAL|Dallas|United States
+AUS|Austin|United States
+SAT|San Antonio|United States
+DEN|Denver|United States
+PHX|Phoenix|United States
+LAS|Las Vegas|United States
+SLC|Salt Lake City|United States
+LAX|Los Angeles|United States
+BUR|Burbank|United States
+SNA|Orange County|United States
+SAN|San Diego|United States
+SFO|San Francisco|United States
+SJC|San Jose|United States
+OAK|Oakland|United States
+SEA|Seattle|United States
+PDX|Portland|United States
+MSP|Minneapolis|United States
+ORD|Chicago|United States
+MDW|Chicago|United States
+DTW|Detroit|United States
+CLE|Cleveland|United States
+PIT|Pittsburgh|United States
+STL|St Louis|United States
+IND|Indianapolis|United States
+MCI|Kansas City|United States
+CMH|Columbus|United States
+CVG|Cincinnati|United States
+HNL|Honolulu|United States
+OGG|Maui|United States
+YYZ|Toronto|Canada
+YTZ|Toronto|Canada
+YVR|Vancouver|Canada
+YUL|Montreal|Canada
+YOW|Ottawa|Canada
+YYC|Calgary|Canada
+YEG|Edmonton|Canada
+YWG|Winnipeg|Canada
+YHZ|Halifax|Canada
+YQB|Quebec City|Canada
+YYJ|Victoria|Canada
+YYT|St Johns|Canada
+MEX|Mexico City|Mexico
+NLU|Mexico City|Mexico
+CUN|Cancun|Mexico
+GDL|Guadalajara|Mexico
+MTY|Monterrey|Mexico
+SJD|Los Cabos|Mexico
+PVR|Puerto Vallarta|Mexico
+TIJ|Tijuana|Mexico
+PTY|Panama City|Panama
+SJO|San Jose|Costa Rica
+GUA|Guatemala City|Guatemala
+SAL|San Salvador|El Salvador
+HAV|Havana|Cuba
+PUJ|Punta Cana|Dominican Republic
+SDQ|Santo Domingo|Dominican Republic
+KIN|Kingston|Jamaica
+MBJ|Montego Bay|Jamaica
+NAS|Nassau|Bahamas
+AUA|Oranjestad|Aruba
+
+BOG|Bogota|Colombia
+MDE|Medellin|Colombia
+CTG|Cartagena|Colombia
+LIM|Lima|Peru
+CUZ|Cusco|Peru
+UIO|Quito|Ecuador
+GYE|Guayaquil|Ecuador
+LPB|La Paz|Bolivia
+VVI|Santa Cruz|Bolivia
+SCL|Santiago|Chile
+EZE|Buenos Aires|Argentina
+AEP|Buenos Aires|Argentina
+GRU|Sao Paulo|Brazil
+CGH|Sao Paulo|Brazil
+VCP|Campinas|Brazil
+GIG|Rio de Janeiro|Brazil
+SDU|Rio de Janeiro|Brazil
+BSB|Brasilia|Brazil
+CNF|Belo Horizonte|Brazil
+SSA|Salvador|Brazil
+REC|Recife|Brazil
+FOR|Fortaleza|Brazil
+CWB|Curitiba|Brazil
+IGU|Foz do Iguacu|Brazil
+ASU|Asuncion|Paraguay
+MVD|Montevideo|Uruguay
+
+JNB|Johannesburg|South Africa
+CPT|Cape Town|South Africa
+DUR|Durban|South Africa
+PLZ|Gqeberha|South Africa
+LUN|Lusaka|Zambia
+LVI|Livingstone|Zambia
+HRE|Harare|Zimbabwe
+VFA|Victoria Falls|Zimbabwe
+GBE|Gaborone|Botswana
+WDH|Windhoek|Namibia
+MPM|Maputo|Mozambique
+NBO|Nairobi|Kenya
+MBA|Mombasa|Kenya
+EBB|Entebbe|Uganda
+KGL|Kigali|Rwanda
+DAR|Dar es Salaam|Tanzania
+JRO|Kilimanjaro|Tanzania
+ZNZ|Zanzibar|Tanzania
+ADD|Addis Ababa|Ethiopia
+JIB|Djibouti City|Djibouti
+CAI|Cairo|Egypt
+SPX|Cairo|Egypt
+HRG|Hurghada|Egypt
+SSH|Sharm El Sheikh|Egypt
+LXR|Luxor|Egypt
+HBE|Alexandria|Egypt
+CMN|Casablanca|Morocco
+RAK|Marrakech|Morocco
+RBA|Rabat|Morocco
+TNG|Tangier|Morocco
+AGA|Agadir|Morocco
+ALG|Algiers|Algeria
+TUN|Tunis|Tunisia
+MIR|Monastir|Tunisia
+DJE|Djerba|Tunisia
+LOS|Lagos|Nigeria
+ABV|Abuja|Nigeria
+ACC|Accra|Ghana
+ABJ|Abidjan|Ivory Coast
+DSS|Dakar|Senegal
+BJL|Banjul|Gambia
+FNA|Freetown|Sierra Leone
+ROB|Monrovia|Liberia
+
+SYD|Sydney|Australia
+MEL|Melbourne|Australia
+AVV|Melbourne|Australia
+BNE|Brisbane|Australia
+PER|Perth|Australia
+ADL|Adelaide|Australia
+CBR|Canberra|Australia
+OOL|Gold Coast|Australia
+CNS|Cairns|Australia
+DRW|Darwin|Australia
+HBA|Hobart|Australia
+AKL|Auckland|New Zealand
+WLG|Wellington|New Zealand
+CHC|Christchurch|New Zealand
+ZQN|Queenstown|New Zealand
+DUD|Dunedin|New Zealand
+NAN|Nadi|Fiji
+SUV|Suva|Fiji
+PPT|Papeete|French Polynesia
+NOU|Noumea|New Caledonia
+POM|Port Moresby|Papua New Guinea
+GUM|Guam|Guam
+APW|Apia|Samoa
+TBU|Nukualofa|Tonga
+VLI|Port Vila|Vanuatu
+`;
+
+  // ACTUAL AIRPORT NAMES FOR POPULAR AIRPORTS
+  const airportNames = {
+    BLR: "Kempegowda International Airport",
+    DEL: "Indira Gandhi International Airport",
+    BOM: "Chhatrapati Shivaji Maharaj International",
+    HYD: "Rajiv Gandhi International Airport",
+    MAA: "Chennai International Airport",
+    CCU: "Netaji Subhas Chandra Bose International",
+    DXB: "Dubai International Airport",
+    DWC: "Al Maktoum International Airport",
+    AUH: "Zayed International Airport",
+    DOH: "Hamad International Airport",
+    SIN: "Singapore Changi Airport",
+    KUL: "Kuala Lumpur International Airport",
+    BKK: "Suvarnabhumi Airport",
+    DMK: "Don Mueang International Airport",
+    DPS: "I Gusti Ngurah Rai International Airport",
+    HKG: "Hong Kong International Airport",
+    NRT: "Narita International Airport",
+    HND: "Tokyo Haneda Airport",
+    ICN: "Incheon International Airport",
+    LHR: "Heathrow Airport",
+    LGW: "Gatwick Airport",
+    STN: "Stansted Airport",
+    CDG: "Charles de Gaulle Airport",
+    ORY: "Paris Orly Airport",
+    AMS: "Amsterdam Schiphol Airport",
+    FRA: "Frankfurt Airport",
+    MUC: "Munich Airport",
+    FCO: "Rome Fiumicino Airport",
+    MXP: "Milan Malpensa Airport",
+    JFK: "John F Kennedy International Airport",
+    EWR: "Newark Liberty International Airport",
+    LGA: "LaGuardia Airport",
+    LAX: "Los Angeles International Airport",
+    SFO: "San Francisco International Airport",
+    SEA: "Seattle Tacoma International Airport",
+    ATL: "Hartsfield Jackson Atlanta International",
+    YYZ: "Toronto Pearson International Airport",
+    SYD: "Sydney Kingsford Smith Airport",
+    MEL: "Melbourne Airport",
+    AKL: "Auckland Airport",
+    MLE: "Velana International Airport",
+    CMB: "Bandaranaike International Airport",
+    KTM: "Tribhuvan International Airport"
+  };
+
+  const airports = airportData
+    .trim()
+    .split("\n")
+    .map(line => {
+      const [code, city, country] = line.trim().split("|");
+
+      return {
+        code,
+        city,
+        country,
+        name: airportNames[code] || "Airport"
+      };
+    })
+    .filter(a => /^[A-Z]{3}$/.test(a.code));
+
+  const byCode = new Map(airports.map(a => [a.code, a]));
+
+  // ADD DROPDOWN CSS
+  const css = document.createElement("style");
+
+  css.textContent = `
+    #searchForm .field {
+      position: relative;
+      overflow: visible !important;
+    }
+
+    #searchForm .fields,
+    .search-card {
+      overflow: visible !important;
+    }
+
+    #searchForm .field:focus-within {
+      z-index: 100;
+    }
+
+    .omora-airport-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: max(100%, 290px);
+      max-width: min(360px, 90vw);
+      max-height: 310px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #dbe4ef;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.22);
+      padding: 6px;
+      z-index: 9999;
+      color: #14213d;
+      display: none;
+    }
+
+    .omora-airport-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .omora-airport-option:hover,
+    .omora-airport-option.active {
+      background: #edf4ff;
+    }
+
+    .omora-airport-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .omora-airport-city {
+      font-size: 14px;
+      font-weight: 700;
+      color: #081a33;
+    }
+
+    .omora-airport-name {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .omora-airport-code {
+      font-size: 12px;
+      font-weight: 800;
+      color: #a38440;
+      background: #f8f3e8;
+      padding: 7px;
+      border-radius: 6px;
+    }
+
+    .omora-airport-empty {
+      padding: 12px;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    @media (max-width:600px) {
+      .omora-airport-dropdown {
+        width: max(100%, 220px);
+        max-width: 85vw;
+      }
+    }
+  `;
+
+  document.head.appendChild(css);
+
+  const form = document.getElementById("searchForm");
+  if (!form) return;
+
+  const inputs = [
+    form.querySelector('input[name="origin"]'),
+    form.querySelector('input[name="destination"]')
+  ].filter(Boolean);
+
+  const dropdowns = [];
+
+  function normalize(text) {
+    return String(text)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
+  function findAirports(query) {
+    const q = normalize(query.trim());
+
+    if (!q) {
+      return [
+        "BLR", "DEL", "BOM", "DXB",
+        "SIN", "LHR", "JFK", "DOH"
+      ].map(code => byCode.get(code)).filter(Boolean);
+    }
+
+    return airports
+      .map(a => {
+        const code = normalize(a.code);
+        const city = normalize(a.city);
+        const country = normalize(a.country);
+        const name = normalize(a.name);
+
+        const combined = `${code} ${city} ${country} ${name}`;
+
+        let rank = 99;
+
+        if (code === q) rank = 0;
+        else if (code.startsWith(q)) rank = 1;
+        else if (city.startsWith(q)) rank = 2;
+        else if (combined.includes(q)) rank = 3;
+
+        return { airport: a, rank };
+      })
+      .filter(item => item.rank !== 99)
+      .sort((a, b) =>
+        a.rank - b.rank ||
+        a.airport.city.localeCompare(b.airport.city)
+      )
+      .slice(0, 8)
+      .map(item => item.airport);
+  }
+
+  inputs.forEach(input => {
+    const field = input.closest(".field");
+    const cityLabel = field.querySelector("small");
+
+    // Allow typing full city names instead of 3 letters
+    input.removeAttribute("maxlength");
+    input.removeAttribute("pattern");
+    input.autocomplete = "off";
+    input.spellcheck = false;
+
+    const dropdown = document.createElement("div");
+    dropdown.className = "omora-airport-dropdown";
+    dropdown.setAttribute("role", "listbox");
+
+    field.appendChild(dropdown);
+    dropdowns.push(dropdown);
+
+    let matches = [];
+    let activeIndex = -1;
+    let selecting = false;
+
+    function close() {
+      dropdown.style.display = "none";
+      input.setAttribute("aria-expanded", "false");
+    }
+
+    function selectAirport(airport) {
+      if (!airport) return;
+
+      selecting = true;
+
+      input.value = airport.code;
+      input.setCustomValidity("");
+
+      if (cityLabel) {
+        cityLabel.textContent =
+          airport.city + ", " + airport.country;
+      }
+
+      close();
+
+      input.dispatchEvent(
+        new Event("input", { bubbles: true })
+      );
+
+      input.dispatchEvent(
+        new Event("change", { bubbles: true })
+      );
+
+      selecting = false;
+    }
+
+    function render(query) {
+      dropdowns.forEach(d => {
+        if (d !== dropdown) d.style.display = "none";
+      });
+
+      matches = findAirports(query);
+      activeIndex = -1;
+
+      dropdown.replaceChildren();
+
+      if (!matches.length) {
+        const empty = document.createElement("div");
+        empty.className = "omora-airport-empty";
+        empty.textContent = "No matching airport found";
+        dropdown.appendChild(empty);
+      }
+
+      matches.forEach((airport, index) => {
+        const option = document.createElement("div");
+        option.className = "omora-airport-option";
+        option.setAttribute("role", "option");
+
+        const details = document.createElement("div");
+        details.className = "omora-airport-details";
+
+        const city = document.createElement("div");
+        city.className = "omora-airport-city";
+        city.textContent =
+          "✈ " + airport.city + ", " + airport.country;
+
+        const name = document.createElement("div");
+        name.className = "omora-airport-name";
+        name.textContent = airport.name;
+
+        const code = document.createElement("span");
+        code.className = "omora-airport-code";
+        code.textContent = airport.code;
+
+        details.append(city, name);
+        option.append(details, code);
+
+        option.addEventListener("mousedown", e => {
+          e.preventDefault();
+        });
+
+        option.addEventListener("click", () => {
+          selectAirport(airport);
+        });
+
+        dropdown.appendChild(option);
+      });
+
+      dropdown.style.display = "block";
+      input.setAttribute("aria-expanded", "true");
+    }
+
+    input.addEventListener("focus", () => {
+      input.select();
+
+      const known = byCode.get(
+        input.value.trim().toUpperCase()
+      );
+
+      render(known ? "" : input.value);
+    });
+
+    input.addEventListener("input", () => {
+      if (selecting) return;
+
+      input.setCustomValidity("");
+
+      const known = byCode.get(
+        input.value.trim().toUpperCase()
+      );
+
+      if (cityLabel) {
+        cityLabel.textContent = known
+          ? known.city + ", " + known.country
+          : "Select an airport";
+      }
+
+      if (document.activeElement === input) {
+        render(input.value);
+      } else {
+        close();
+      }
+    });
+
+    input.addEventListener("keydown", e => {
+      if (dropdown.style.display !== "block") return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+
+        if (!matches.length) return;
+
+        activeIndex = (activeIndex + 1) % matches.length;
+
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+
+        if (!matches.length) return;
+
+        activeIndex =
+          (activeIndex - 1 + matches.length) % matches.length;
+
+      } else if (e.key === "Enter") {
+        if (!matches.length) return;
+
+        e.preventDefault();
+
+        selectAirport(
+          matches[Math.max(activeIndex, 0)]
+        );
+
+        return;
+
+      } else if (e.key === "Escape") {
+        close();
+        return;
+
+      } else {
+        return;
+      }
+
+      dropdown.querySelectorAll(
+        ".omora-airport-option"
+      ).forEach((option, index) => {
+        option.classList.toggle(
+          "active",
+          index === activeIndex
+        );
+      });
+    });
+
+    document.addEventListener("click", e => {
+      if (!field.contains(e.target)) {
+        close();
+      }
+    });
+  });
+
+  // EXISTING APP.JS COMPATIBILITY
+  // Convert city names into 3-letter IATA airport codes.
+
+  form.addEventListener("submit", e => {
+    for (const input of inputs) {
+      const value = input.value.trim();
+      const upper = value.toUpperCase();
+
+      const airport = byCode.get(upper) ||
+        airports.find(a =>
+          normalize(a.city) === normalize(value)
+        );
+
+      if (airport) {
+        input.value = airport.code;
+        input.setCustomValidity("");
+
+      } else if (/^[A-Z]{3}$/.test(upper)) {
+        input.value = upper;
+        input.setCustomValidity("");
+
+      } else {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        input.setCustomValidity(
+          "Please select an airport from suggestions."
+        );
+
+        input.reportValidity();
+        input.focus();
+        return;
+      }
+    }
+
+    if (
+      inputs.length === 2 &&
+      inputs[0].value === inputs[1].value
+    ) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      inputs[1].setCustomValidity(
+        "Departure and destination must be different."
+      );
+
+      inputs[1].reportValidity();
+      inputs[1].focus();
+    }
+  }, true);
+
+})();
+</script>
+
 <script src="/app.js"></script>
 
 </body>
