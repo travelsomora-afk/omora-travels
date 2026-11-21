@@ -2058,6 +2058,26 @@ POM|Port Moresby|Papua New Guinea;GUM|Guam|Guam;APW|Apia|Samoa;TBU|Nuku'alofa|To
 </script>
 
 <!-- Old /app.js intentionally not loaded because it overwrites these demo results. -->
+<script>
+  document.querySelectorAll('.fare-chip').forEach((chip) => {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('.fare-chip').forEach((btn) => btn.classList.remove('active'));
+      this.classList.add('active');
 
+      const note = document.querySelector('.fare-note');
+      const fare = this.dataset.fare;
+
+      if (fare === 'regular') {
+        note.textContent = 'Regular fare selected. Special concessions vary by airline, route, eligibility and booking channel.';
+      } else if (fare === 'student') {
+        note.textContent = 'Student fare selected. Valid student ID and airline eligibility rules may apply.';
+      } else if (fare === 'senior') {
+        note.textContent = 'Senior Citizen fare selected. Age proof and airline-specific rules may apply.';
+      } else if (fare === 'armed') {
+        note.textContent = 'Armed Forces fare selected. Valid defence identification may be required.';
+      }
+    });
+  });
+</script>
 </body>
 </html>
