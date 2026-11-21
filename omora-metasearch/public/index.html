@@ -1672,6 +1672,189 @@ VLI|Port Vila|Vanuatu
 })();
 </script>
 
+<!-- OMORA TRAVELS RETURN FLIGHT SYSTEM -->
+
+<script>
+(() => {
+  "use strict";
+
+  const form = document.getElementById("searchForm");
+
+  if (!form) return;
+
+  const departure = form.querySelector(
+    'input[name="date"]'
+  );
+
+  const oneWay = form.querySelector(
+    'input[name="tripType"][value="oneway"]'
+  );
+
+  const roundTrip = form.querySelector(
+    'input[name="tripType"][value="return"]'
+  );
+
+  if (!departure || !oneWay || !roundTrip) return;
+
+  // Prevent duplicate return fields
+  if (document.getElementById("omoraReturnField")) {
+    return;
+  }
+
+  // CREATE RETURN DATE FIELD
+
+  const returnField = document.createElement("label");
+
+  returnField.className = "field";
+  returnField.id = "omoraReturnField";
+
+  returnField.innerHTML = `
+    <span>RETURN DATE</span>
+    <input
+      type="date"
+      id="omoraReturnDate"
+      name="returnDate"
+      aria-label="Return date"
+    >
+  `;
+
+  const departureField = departure.closest(".field");
+
+  departureField.insertAdjacentElement(
+    "afterend",
+    returnField
+  );
+
+  const returnDate = document.getElementById(
+    "omoraReturnDate"
+  );
+
+  // TODAY'S LOCAL DATE
+
+  function localDate() {
+    const now = new Date();
+
+    const year = now.getFullYear();
+
+    const month = String(
+      now.getMonth() + 1
+    ).padStart(2, "0");
+
+    const day = String(
+      now.getDate()
+    ).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  }
+
+  const today = localDate();
+
+  // DO NOT ALLOW PAST DEPARTURE DATES
+
+  if (!departure.min || departure.min < today) {
+    departure.min = today;
+  }
+
+  // UPDATE RETURN DATE LIMIT
+
+  function updateReturnLimit() {
+    const minimum = departure.value || today;
+
+    returnDate.min = minimum;
+
+    if (
+      returnDate.value &&
+      returnDate.value < minimum
+    ) {
+      returnDate.value = "";
+    }
+  }
+
+  // SHOW/HIDE RETURN DATE
+
+  function updateTripType() {
+    const isReturn = roundTrip.checked;
+
+    returnField.style.display = isReturn
+      ? ""
+      : "none";
+
+    returnDate.disabled = !isReturn;
+
+    returnDate.required = isReturn;
+
+    updateReturnLimit();
+  }
+
+  // RADIO BUTTON EVENTS
+
+  oneWay.addEventListener(
+    "change",
+    updateTripType
+  );
+
+  roundTrip.addEventListener(
+    "change",
+    updateTripType
+  );
+
+  // DEPARTURE DATE EVENT
+
+  departure.addEventListener(
+    "change",
+    updateReturnLimit
+  );
+
+  departure.addEventListener(
+    "input",
+    updateReturnLimit
+  );
+
+  // VALIDATE RETURN DATE
+
+  form.addEventListener("submit", event => {
+
+    if (!roundTrip.checked) return;
+
+    if (!departure.value) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      departure.reportValidity();
+      return;
+    }
+
+    if (
+      !returnDate.value ||
+      returnDate.value < departure.value
+    ) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      returnDate.setCustomValidity(
+        "Select a return date on or after departure."
+      );
+
+      returnDate.reportValidity();
+      returnDate.focus();
+
+      return;
+    }
+
+    returnDate.setCustomValidity("");
+
+  }, true);
+
+  returnDate.addEventListener("change", () => {
+    returnDate.setCustomValidity("");
+  });
+
+  // INITIALIZE
+
+  updateTripType();
+
+})();
+</script>
+
 <script src="/app.js"></script>
 
 </body>
