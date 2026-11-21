@@ -1,75 +1,714 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Compare flight booking options with Omora Travels. Search domestic flights across India.">
-<meta name="theme-color" content="#081a33">
-<title>Omora Travels — Compare flights, choose your deal</title>
-<link rel="icon" href="/logo.jpeg" type="image/jpeg">
-<link rel="stylesheet" href="/styles.css?v=3">
-<style>
 
-/* OMORA AIRPORT AUTOCOMPLETE — scoped to From/To fields */
-.airport-field { position: relative; min-width: 0; overflow: visible !important; }
-.airport-input-wrap { position: relative; width: 100%; min-width: 0; overflow: visible !important; }
-.airport-input-wrap > input { width: 100%; min-width: 0; box-sizing: border-box; }
-.airport-suggestions[hidden] { display: none !important; }
-.airport-suggestions {
-  position: absolute;
-  z-index: 9999;
-  left: 0;
-  right: 0;
-  top: calc(100% + 6px);
-  background: #fff;
-  color: #18263b;
-  border: 1px solid #dce4f0;
-  border-radius: 13px;
-  box-shadow: 0 16px 38px rgba(5, 19, 39, .22);
-  max-height: 290px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 5px;
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Omora Travels | Search & Compare Flights</title>
+
+<meta name="description"
+content="Discover domestic and international flights with Omora Travels. Compare one-way and round-trip journeys.">
+
+<link rel="icon" href="/logo.jpeg" type="image/jpeg">
+<link rel="stylesheet" href="/styles.css?v=4">
+
+<style>
+/* ==========================================
+   OMORA TRAVELS — FLIGHT SEARCH INTERFACE
+   ========================================== */
+
+:root {
+  --omora-navy: #081a33;
+  --omora-blue: #173b72;
+  --omora-gold: #b4934d;
+  --omora-bg: #f3f5f9;
+  --omora-border: #e0e6ee;
 }
-.airport-option {
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* HEADER */
+
+.omora-header {
+  background: var(--omora-navy);
+  color: white;
+  padding: 12px 0;
+}
+
+.omora-nav {
+  width: min(1200px, 94%);
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.omora-logo {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 11px 10px;
-  border-radius: 9px;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.omora-logo img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+}
+
+.omora-logo small {
+  display: block;
+  font-size: 10px;
+  color: var(--omora-gold);
+  margin-top: 4px;
+}
+
+.omora-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.omora-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+/* SEARCH */
+
+.omora-search-section {
+  position: relative;
+  isolation: isolate;
+  background: var(--omora-navy);
+  padding: 42px 15px 55px;
+}
+
+.omora-search-section .hero-slideshow {
+  z-index: -1;
+}
+
+.omora-container {
+  width: min(1200px, 100%);
+  margin: auto;
+}
+
+.omora-heading {
+  text-align: center;
+  color: white;
+  margin-bottom: 25px;
+}
+
+.omora-heading h1 {
+  font-size: clamp(28px, 4vw, 43px);
+  margin: 0 0 10px;
+}
+
+.omora-heading p {
+  font-size: 14px;
+  margin: 0;
+  opacity: .9;
+}
+
+.omora-search-box {
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.15);
+  color: var(--omora-navy);
+}
+
+.omora-trip-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 20px;
+}
+
+.omora-trip-types label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
-  line-height: 1.3;
-  user-select: none;
 }
-.airport-option:hover, .airport-option.is-active {
-  background: #eef5ff;
+
+.omora-trip-types input {
+  accent-color: var(--omora-blue);
+  width: 17px;
+  height: 17px;
 }
-.airport-option .airport-plane { font-size: 17px; flex: 0 0 auto; }
-.airport-option .airport-info { min-width: 0; flex: 1; }
-.airport-option .airport-city { font-size: 14px; font-weight: 700; color: #122949; }
-.airport-option .airport-name { font-size: 12px; color: #5d6d7e; margin-top: 2px; white-space: normal; }
-.airport-option .airport-code {
+
+.omora-fields {
+  display: grid;
+  grid-template-columns:
+    minmax(0,1.3fr)
+    minmax(0,1.3fr)
+    minmax(0,1fr)
+    minmax(0,1fr)
+    minmax(0,.8fr);
+  gap: 12px;
+}
+
+.omora-field {
+  position: relative;
+  min-width: 0;
+}
+
+.omora-field > label {
+  display: block;
+  color: #66768a;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.omora-field input,
+.omora-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 51px;
+  border: 1px solid var(--omora-border);
+  background: #f9fafc;
+  border-radius: 10px;
+  padding: 12px 10px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--omora-navy);
+  outline: none;
+}
+
+.omora-field input:focus,
+.omora-field select:focus {
+  border-color: var(--omora-gold);
+  box-shadow: 0 0 0 3px #b4934d26;
+}
+
+.omora-field small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #78879a;
+}
+
+.omora-field:focus-within {
+  z-index: 50;
+}
+
+/* AIRPORT AUTOCOMPLETE */
+
+.omora-airport-list {
+  position: absolute;
+  top: 81px;
+  left: 0;
+  width: max(100%, 275px);
+  max-width: min(360px, 90vw);
+  max-height: 300px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid var(--omora-border);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px #081a3333;
+  z-index: 1000;
+  padding: 5px;
+}
+
+.omora-airport-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.omora-airport-option:hover,
+.omora-airport-option.active {
+  background: #edf3fc;
+}
+
+.omora-airport-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.omora-airport-country {
+  font-size: 11px;
+  color: #66768a;
+  margin-top: 4px;
+}
+
+.omora-airport-code {
+  background: #f6eedc;
+  color: #886722;
+  padding: 7px;
+  border-radius: 6px;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: .05em;
-  background: #e6edf8;
-  color: #15375c;
-  border-radius: 7px;
-  padding: 6px;
-  flex: 0 0 auto;
 }
-.airport-empty { padding: 12px; font-size: 13px; color: #54677e; }
-.search-card, .search-card .fields, .search-card form { overflow: visible !important; }
 
+.omora-search-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.omora-search-btn {
+  border: 0;
+  background: var(--omora-navy);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.omora-preview-btn {
+  border: 1px solid var(--omora-gold);
+  background: white;
+  color: var(--omora-navy);
+  padding: 14px 22px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.omora-disclaimer {
+  color: #68768b;
+  font-size: 11px;
+  margin: 13px 0 0;
+}
+
+/* RESULTS SECTION */
+
+.omora-results-section {
+  background: var(--omora-bg);
+  padding: 38px 15px 65px;
+  min-height: 300px;
+}
+
+.omora-results-heading {
+  margin-bottom: 20px;
+}
+
+.omora-results-heading h2 {
+  font-size: clamp(22px, 3vw, 29px);
+  margin: 5px 0;
+  color: var(--omora-navy);
+}
+
+.omora-results-heading p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.omora-eyebrow {
+  color: var(--omora-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.omora-results-layout {
+  display: grid;
+  grid-template-columns: 225px minmax(0,1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+/* LEFT FILTERS */
+
+.omora-filters {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--omora-border);
+}
+
+.omora-filters h3 {
+  font-size: 17px;
+  margin: 0 0 17px;
+}
+
+.omora-filter-block {
+  margin-bottom: 20px;
+}
+
+.omora-filter-block strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.omora-filter-block label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 9px;
+  cursor: pointer;
+}
+
+.omora-filter-block input {
+  accent-color: var(--omora-blue);
+}
+
+/* TWO COLUMN FLIGHTS */
+
+.omora-flight-columns {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+  align-items: start;
+}
+
+.omora-flight-columns.one-way {
+  grid-template-columns: minmax(0,1fr);
+}
+
+.omora-flight-column {
+  min-width: 0;
+}
+
+.omora-column-heading {
+  padding: 13px 15px;
+  background: #e7edf6;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  color: var(--omora-navy);
+  font-size: 14px;
+}
+
+.omora-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 15px;
+  background: white;
+  color: var(--omora-navy);
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 3px 14px #081a330a;
+}
+
+.omora-card.selected {
+  border-color: var(--omora-gold);
+  background: #fffdf8;
+}
+
+.omora-card-airline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 13px;
+}
+
+.omora-plane {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #173b72;
+  color: white;
+  border-radius: 7px;
+}
+
+.omora-flight-timing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.omora-flight-timing strong {
+  display: block;
+  font-size: 19px;
+}
+
+.omora-flight-timing small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #708095;
+}
+
+.omora-flight-duration {
+  text-align: center;
+  font-size: 11px;
+  color: #708095;
+}
+
+.omora-flight-price {
+  border-top: 1px solid #edf0f5;
+  padding-top: 11px;
+  margin-top: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.omora-flight-price strong {
+  font-size: 18px;
+}
+
+.omora-flight-price span {
+  color: #967334;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.omora-demo-warning {
+  padding: 14px 17px;
+  background: #fff7e7;
+  border: 1px solid #e6cc91;
+  border-radius: 11px;
+  color: #76581e;
+  font-size: 12px;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.omora-empty {
+  background: white;
+  border: 1px solid var(--omora-border);
+  border-radius: 12px;
+  padding: 22px;
+  color: #60718a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.omora-total {
+  background: var(--omora-navy);
+  color: white;
+  border-radius: 14px;
+  margin-top: 18px;
+  padding: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.omora-total small {
+  display: block;
+  color: #b9c5d6;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.omora-total strong {
+  font-size: 26px;
+}
+
+.omora-total button {
+  background: var(--omora-gold);
+  border: 0;
+  padding: 12px 17px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.omora-total button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+/* DESTINATIONS */
+
+.omora-destinations {
+  padding: 55px 15px;
+  background: white;
+}
+
+.omora-section-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.omora-section-heading h2 {
+  font-size: 28px;
+  color: var(--omora-navy);
+}
+
+.omora-destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+}
+
+.omora-destination-card {
+  min-height: 205px;
+  border-radius: 15px;
+  border: 0;
+  background-image:
+    linear-gradient(0deg,#081a33cc,transparent),
+    var(--photo);
+  background-size: cover;
+  background-position: center;
+  color: white;
+  display: flex;
+  align-items: flex-end;
+  text-align: left;
+  padding: 20px;
+  cursor: pointer;
+}
+
+.omora-destination-card strong {
+  display: block;
+  font-size: 21px;
+}
+
+.omora-destination-card small {
+  display: block;
+  margin-top: 5px;
+}
+
+/* ABOUT AND FOOTER */
+
+.omora-about {
+  padding: 55px 15px;
+  background: #edf1f7;
+}
+
+.omora-about h2 {
+  color: var(--omora-navy);
+}
+
+.omora-about p {
+  color: #51647c;
+  line-height: 1.8;
+}
+
+.omora-footer {
+  background: var(--omora-navy);
+  color: #d8e1ec;
+  padding: 25px 15px;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width: 1000px) {
+  .omora-fields {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .omora-results-layout {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .omora-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .omora-filters h3 {
+    width: 100%;
+  }
+}
+
+@media(max-width: 650px) {
+  .omora-nav {
+    flex-direction: column;
+  }
+
+  .omora-links {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .omora-heading h1 {
+    font-size: 30px;
+  }
+
+  .omora-search-box {
+    padding: 17px;
+  }
+
+  .omora-fields {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .omora-airport-list {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .omora-search-btn,
+  .omora-preview-btn {
+    width: 100%;
+  }
+
+  .omora-flight-columns {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .omora-destination-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .omora-destination-card {
+    min-height: 160px;
+    padding: 12px;
+  }
+
+  .omora-destination-card strong {
+    font-size: 16px;
+  }
+
+  .omora-total {
+    position: sticky;
+    bottom: 10px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<header class="top">
-  <div class="wrap nav">
-    <a class="brand" href="/">
+<!-- HEADER -->
+
+<header class="omora-header">
+  <div class="omora-nav">
+    <a href="/" class="omora-logo">
       <img src="/logo.jpeg" alt="Omora Travels">
       <span>
         OMORA TRAVELS
@@ -77,648 +716,398 @@
       </span>
     </a>
 
-    <nav aria-label="Main navigation">
+    <nav class="omora-links">
       <a href="/">Home</a>
       <a href="#search">Search Flights</a>
-      <a href="#how">How It Works</a>
+      <a href="#destinations">Destinations</a>
       <a href="#about">About Us</a>
-      <button type="button" class="contact-btn"
-        onclick="document.getElementById('contactDialog').showModal()">
-        Contact Us
-      </button>
+      <a href="mailto:travelsomora@gmail.com">Contact</a>
     </nav>
   </div>
 </header>
 
-<dialog id="contactDialog" aria-labelledby="contactTitle">
-  <form method="dialog">
-    <button class="close-contact" aria-label="Close">&times;</button>
-  </form>
-
-  <h2 id="contactTitle">Contact Us</h2>
-  <p>Get in touch with Omora Travels.</p>
-  <hr>
-
-  <h4>Email Us</h4>
-  <p>
-    <a href="mailto:travelsomora@gmail.com">
-      travelsomora@gmail.com
-    </a>
-  </p>
-
-  <h4>Our Location</h4>
-  <p>Devanahalli, Bengaluru, Karnataka, India</p>
-
-  <a class="contact-btn" href="mailto:travelsomora@gmail.com">
-    Send an Enquiry
-  </a>
-</dialog>
-
 <main>
 
-<section class="hero">
-    <div class="hero-slideshow" aria-hidden="true">
-        <div class="slide slide1"></div>
-        <div class="slide slide2"></div>
-        <div class="slide slide3"></div>
-        <div class="slide slide4"></div>
-        <div class="slide slide5"></div>
-        <div class="slide slide6"></div>
-    </div>
-  <div class="wrap hero-grid">
+<!-- FLIGHT SEARCH -->
 
-    <div class="hero-copy">
-      <div class="eyebrow">FLIGHT SEARCH · INDIA</div>
-      <h1>Compare flights.<br><em>Find your way.</em></h1>
-      <p>Discover flight options and compare booking providers in one place. Choose the offer that works best for your journey.</p>
+<section class="omora-search-section" id="search">
 
-      <div class="hero-points">
-        <span>✓ Compare provider offers</span>
-        <span>✓ Sort by lowest price</span>
-        <span>✓ Book with the provider</span>
-      </div>
+  <div class="hero-slideshow" aria-hidden="true">
+    <div class="slide slide1"></div>
+    <div class="slide slide2"></div>
+    <div class="slide slide3"></div>
+    <div class="slide slide4"></div>
+    <div class="slide slide5"></div>
+    <div class="slide slide6"></div>
+  </div>
+
+  <div class="omora-container">
+
+    <div class="omora-heading">
+      <h1>Compare Flights. Find Your Way.</h1>
+      <p>Domestic & International Flight Search</p>
     </div>
 
-    <div class="search-card" id="search">
-      <div class="card-top">
-        <div>
-          <b>Find your flight</b>
-          <small>Search domestic routes across India</small>
-        </div>
-        <span class="pill">✦ OMORA SEARCH</span>
-      </div>
+    <div class="omora-search-box">
 
       <form id="searchForm">
 
-        <div class="trip-toggle">
+        <div class="omora-trip-types">
           <label>
-            <input type="radio" name="tripType" value="oneway" checked>
-            One way
+            <input type="radio"
+                   name="tripType"
+                   value="oneway" checked>
+            One Way
           </label>
+
           <label>
-            <input type="radio" name="tripType" value="return">
-            Return
+            <input type="radio"
+                   name="tripType"
+                   value="return">
+            Round Trip
           </label>
         </div>
 
-        <div class="fields">
+        <div class="omora-fields">
 
-          <label class="field airport-field">
-            <span>FROM · CITY OR AIRPORT</span>
-            <div class="airport-input-wrap">
-              <input id="omoraOrigin" type="text" name="origin" value="BLR"
-                     placeholder="City or airport code" autocomplete="off"
-                     aria-autocomplete="list" aria-controls="omoraOriginOptions"
-                     aria-expanded="false" required spellcheck="false">
-              <div id="omoraOriginOptions" class="airport-suggestions"
-                   role="listbox" aria-label="Departure airport suggestions" hidden></div>
-            </div>
-            <small>Bengaluru</small>
-          </label>
+          <div class="omora-field">
+            <label for="omoraOrigin">FROM</label>
+            <input id="omoraOrigin"
+                   name="origin"
+                   value="BLR"
+                   autocomplete="off"
+                   placeholder="City or airport"
+                   required>
+            <div id="originSuggestions"
+                 class="omora-airport-list"
+                 role="listbox"
+                 hidden></div>
+            <small id="originCity">Bengaluru</small>
+          </div>
 
-          <label class="field airport-field">
-            <span>TO · CITY OR AIRPORT</span>
-            <div class="airport-input-wrap">
-              <input id="omoraDestination" type="text" name="destination" value="DEL"
-                     placeholder="City or airport code" autocomplete="off"
-                     aria-autocomplete="list" aria-controls="omoraDestinationOptions"
-                     aria-expanded="false" required spellcheck="false">
-              <div id="omoraDestinationOptions" class="airport-suggestions"
-                   role="listbox" aria-label="Destination airport suggestions" hidden></div>
-            </div>
-            <small>New Delhi</small>
-          </label>
+          <div class="omora-field">
+            <label for="omoraDestination">TO</label>
+            <input id="omoraDestination"
+                   name="destination"
+                   value="DEL"
+                   autocomplete="off"
+                   placeholder="City or airport"
+                   required>
+            <div id="destinationSuggestions"
+                 class="omora-airport-list"
+                 role="listbox"
+                 hidden></div>
+            <small id="destinationCity">New Delhi</small>
+          </div>
 
-          <label class="field">
-            <span>DEPARTURE</span>
-            <input name="date" type="date" required>
-          </label>
+          <div class="omora-field">
+            <label for="departureDate">
+              DEPART · MM/DD/YYYY
+            </label>
+            <input type="date"
+                   name="date"
+                   id="departureDate"
+                   required>
+          </div>
 
-          <label class="field">
-            <span>TRAVELLERS</span>
-            <select name="passengers">
-              <option>1</option>
-              <option>2</option>
-              <option>3</option>
-              <option>4</option>
-              <option>5</option>
-              <option>6</option>
+          <div class="omora-field"
+               id="returnField" hidden>
+            <label for="returnDate">
+              RETURN · MM/DD/YYYY
+            </label>
+            <input type="date"
+                   name="returnDate"
+                   id="returnDate"
+                   disabled>
+          </div>
+
+          <div class="omora-field">
+            <label for="travellers">TRAVELLERS</label>
+            <select name="passengers" id="travellers">
+              <option value="1">1 Adult</option>
+              <option value="2">2 Adults</option>
+              <option value="3">3 Adults</option>
+              <option value="4">4 Adults</option>
+              <option value="5">5 Adults</option>
+              <option value="6">6 Adults</option>
             </select>
-          </label>
+          </div>
 
         </div>
 
-        <button class="search-btn" type="submit">
-          Search flights <span>→</span>
-        </button>
+        <div class="omora-search-actions">
+          <button type="submit"
+                  class="omora-search-btn">
+            Search Flights →
+          </button>
 
-        <div class="form-foot">
-          No payment on Omora. Booking takes place with the selected provider.
+          <button type="button"
+                  class="omora-preview-btn"
+                  id="previewFlights">
+            Preview Flight Results
+          </button>
         </div>
+
+        <p class="omora-disclaimer">
+          Final airfares and availability must be
+          confirmed with the booking provider.
+        </p>
 
       </form>
     </div>
-
   </div>
 </section>
 
-<section class="results-section" id="resultsSection">
-  <div class="wrap">
-    <div class="results-head">
-      <div>
-        <div class="eyebrow dark">FLIGHT COMPARISON</div>
-        <h2 id="resultsTitle">Your next journey starts here</h2>
-        <p id="resultsSub">Enter your route and travel date to explore flight options.</p>
-      </div>
+<!-- RESULTS -->
 
-      <div id="modeBadge" class="mode-badge hidden"></div>
+<section class="omora-results-section"
+         id="resultsSection">
+
+  <div class="omora-container">
+
+    <div class="omora-results-heading">
+      <span class="omora-eyebrow">
+        OMORA FLIGHT COMPARISON
+      </span>
+
+      <h2 id="resultsTitle">
+        Your next journey starts here
+      </h2>
+
+      <p id="resultsSub">
+        Search flights or preview the comparison layout.
+      </p>
     </div>
 
+    <div id="modeBadge" class="mode-badge hidden"></div>
     <div id="notice" class="notice hidden"></div>
+
+    <!-- Existing app.js one-way results -->
     <div id="results" class="results-grid"></div>
+
+    <!-- New comparison interface -->
+    <div id="omoraComparison" hidden>
+
+      <div class="omora-demo-warning"
+           id="comparisonNotice"></div>
+
+      <div class="omora-results-layout">
+
+        <aside class="omora-filters">
+          <h3>Popular Filters</h3>
+
+          <div class="omora-filter-block">
+            <strong>Stops</strong>
+
+            <label>
+              <input type="checkbox"
+                     id="filterOneStop">
+              One Stop
+            </label>
+
+            <label>
+              <input type="checkbox"
+                     id="filterNonStop">
+              Non Stop
+            </label>
+          </div>
+
+          <div class="omora-filter-block">
+            <strong>Sort Flights</strong>
+
+            <label>
+              <input type="radio"
+                     name="demoSort"
+                     value="lowest" checked>
+              Lowest Price
+            </label>
+
+            <label>
+              <input type="radio"
+                     name="demoSort"
+                     value="earliest">
+              Earliest Departure
+            </label>
+          </div>
+        </aside>
+
+        <div>
+          <div class="omora-flight-columns"
+               id="flightColumns"></div>
+
+          <div class="omora-total"
+               id="fareSummary" hidden>
+            <div>
+              <small>EXAMPLE TOTAL FARE</small>
+              <strong id="totalFare">₹0</strong>
+            </div>
+
+            <button type="button" disabled>
+              Demo Only
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </section>
 
-<section class="how" id="how">
-  
-<!-- POPULAR DESTINATIONS -->
+<!-- DESTINATIONS -->
 
-<section class="destinations" id="destinations">
-    <div class="wrap">
+<section class="omora-destinations"
+         id="destinations">
 
-        <div class="section-title">
-            <div class="eyebrow dark">EXPLORE INCREDIBLE INDIA</div>
-            <h2>Discover Your Next Destination</h2>
-            <p>Incredible places. Unforgettable journeys.</p>
-        </div>
+  <div class="omora-container">
 
-        <div class="destination-grid">
-
-            <button type="button" class="destination-card"
-                data-airport="GOI" data-city="Goa"
-                style="--photo:url('/goa.jpg')">
-                <span class="destination-tag">Beach Escape</span>
-                <div class="destination-info">
-                    <h3>Goa</h3>
-                    <p>Sun, sand &amp; serenity</p>
-                    <span>Explore flights →</span>
-                </div>
-            </button>
-
-            <button type="button" class="destination-card"
-                data-airport="SXR" data-city="Srinagar"
-                style="--photo:url('/kashmir.jpg')">
-                <span class="destination-tag">Mountain Escape</span>
-                <div class="destination-info">
-                    <h3>Kashmir</h3>
-                    <p>Paradise on Earth</p>
-                    <span>Explore flights →</span>
-                </div>
-            </button>
-
-            <button type="button" class="destination-card"
-                data-airport="JAI" data-city="Jaipur"
-                style="--photo:url('/jaipur.jpg')">
-                <span class="destination-tag">Heritage</span>
-                <div class="destination-info">
-                    <h3>Jaipur</h3>
-                    <p>Discover royalty</p>
-                    <span>Explore flights →</span>
-                </div>
-            </button>
-
-            <button type="button" class="destination-card"
-                data-airport="BOM" data-city="Mumbai"
-                style="--photo:url('/mumbai.jpg')">
-                <span class="destination-tag">City Life</span>
-                <div class="destination-info">
-                    <h3>Mumbai</h3>
-                    <p>The city of dreams</p>
-                    <span>Explore flights →</span>
-                </div>
-            </button>
-
-            <button type="button" class="destination-card"
-                data-airport="COK" data-city="Kochi"
-                style="--photo:url('/kerala.jpg')">
-                <span class="destination-tag">Nature Retreat</span>
-                <div class="destination-info">
-                    <h3>Kerala</h3>
-                    <p>Escape into nature</p>
-                    <span>Explore flights →</span>
-                </div>
-            </button>
-
-            <button type="button" class="destination-card"
-    data-airport="IXZ" data-city="Port Blair"
-    style="--photo:url('/andaman.jpeg')">
-
-    <div class="destination-info">
-        <h3>Andaman</h3>
-        <p>Your tropical getaway</p>
-        <span>Explore flights →</span>
+    <div class="omora-section-heading">
+      <span class="omora-eyebrow">
+        EXPLORE INCREDIBLE INDIA
+      </span>
+      <h2>Discover Your Next Destination</h2>
     </div>
 
-</button>
-        </div>
-    </div>
-</section>
+    <div class="omora-destination-grid">
 
-<!-- WHY CHOOSE OMORA -->
+      <button type="button"
+              class="omora-destination-card"
+              data-code="GOI"
+              style="--photo:url('/goa.jpg')">
+        <span>
+          <strong>Goa</strong>
+          <small>Sun, sand & serenity</small>
+        </span>
+      </button>
 
-<section class="why-omora">
-    <div class="wrap">
+      <button type="button"
+              class="omora-destination-card"
+              data-code="SXR"
+              style="--photo:url('/kashmir.jpg')">
+        <span>
+          <strong>Kashmir</strong>
+          <small>Mountain escape</small>
+        </span>
+      </button>
 
-        <div class="section-title">
-            <div class="eyebrow dark">THE OMORA EXPERIENCE</div>
-            <h2>Why Choose Omora Travels?</h2>
-            <p>Designed around you and your journey.</p>
-        </div>
+      <button type="button"
+              class="omora-destination-card"
+              data-code="JAI"
+              style="--photo:url('/jaipur.jpg')">
+        <span>
+          <strong>Jaipur</strong>
+          <small>Discover royalty</small>
+        </span>
+      </button>
 
-        <div class="benefits-grid">
+      <button type="button"
+              class="omora-destination-card"
+              data-code="BOM"
+              style="--photo:url('/mumbai.jpg')">
+        <span>
+          <strong>Mumbai</strong>
+          <small>City of dreams</small>
+        </span>
+      </button>
 
-            <article class="benefit-card">
-                <div class="benefit-icon">₹</div>
-                <h3>Smart Price Comparison</h3>
-                <p>Explore flight options and compare available offers in one place.</p>
-            </article>
+      <button type="button"
+              class="omora-destination-card"
+              data-code="COK"
+              style="--photo:url('/kerala.jpg')">
+        <span>
+          <strong>Kerala</strong>
+          <small>Nature retreat</small>
+        </span>
+      </button>
 
-            <article class="benefit-card">
-                <div class="benefit-icon">✓</div>
-                <h3>Transparent Pricing</h3>
-                <p>Make informed travel decisions with clear pricing information.</p>
-            </article>
-
-            <article class="benefit-card">
-                <div class="benefit-icon">✈</div>
-                <h3>Easy Flight Discovery</h3>
-                <p>Discover domestic destinations with a simple search experience.</p>
-            </article>
-
-            <article class="benefit-card">
-                <div class="benefit-icon">✉</div>
-                <h3>Travel Assistance</h3>
-                <p>Connect with our team for travel-related enquiries.</p>
-            </article>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- DESTINATION CLICK FUNCTION -->
-
-<script>
-document.querySelectorAll('.destination-card').forEach(card => {
-
-    card.addEventListener('click', function () {
-
-        const destination = document.querySelector(
-            '#searchForm input[name="destination"]'
-        );
-
-        if (!destination) return;
-
-        destination.value = this.dataset.airport;
-
-        destination.dispatchEvent(
-            new Event('input', { bubbles: true })
-        );
-
-        destination.dispatchEvent(
-            new Event('change', { bubbles: true })
-        );
-
-        const cityLabel = destination
-            .closest('.field')
-            .querySelector('small');
-
-        if (cityLabel) {
-            cityLabel.textContent = this.dataset.city;
-        }
-
-        document.getElementById('search')
-            .scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
-            });
-
-        document.querySelector(
-            '#searchForm input[name="date"]'
-        ).focus({ preventScroll: true });
-
-    });
-
-});
-</script>
-  <div class="wrap">
-    <div class="section-title">
-      <div class="eyebrow dark">SIMPLE BY DESIGN</div>
-      <h2>Three steps to a smarter choice.</h2>
-    </div>
-
-    <div class="steps">
-
-      <article>
-        <span>01</span>
-        <h3>Search</h3>
-        <p>Enter your origin, destination, date and number of travellers.</p>
-      </article>
-
-      <article>
-        <span>02</span>
-        <h3>Compare</h3>
-        <p>Review available provider offers and sort by the total displayed price.</p>
-      </article>
-
-      <article>
-        <span>03</span>
-        <h3>Choose</h3>
-        <p>Continue to the selected booking partner to confirm the final fare and complete your booking.</p>
-      </article>
+      <button type="button"
+              class="omora-destination-card"
+              data-code="IXZ"
+              style="--photo:url('/andaman.jpeg')">
+        <span>
+          <strong>Andaman</strong>
+          <small>Tropical getaway</small>
+        </span>
+      </button>
 
     </div>
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="wrap about-inner">
+<!-- ABOUT -->
 
-    <div>
-      <div class="eyebrow">ABOUT OMORA</div>
-      <h2>Better flight decisions, with clarity.</h2>
-      <p>
-        Omora Travels is building an India-focused flight discovery and comparison experience. We aim to make it easier to explore available booking options without having to check every provider one by one.
-      </p>
-    </div>
+<section class="omora-about" id="about">
+  <div class="omora-container">
+    <h2>About Omora Travels</h2>
 
-    <div class="about-note">
-      <b>Price transparency matters.</b>
-      <p>
-        Airfares and availability can change. The final price, baggage, payment fees, convenience fees and cancellation terms must always be checked on the booking provider's website before purchase.
-      </p>
-    </div>
+    <p>
+      Omora Travels is a flight discovery and
+      comparison project based in Devanahalli,
+      Bengaluru, India. Our goal is to make
+      exploring domestic and international
+      travel options easier and clearer.
+    </p>
 
+    <p>
+      Flight prices, baggage policies, fees and
+      availability may change. Always confirm
+      the final booking details with the provider.
+    </p>
+
+    <p>
+      Email:
+      <a href="mailto:travelsomora@gmail.com">
+        travelsomora@gmail.com
+      </a>
+    </p>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <a class="brand light" href="/">
-      <img src="/logo.jpeg" alt="Omora Travels">
-    </a>
-    <span>Devanahalli · Bengaluru, India</span>
-  </div>
-
-  <div class="wrap legal">
+<footer class="omora-footer">
+  <p>
     © <span id="year"></span> Omora Travels.
+    Your Journey, Our Priority.
+  </p>
+  <p>
     Independent flight discovery project.
-    Airline and provider names belong to their respective owners.
-    Omora does not issue tickets through this prototype.
-  </div>
+    Tickets are not issued through this demo.
+  </p>
 </footer>
 
-<script>
-/* OMORA airport suggestions. Offline list; existing /app.js continues to receive IATA codes. */
-(() => {
-  'use strict';
-  const airports = [
-    ['BLR','Bengaluru','Kempegowda International Airport','Bangalore'],
-    ['DEL','New Delhi','Indira Gandhi International Airport','Delhi'],
-    ['BOM','Mumbai','Chhatrapati Shivaji Maharaj International Airport','Bombay'],
-    ['HYD','Hyderabad','Rajiv Gandhi International Airport',''],
-    ['MAA','Chennai','Chennai International Airport','Madras'],
-    ['CCU','Kolkata','Netaji Subhas Chandra Bose International Airport','Calcutta'],
-    ['GOI','Goa (Dabolim)','Dabolim Airport','Goa'],
-    ['GOX','Goa (Mopa)','Manohar International Airport','Goa North Goa'],
-    ['PNQ','Pune','Pune Airport',''],
-    ['AMD','Ahmedabad','Sardar Vallabhbhai Patel International Airport',''],
-    ['LKO','Lucknow','Chaudhary Charan Singh International Airport',''],
-    ['JAI','Jaipur','Jaipur International Airport',''],
-    ['COK','Kochi','Cochin International Airport','Cochin Kerala'],
-    ['TRV','Thiruvananthapuram','Thiruvananthapuram International Airport','Trivandrum Kerala'],
-    ['CCJ','Kozhikode','Calicut International Airport','Calicut Kerala'],
-    ['CNN','Kannur','Kannur International Airport','Kerala'],
-    ['IXZ','Port Blair','Veer Savarkar International Airport','Andaman Sri Vijaya Puram'],
-    ['SXR','Srinagar','Sheikh ul-Alam International Airport','Kashmir'],
-    ['IXL','Leh','Kushok Bakula Rimpochee Airport','Ladakh'],
-    ['IXJ','Jammu','Jammu Airport',''],
-    ['ATQ','Amritsar','Sri Guru Ram Dass Jee International Airport',''],
-    ['IXC','Chandigarh','Shaheed Bhagat Singh International Airport','Mohali'],
-    ['DED','Dehradun','Jolly Grant Airport',''],
-    ['DHM','Dharamshala','Kangra Airport','Gaggal'],
-    ['KUU','Kullu','Kullu–Manali Airport','Bhuntar Manali'],
-    ['VNS','Varanasi','Lal Bahadur Shastri International Airport','Banaras'],
-    ['PAT','Patna','Jay Prakash Narayan Airport',''],
-    ['GAY','Gaya','Gaya International Airport','Bodh Gaya'],
-    ['BBI','Bhubaneswar','Biju Patnaik International Airport',''],
-    ['GAU','Guwahati','Lokpriya Gopinath Bordoloi International Airport','Assam'],
-    ['DIB','Dibrugarh','Dibrugarh Airport','Assam'],
-    ['IXB','Bagdogra','Bagdogra Airport','Siliguri Darjeeling'],
-    ['IXA','Agartala','Maharaja Bir Bikram Airport','Tripura'],
-    ['IMF','Imphal','Bir Tikendrajit International Airport','Manipur'],
-    ['AJL','Aizawl','Lengpui Airport','Mizoram'],
-    ['SHL','Shillong','Shillong Airport','Meghalaya'],
-    ['DMU','Dimapur','Dimapur Airport','Nagaland'],
-    ['VTZ','Visakhapatnam','Visakhapatnam International Airport','Vizag'],
-    ['VGA','Vijayawada','Vijayawada International Airport',''],
-    ['TIR','Tirupati','Tirupati Airport',''],
-    ['RJA','Rajahmundry','Rajahmundry Airport',''],
-    ['IXM','Madurai','Madurai Airport',''],
-    ['TRZ','Tiruchirappalli','Tiruchirappalli International Airport','Trichy'],
-    ['CJB','Coimbatore','Coimbatore International Airport',''],
-    ['IXE','Mangaluru','Mangaluru International Airport','Mangalore'],
-    ['HBX','Hubballi','Hubballi Airport','Hubli'],
-    ['MYQ','Mysuru','Mysore Airport','Mysore'],
-    ['IDR','Indore','Devi Ahilya Bai Holkar Airport',''],
-    ['BHO','Bhopal','Raja Bhoj Airport',''],
-    ['JLR','Jabalpur','Jabalpur Airport',''],
-    ['NAG','Nagpur','Dr. Babasaheb Ambedkar International Airport',''],
-    ['IXU','Chhatrapati Sambhajinagar','Aurangabad Airport','Aurangabad'],
-    ['STV','Surat','Surat International Airport',''],
-    ['BDQ','Vadodara','Vadodara Airport','Baroda'],
-    ['RAJ','Rajkot','Rajkot International Airport','Hirasar'],
-    ['JGA','Jamnagar','Jamnagar Airport',''],
-    ['UDR','Udaipur','Maharana Pratap Airport',''],
-    ['JDH','Jodhpur','Jodhpur Airport',''],
-    ['JSA','Jaisalmer','Jaisalmer Airport',''],
-    ['IXD','Prayagraj','Prayagraj Airport','Allahabad'],
-    ['GOP','Gorakhpur','Gorakhpur Airport',''],
-    ['AGR','Agra','Agra Airport',''],
-    ['RPR','Raipur','Swami Vivekananda Airport',''],
-    ['IXR','Ranchi','Birsa Munda Airport',''],
-    ['DBR','Darbhanga','Darbhanga Airport',''],
-    ['ISK','Nashik','Nashik Airport','Ozar'],
-    ['KLH','Kolhapur','Kolhapur Airport',''],
-    ['HDO','Hindon','Hindon Airport','Ghaziabad Delhi NCR'],
-    ['DIU','Diu','Diu Airport','']
-  ].filter((item, index, all) => all.findIndex(a => a[0] === item[0]) === index)
-   .map(([code, city, name, aliases]) => ({code, city, name, aliases}));
+<!-- ========================================
+     OMORA JAVASCRIPT
+     ======================================== -->
 
-  const form = document.getElementById('searchForm');
-  if (!form) return;
-  const inputs = ['origin', 'destination'].map(name => form.querySelector(`input[name="${name}"]`));
-  if (inputs.some(input => !input)) return;
-  const byCode = new Map(airports.map(a => [a.code, a]));
-
-  function matches(query) {
-    const q = query.trim().toLowerCase();
-    if (!q) return airports.slice(0, 8);
-    return airports
-      .map(a => {
-        const city = a.city.toLowerCase();
-        const code = a.code.toLowerCase();
-        const alias = a.aliases.toLowerCase();
-        const words = `${city} ${a.name.toLowerCase()} ${alias}`;
-        const rank = code === q ? 0 : code.startsWith(q) ? 1 : city.startsWith(q) ? 2 :
-          alias.startsWith(q) ? 3 : words.includes(q) ? 4 : 99;
-        return {a, rank};
-      })
-      .filter(x => x.rank !== 99)
-      .sort((x,y) => x.rank - y.rank || x.a.city.localeCompare(y.a.city))
-      .slice(0, 8).map(x => x.a);
-  }
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-  function dropdownOf(input) { return document.getElementById(input.getAttribute('aria-controls')); }
-  function close(input) {
-    const list = dropdownOf(input); list.hidden = true; list.innerHTML = '';
-    input.setAttribute('aria-expanded', 'false');
-    input.removeAttribute('aria-activedescendant');
-    input.dataset.activeIndex = '-1';
-  }
-  function closeAll(except) { inputs.forEach(i => { if(i !== except) close(i); }); }
-  function cityHint(input, airport) {
-    const label = input.closest('.field').querySelector('small');
-    if (label) label.textContent = airport ? airport.city : 'Select an airport from suggestions';
-  }
-  function selectAirport(input, airport) {
-    input.value = airport.code; // Keep existing app.js and destination-card logic working.
-    input.setCustomValidity('');
-    cityHint(input, airport);
-    close(input);
-    input.dispatchEvent(new Event('change', {bubbles:true}));
-    input.focus({preventScroll:true});
-  }
-  function highlight(input, index) {
-    const list = dropdownOf(input);
-    const options = [...list.querySelectorAll('.airport-option')];
-    if (!options.length) return;
-    const next = (index + options.length) % options.length;
-    input.dataset.activeIndex = String(next);
-    options.forEach((el,i) => {
-      el.classList.toggle('is-active',i === next);
-      el.setAttribute('aria-selected',String(i === next));
-    });
-    input.setAttribute('aria-activedescendant',options[next].id);
-    options[next].scrollIntoView({block:'nearest'});
-  }
-  function render(input, query) {
-    const list = dropdownOf(input);
-    const found = matches(query);
-    closeAll(input);
-    input.dataset.activeIndex = '-1';
-    input.removeAttribute('aria-activedescendant');
-    list.innerHTML = found.length ? found.map((a,i) => `
-      <div class="airport-option" role="option" id="${list.id}-option-${i}"
-           aria-selected="false" data-code="${escapeHtml(a.code)}">
-        <span class="airport-plane" aria-hidden="true">✈</span>
-        <span class="airport-info">
-          <span class="airport-city">${escapeHtml(a.city)}</span>
-          <span class="airport-name">${escapeHtml(a.name)}</span>
-        </span>
-        <span class="airport-code">${escapeHtml(a.code)}</span>
-      </div>`).join('') : '<div class="airport-empty">No matching airport in this list. You can also enter a 3-letter IATA code.</div>';
-    list.hidden = false;
-    input.setAttribute('aria-expanded', 'true');
-  }
-  inputs.forEach(input => {
-    input.dataset.activeIndex = '-1';
-    const list = dropdownOf(input);
-    input.addEventListener('focus', () => {
-      input.select();
-      const airport = byCode.get(input.value.trim().toUpperCase());
-      render(input, airport ? '' : input.value);
-    });
-    input.addEventListener('input', () => {
-      input.setCustomValidity('');
-      const current = byCode.get(input.value.trim().toUpperCase());
-      cityHint(input, current);
-      if (document.activeElement === input) render(input, input.value);
-      else close(input); // destination cards set destination programmatically
-    });
-    input.addEventListener('keydown', event => {
-      const open = !list.hidden;
-      if (event.key === 'Escape' && open) { event.preventDefault(); close(input); return; }
-      if (['ArrowDown','ArrowUp'].includes(event.key)) {
-        event.preventDefault();
-        if (!open) render(input, input.value);
-        const amount = list.querySelectorAll('.airport-option').length;
-        if (!amount) return;
-        const current = Number(input.dataset.activeIndex || -1);
-        highlight(input, event.key === 'ArrowDown' ? current + 1 : current < 0 ? amount - 1 : current - 1);
-      } else if (event.key === 'Enter' && open) {
-        const options = [...list.querySelectorAll('.airport-option')];
-        if (options.length) {
-          event.preventDefault();
-          const index = Math.max(0, Number(input.dataset.activeIndex || '-1'));
-          selectAirport(input, byCode.get(options[index].dataset.code));
-        }
-      }
-    });
-    list.addEventListener('mousedown', event => { if (event.target.closest('.airport-option')) event.preventDefault(); });
-    list.addEventListener('click', event => {
-      const option = event.target.closest('.airport-option');
-      if (option) { event.preventDefault(); selectAirport(input, byCode.get(option.dataset.code)); }
-    });
-  });
-
-  document.addEventListener('pointerdown', event => {
-    if (!event.target.closest('.airport-field')) closeAll();
-  });
-  document.addEventListener('focusin', event => {
-    if (!inputs.includes(event.target)) closeAll();
-  });
-  function resolve(input) {
-    const value = input.value.trim();
-    const upper = value.toUpperCase();
-    const listed = byCode.get(upper) || airports.find(a =>
-      a.city.toLowerCase() === value.toLowerCase() || a.aliases.toLowerCase() === value.toLowerCase()
-    );
-    if (listed) { input.value = listed.code; cityHint(input, listed); return true; }
-    if (/^[A-Z]{3}$/.test(upper)) { input.value = upper; cityHint(input, null); return true; }
-    return false;
-  }
-  // Capture before any existing app.js submit listener to preserve IATA-only search params.
-  form.addEventListener('submit', event => {
-    for (const input of inputs) {
-      if (!resolve(input)) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        input.setCustomValidity('Choose an airport from suggestions or enter its 3-letter code.');
-        input.reportValidity();
-        input.focus();
-        return;
-      }
-      input.setCustomValidity('');
-      close(input);
-    }
-  }, true);
-})();
-</script>
-
-<!-- OMORA TRAVELS - WORLDWIDE AIRPORT AUTOCOMPLETE -->
 <script>
 (() => {
   "use strict";
 
-  // INDIA + INTERNATIONAL AIRPORTS
-  // Format: IATA CODE | CITY | COUNTRY
+  const form = document.getElementById("searchForm");
 
-  const airportData = `
+  const origin = document.getElementById("omoraOrigin");
+  const destination = document.getElementById("omoraDestination");
+
+  const departDate = document.getElementById("departureDate");
+  const returnDate = document.getElementById("returnDate");
+
+  const returnField = document.getElementById("returnField");
+
+  const roundTrip = form.querySelector(
+    'input[name="tripType"][value="return"]'
+  );
+
+  const oneWay = form.querySelector(
+    'input[name="tripType"][value="oneway"]'
+  );
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  /* AIRPORT DATA: POPULAR DOMESTIC + INTERNATIONAL */
+
+  const rawAirports = `
 BLR|Bengaluru|India
 DEL|New Delhi|India
 BOM|Mumbai|India
@@ -768,13 +1157,10 @@ HBX|Hubballi|India
 MYQ|Mysuru|India
 IDR|Indore|India
 BHO|Bhopal|India
-JLR|Jabalpur|India
 NAG|Nagpur|India
-IXU|Chhatrapati Sambhajinagar|India
 STV|Surat|India
 BDQ|Vadodara|India
 HSR|Rajkot|India
-JGA|Jamnagar|India
 UDR|Udaipur|India
 JDH|Jodhpur|India
 JSA|Jaisalmer|India
@@ -786,9 +1172,6 @@ IXR|Ranchi|India
 DBR|Darbhanga|India
 ISK|Nashik|India
 KLH|Kolhapur|India
-HDO|Hindon|India
-DIU|Diu|India
-
 DXB|Dubai|United Arab Emirates
 DWC|Dubai|United Arab Emirates
 AUH|Abu Dhabi|United Arab Emirates
@@ -797,101 +1180,57 @@ RKT|Ras Al Khaimah|United Arab Emirates
 DOH|Doha|Qatar
 BAH|Manama|Bahrain
 MCT|Muscat|Oman
-SLL|Salalah|Oman
 KWI|Kuwait City|Kuwait
 RUH|Riyadh|Saudi Arabia
 JED|Jeddah|Saudi Arabia
 DMM|Dammam|Saudi Arabia
 MED|Medina|Saudi Arabia
-AHB|Abha|Saudi Arabia
 AMM|Amman|Jordan
-AQJ|Aqaba|Jordan
 BEY|Beirut|Lebanon
-TLV|Tel Aviv|Israel
-EBL|Erbil|Iraq
-BGW|Baghdad|Iraq
-IKA|Tehran|Iran
 IST|Istanbul|Turkey
 SAW|Istanbul|Turkey
 AYT|Antalya|Turkey
-ESB|Ankara|Turkey
-ADB|Izmir|Turkey
-BJV|Bodrum|Turkey
-DLM|Dalaman|Turkey
 GYD|Baku|Azerbaijan
 TBS|Tbilisi|Georgia
-KUT|Kutaisi|Georgia
 EVN|Yerevan|Armenia
 TAS|Tashkent|Uzbekistan
-SKD|Samarkand|Uzbekistan
 ALA|Almaty|Kazakhstan
-NQZ|Astana|Kazakhstan
-FRU|Bishkek|Kyrgyzstan
-DYU|Dushanbe|Tajikistan
-
 KTM|Kathmandu|Nepal
 PKR|Pokhara|Nepal
 DAC|Dhaka|Bangladesh
 CGP|Chattogram|Bangladesh
-ZYL|Sylhet|Bangladesh
 CMB|Colombo|Sri Lanka
-HRI|Hambantota|Sri Lanka
 MLE|Male|Maldives
-GAN|Addu City|Maldives
 KHI|Karachi|Pakistan
 LHE|Lahore|Pakistan
 ISB|Islamabad|Pakistan
-PEW|Peshawar|Pakistan
-SKT|Sialkot|Pakistan
 PBH|Paro|Bhutan
 RGN|Yangon|Myanmar
-MDL|Mandalay|Myanmar
-
 SIN|Singapore|Singapore
 KUL|Kuala Lumpur|Malaysia
-SZB|Subang|Malaysia
 PEN|Penang|Malaysia
 LGK|Langkawi|Malaysia
-BKI|Kota Kinabalu|Malaysia
-KCH|Kuching|Malaysia
-JHB|Johor Bahru|Malaysia
 BKK|Bangkok|Thailand
 DMK|Bangkok|Thailand
 HKT|Phuket|Thailand
 CNX|Chiang Mai|Thailand
 KBV|Krabi|Thailand
 USM|Ko Samui|Thailand
-HDY|Hat Yai|Thailand
-UTP|Pattaya|Thailand
 DPS|Bali|Indonesia
 CGK|Jakarta|Indonesia
-HLP|Jakarta|Indonesia
 SUB|Surabaya|Indonesia
-YIA|Yogyakarta|Indonesia
 LOP|Lombok|Indonesia
-KNO|Medan|Indonesia
-UPG|Makassar|Indonesia
 MNL|Manila|Philippines
 CEB|Cebu|Philippines
-CRK|Angeles City|Philippines
-DVO|Davao|Philippines
-PPS|Puerto Princesa|Philippines
-MPH|Caticlan|Philippines
 HAN|Hanoi|Vietnam
 SGN|Ho Chi Minh City|Vietnam
 DAD|Da Nang|Vietnam
-CXR|Nha Trang|Vietnam
 PQC|Phu Quoc|Vietnam
-KTI|Phnom Penh|Cambodia
 SAI|Siem Reap|Cambodia
-KOS|Sihanoukville|Cambodia
 VTE|Vientiane|Laos
-LPQ|Luang Prabang|Laos
 HKG|Hong Kong|Hong Kong
 MFM|Macau|Macau
 TPE|Taipei|Taiwan
-TSA|Taipei|Taiwan
-KHH|Kaohsiung|Taiwan
 PVG|Shanghai|China
 SHA|Shanghai|China
 PEK|Beijing|China
@@ -899,30 +1238,17 @@ PKX|Beijing|China
 CAN|Guangzhou|China
 SZX|Shenzhen|China
 CTU|Chengdu|China
-TFU|Chengdu|China
 XIY|Xian|China
-HGH|Hangzhou|China
-NKG|Nanjing|China
-XMN|Xiamen|China
-WUH|Wuhan|China
-KMG|Kunming|China
-CKG|Chongqing|China
-TAO|Qingdao|China
 NRT|Tokyo|Japan
 HND|Tokyo|Japan
 KIX|Osaka|Japan
-ITM|Osaka|Japan
 NGO|Nagoya|Japan
 CTS|Sapporo|Japan
 FUK|Fukuoka|Japan
-OKA|Okinawa|Japan
-HIJ|Hiroshima|Japan
 ICN|Seoul|South Korea
 GMP|Seoul|South Korea
 PUS|Busan|South Korea
 CJU|Jeju|South Korea
-UBN|Ulaanbaatar|Mongolia
-
 LHR|London|United Kingdom
 LGW|London|United Kingdom
 STN|London|United Kingdom
@@ -932,542 +1258,207 @@ MAN|Manchester|United Kingdom
 BHX|Birmingham|United Kingdom
 EDI|Edinburgh|United Kingdom
 GLA|Glasgow|United Kingdom
-BRS|Bristol|United Kingdom
-NCL|Newcastle|United Kingdom
-LPL|Liverpool|United Kingdom
-BFS|Belfast|United Kingdom
 DUB|Dublin|Ireland
-ORK|Cork|Ireland
-SNN|Shannon|Ireland
 CDG|Paris|France
 ORY|Paris|France
-BVA|Paris Beauvais|France
 NCE|Nice|France
 LYS|Lyon|France
-MRS|Marseille|France
-TLS|Toulouse|France
-BOD|Bordeaux|France
-NTE|Nantes|France
 AMS|Amsterdam|Netherlands
-RTM|Rotterdam|Netherlands
-EIN|Eindhoven|Netherlands
 BRU|Brussels|Belgium
-CRL|Brussels Charleroi|Belgium
-LUX|Luxembourg|Luxembourg
 FRA|Frankfurt|Germany
 MUC|Munich|Germany
 BER|Berlin|Germany
 DUS|Dusseldorf|Germany
 HAM|Hamburg|Germany
-STR|Stuttgart|Germany
-CGN|Cologne|Germany
-HAJ|Hannover|Germany
 ZRH|Zurich|Switzerland
 GVA|Geneva|Switzerland
-BSL|Basel|Switzerland
 VIE|Vienna|Austria
-SZG|Salzburg|Austria
-INN|Innsbruck|Austria
 PRG|Prague|Czech Republic
 BUD|Budapest|Hungary
 WAW|Warsaw|Poland
-KRK|Krakow|Poland
-GDN|Gdansk|Poland
 CPH|Copenhagen|Denmark
-BLL|Billund|Denmark
 OSL|Oslo|Norway
-BGO|Bergen|Norway
 ARN|Stockholm|Sweden
-GOT|Gothenburg|Sweden
 HEL|Helsinki|Finland
 KEF|Reykjavik|Iceland
 FCO|Rome|Italy
-CIA|Rome|Italy
 MXP|Milan|Italy
-LIN|Milan|Italy
-BGY|Milan Bergamo|Italy
 VCE|Venice|Italy
-BLQ|Bologna|Italy
 NAP|Naples|Italy
 FLR|Florence|Italy
-PSA|Pisa|Italy
-CTA|Catania|Italy
-PMO|Palermo|Italy
 MAD|Madrid|Spain
 BCN|Barcelona|Spain
 AGP|Malaga|Spain
-ALC|Alicante|Spain
 PMI|Palma de Mallorca|Spain
 IBZ|Ibiza|Spain
-SVQ|Seville|Spain
-VLC|Valencia|Spain
-BIO|Bilbao|Spain
-LPA|Gran Canaria|Spain
-TFS|Tenerife|Spain
 LIS|Lisbon|Portugal
 OPO|Porto|Portugal
-FAO|Faro|Portugal
-FNC|Funchal|Portugal
 ATH|Athens|Greece
-SKG|Thessaloniki|Greece
-HER|Heraklion|Greece
-RHO|Rhodes|Greece
 JTR|Santorini|Greece
 JMK|Mykonos|Greece
 ZAG|Zagreb|Croatia
-SPU|Split|Croatia
 DBV|Dubrovnik|Croatia
-LJU|Ljubljana|Slovenia
-SJJ|Sarajevo|Bosnia and Herzegovina
 BEG|Belgrade|Serbia
-TGD|Podgorica|Montenegro
-TIV|Tivat|Montenegro
-TIA|Tirana|Albania
-SKP|Skopje|North Macedonia
-SOF|Sofia|Bulgaria
 OTP|Bucharest|Romania
-CLJ|Cluj-Napoca|Romania
-RIX|Riga|Latvia
-VNO|Vilnius|Lithuania
-TLL|Tallinn|Estonia
-SVO|Moscow|Russia
-DME|Moscow|Russia
-VKO|Moscow|Russia
-LED|Saint Petersburg|Russia
-
 JFK|New York|United States
 EWR|Newark|United States
 LGA|New York|United States
 BOS|Boston|United States
-PHL|Philadelphia|United States
 IAD|Washington DC|United States
 DCA|Washington DC|United States
-BWI|Baltimore|United States
 ATL|Atlanta|United States
 MIA|Miami|United States
-FLL|Fort Lauderdale|United States
 MCO|Orlando|United States
-TPA|Tampa|United States
-CLT|Charlotte|United States
-RDU|Raleigh|United States
-BNA|Nashville|United States
-MSY|New Orleans|United States
 IAH|Houston|United States
-HOU|Houston|United States
 DFW|Dallas|United States
-DAL|Dallas|United States
 AUS|Austin|United States
-SAT|San Antonio|United States
 DEN|Denver|United States
 PHX|Phoenix|United States
 LAS|Las Vegas|United States
-SLC|Salt Lake City|United States
 LAX|Los Angeles|United States
-BUR|Burbank|United States
-SNA|Orange County|United States
 SAN|San Diego|United States
 SFO|San Francisco|United States
 SJC|San Jose|United States
-OAK|Oakland|United States
 SEA|Seattle|United States
 PDX|Portland|United States
-MSP|Minneapolis|United States
 ORD|Chicago|United States
-MDW|Chicago|United States
 DTW|Detroit|United States
-CLE|Cleveland|United States
-PIT|Pittsburgh|United States
-STL|St Louis|United States
-IND|Indianapolis|United States
-MCI|Kansas City|United States
-CMH|Columbus|United States
-CVG|Cincinnati|United States
 HNL|Honolulu|United States
-OGG|Maui|United States
 YYZ|Toronto|Canada
 YTZ|Toronto|Canada
 YVR|Vancouver|Canada
 YUL|Montreal|Canada
-YOW|Ottawa|Canada
 YYC|Calgary|Canada
 YEG|Edmonton|Canada
-YWG|Winnipeg|Canada
-YHZ|Halifax|Canada
-YQB|Quebec City|Canada
-YYJ|Victoria|Canada
-YYT|St Johns|Canada
+YOW|Ottawa|Canada
 MEX|Mexico City|Mexico
-NLU|Mexico City|Mexico
 CUN|Cancun|Mexico
 GDL|Guadalajara|Mexico
-MTY|Monterrey|Mexico
-SJD|Los Cabos|Mexico
-PVR|Puerto Vallarta|Mexico
-TIJ|Tijuana|Mexico
 PTY|Panama City|Panama
 SJO|San Jose|Costa Rica
-GUA|Guatemala City|Guatemala
-SAL|San Salvador|El Salvador
 HAV|Havana|Cuba
 PUJ|Punta Cana|Dominican Republic
-SDQ|Santo Domingo|Dominican Republic
-KIN|Kingston|Jamaica
-MBJ|Montego Bay|Jamaica
-NAS|Nassau|Bahamas
-AUA|Oranjestad|Aruba
-
 BOG|Bogota|Colombia
 MDE|Medellin|Colombia
-CTG|Cartagena|Colombia
 LIM|Lima|Peru
 CUZ|Cusco|Peru
 UIO|Quito|Ecuador
-GYE|Guayaquil|Ecuador
-LPB|La Paz|Bolivia
-VVI|Santa Cruz|Bolivia
 SCL|Santiago|Chile
 EZE|Buenos Aires|Argentina
-AEP|Buenos Aires|Argentina
 GRU|Sao Paulo|Brazil
-CGH|Sao Paulo|Brazil
-VCP|Campinas|Brazil
 GIG|Rio de Janeiro|Brazil
-SDU|Rio de Janeiro|Brazil
-BSB|Brasilia|Brazil
-CNF|Belo Horizonte|Brazil
-SSA|Salvador|Brazil
-REC|Recife|Brazil
-FOR|Fortaleza|Brazil
-CWB|Curitiba|Brazil
-IGU|Foz do Iguacu|Brazil
-ASU|Asuncion|Paraguay
-MVD|Montevideo|Uruguay
-
 JNB|Johannesburg|South Africa
 CPT|Cape Town|South Africa
 DUR|Durban|South Africa
-PLZ|Gqeberha|South Africa
-LUN|Lusaka|Zambia
-LVI|Livingstone|Zambia
-HRE|Harare|Zimbabwe
-VFA|Victoria Falls|Zimbabwe
-GBE|Gaborone|Botswana
-WDH|Windhoek|Namibia
-MPM|Maputo|Mozambique
 NBO|Nairobi|Kenya
 MBA|Mombasa|Kenya
-EBB|Entebbe|Uganda
 KGL|Kigali|Rwanda
 DAR|Dar es Salaam|Tanzania
-JRO|Kilimanjaro|Tanzania
 ZNZ|Zanzibar|Tanzania
 ADD|Addis Ababa|Ethiopia
-JIB|Djibouti City|Djibouti
 CAI|Cairo|Egypt
-SPX|Cairo|Egypt
-HRG|Hurghada|Egypt
 SSH|Sharm El Sheikh|Egypt
-LXR|Luxor|Egypt
-HBE|Alexandria|Egypt
 CMN|Casablanca|Morocco
 RAK|Marrakech|Morocco
-RBA|Rabat|Morocco
-TNG|Tangier|Morocco
-AGA|Agadir|Morocco
-ALG|Algiers|Algeria
 TUN|Tunis|Tunisia
-MIR|Monastir|Tunisia
-DJE|Djerba|Tunisia
 LOS|Lagos|Nigeria
 ABV|Abuja|Nigeria
 ACC|Accra|Ghana
-ABJ|Abidjan|Ivory Coast
-DSS|Dakar|Senegal
-BJL|Banjul|Gambia
-FNA|Freetown|Sierra Leone
-ROB|Monrovia|Liberia
-
 SYD|Sydney|Australia
 MEL|Melbourne|Australia
-AVV|Melbourne|Australia
 BNE|Brisbane|Australia
 PER|Perth|Australia
 ADL|Adelaide|Australia
-CBR|Canberra|Australia
 OOL|Gold Coast|Australia
 CNS|Cairns|Australia
-DRW|Darwin|Australia
-HBA|Hobart|Australia
 AKL|Auckland|New Zealand
 WLG|Wellington|New Zealand
 CHC|Christchurch|New Zealand
 ZQN|Queenstown|New Zealand
-DUD|Dunedin|New Zealand
 NAN|Nadi|Fiji
-SUV|Suva|Fiji
 PPT|Papeete|French Polynesia
-NOU|Noumea|New Caledonia
-POM|Port Moresby|Papua New Guinea
-GUM|Guam|Guam
-APW|Apia|Samoa
-TBU|Nukualofa|Tonga
-VLI|Port Vila|Vanuatu
 `;
 
-  // ACTUAL AIRPORT NAMES FOR POPULAR AIRPORTS
-  const airportNames = {
-    BLR: "Kempegowda International Airport",
-    DEL: "Indira Gandhi International Airport",
-    BOM: "Chhatrapati Shivaji Maharaj International",
-    HYD: "Rajiv Gandhi International Airport",
-    MAA: "Chennai International Airport",
-    CCU: "Netaji Subhas Chandra Bose International",
-    DXB: "Dubai International Airport",
-    DWC: "Al Maktoum International Airport",
-    AUH: "Zayed International Airport",
-    DOH: "Hamad International Airport",
-    SIN: "Singapore Changi Airport",
-    KUL: "Kuala Lumpur International Airport",
-    BKK: "Suvarnabhumi Airport",
-    DMK: "Don Mueang International Airport",
-    DPS: "I Gusti Ngurah Rai International Airport",
-    HKG: "Hong Kong International Airport",
-    NRT: "Narita International Airport",
-    HND: "Tokyo Haneda Airport",
-    ICN: "Incheon International Airport",
-    LHR: "Heathrow Airport",
-    LGW: "Gatwick Airport",
-    STN: "Stansted Airport",
-    CDG: "Charles de Gaulle Airport",
-    ORY: "Paris Orly Airport",
-    AMS: "Amsterdam Schiphol Airport",
-    FRA: "Frankfurt Airport",
-    MUC: "Munich Airport",
-    FCO: "Rome Fiumicino Airport",
-    MXP: "Milan Malpensa Airport",
-    JFK: "John F Kennedy International Airport",
-    EWR: "Newark Liberty International Airport",
-    LGA: "LaGuardia Airport",
-    LAX: "Los Angeles International Airport",
-    SFO: "San Francisco International Airport",
-    SEA: "Seattle Tacoma International Airport",
-    ATL: "Hartsfield Jackson Atlanta International",
-    YYZ: "Toronto Pearson International Airport",
-    SYD: "Sydney Kingsford Smith Airport",
-    MEL: "Melbourne Airport",
-    AKL: "Auckland Airport",
-    MLE: "Velana International Airport",
-    CMB: "Bandaranaike International Airport",
-    KTM: "Tribhuvan International Airport"
-  };
-
-  const airports = airportData
-    .trim()
+  const airports = rawAirports.trim()
     .split("\n")
     .map(line => {
       const [code, city, country] = line.trim().split("|");
+      return { code, city, country };
+    });
 
-      return {
-        code,
-        city,
-        country,
-        name: airportNames[code] || "Airport"
-      };
-    })
-    .filter(a => /^[A-Z]{3}$/.test(a.code));
+  const byCode = new Map(
+    airports.map(a => [a.code, a])
+  );
 
-  const byCode = new Map(airports.map(a => [a.code, a]));
+  /* DATES */
 
-  // ADD DROPDOWN CSS
-  const css = document.createElement("style");
+  function todayLocal() {
+    const d = new Date();
 
-  css.textContent = `
-    #searchForm .field {
-      position: relative;
-      overflow: visible !important;
-    }
+    const year = d.getFullYear();
 
-    #searchForm .fields,
-    .search-card {
-      overflow: visible !important;
-    }
+    const month = String(
+      d.getMonth() + 1
+    ).padStart(2, "0");
 
-    #searchForm .field:focus-within {
-      z-index: 100;
-    }
+    const day = String(
+      d.getDate()
+    ).padStart(2, "0");
 
-    .omora-airport-dropdown {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      width: max(100%, 290px);
-      max-width: min(360px, 90vw);
-      max-height: 310px;
-      overflow-y: auto;
-      background: #ffffff;
-      border: 1px solid #dbe4ef;
-      border-radius: 12px;
-      box-shadow: 0 16px 40px rgba(0,0,0,.22);
-      padding: 6px;
-      z-index: 9999;
-      color: #14213d;
-      display: none;
-    }
-
-    .omora-airport-option {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .omora-airport-option:hover,
-    .omora-airport-option.active {
-      background: #edf4ff;
-    }
-
-    .omora-airport-details {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .omora-airport-city {
-      font-size: 14px;
-      font-weight: 700;
-      color: #081a33;
-    }
-
-    .omora-airport-name {
-      font-size: 11px;
-      color: #64748b;
-      margin-top: 4px;
-    }
-
-    .omora-airport-code {
-      font-size: 12px;
-      font-weight: 800;
-      color: #a38440;
-      background: #f8f3e8;
-      padding: 7px;
-      border-radius: 6px;
-    }
-
-    .omora-airport-empty {
-      padding: 12px;
-      font-size: 13px;
-      color: #64748b;
-    }
-
-    @media (max-width:600px) {
-      .omora-airport-dropdown {
-        width: max(100%, 220px);
-        max-width: 85vw;
-      }
-    }
-  `;
-
-  document.head.appendChild(css);
-
-  const form = document.getElementById("searchForm");
-  if (!form) return;
-
-  const inputs = [
-    form.querySelector('input[name="origin"]'),
-    form.querySelector('input[name="destination"]')
-  ].filter(Boolean);
-
-  const dropdowns = [];
-
-  function normalize(text) {
-    return String(text)
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
+    return `${year}-${month}-${day}`;
   }
 
-  function findAirports(query) {
-    const q = normalize(query.trim());
+  departDate.min = todayLocal();
 
-    if (!q) {
-      return [
-        "BLR", "DEL", "BOM", "DXB",
-        "SIN", "LHR", "JFK", "DOH"
-      ].map(code => byCode.get(code)).filter(Boolean);
+  function updateTrip() {
+    const round = roundTrip.checked;
+
+    returnField.hidden = !round;
+    returnDate.disabled = !round;
+    returnDate.required = round;
+
+    returnDate.min =
+      departDate.value || todayLocal();
+
+    if (
+      returnDate.value &&
+      returnDate.value < returnDate.min
+    ) {
+      returnDate.value = "";
     }
-
-    return airports
-      .map(a => {
-        const code = normalize(a.code);
-        const city = normalize(a.city);
-        const country = normalize(a.country);
-        const name = normalize(a.name);
-
-        const combined = `${code} ${city} ${country} ${name}`;
-
-        let rank = 99;
-
-        if (code === q) rank = 0;
-        else if (code.startsWith(q)) rank = 1;
-        else if (city.startsWith(q)) rank = 2;
-        else if (combined.includes(q)) rank = 3;
-
-        return { airport: a, rank };
-      })
-      .filter(item => item.rank !== 99)
-      .sort((a, b) =>
-        a.rank - b.rank ||
-        a.airport.city.localeCompare(b.airport.city)
-      )
-      .slice(0, 8)
-      .map(item => item.airport);
   }
 
-  inputs.forEach(input => {
-    const field = input.closest(".field");
-    const cityLabel = field.querySelector("small");
+  [roundTrip, oneWay].forEach(radio => {
+    radio.addEventListener("change", updateTrip);
+  });
 
-    // Allow typing full city names instead of 3 letters
-    input.removeAttribute("maxlength");
-    input.removeAttribute("pattern");
-    input.autocomplete = "off";
-    input.spellcheck = false;
+  departDate.addEventListener("change", updateTrip);
 
-    const dropdown = document.createElement("div");
-    dropdown.className = "omora-airport-dropdown";
-    dropdown.setAttribute("role", "listbox");
+  updateTrip();
 
-    field.appendChild(dropdown);
-    dropdowns.push(dropdown);
+  /* AUTOCOMPLETE */
 
-    let matches = [];
-    let activeIndex = -1;
+  function setupAirport(inputId, listId, labelId) {
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+    const cityLabel = document.getElementById(labelId);
+
+    let found = [];
+    let active = -1;
     let selecting = false;
 
     function close() {
-      dropdown.style.display = "none";
+      list.hidden = true;
+      active = -1;
       input.setAttribute("aria-expanded", "false");
     }
 
-    function selectAirport(airport) {
-      if (!airport) return;
-
+    function selectAirport(a) {
       selecting = true;
-
-      input.value = airport.code;
+      input.value = a.code;
       input.setCustomValidity("");
-
-      if (cityLabel) {
-        cityLabel.textContent =
-          airport.city + ", " + airport.country;
-      }
-
+      cityLabel.textContent = a.city + ", " + a.country;
       close();
-
-      input.dispatchEvent(
-        new Event("input", { bubbles: true })
-      );
 
       input.dispatchEvent(
         new Event("change", { bubbles: true })
@@ -1477,69 +1468,73 @@ VLI|Port Vila|Vanuatu
     }
 
     function render(query) {
-      dropdowns.forEach(d => {
-        if (d !== dropdown) d.style.display = "none";
-      });
+      const q = query.toLowerCase().trim();
 
-      matches = findAirports(query);
-      activeIndex = -1;
+      found = airports.filter(a =>
+        (a.city + " " + a.code + " " + a.country)
+          .toLowerCase()
+          .includes(q)
+      ).slice(0, 8);
 
-      dropdown.replaceChildren();
-
-      if (!matches.length) {
-        const empty = document.createElement("div");
-        empty.className = "omora-airport-empty";
-        empty.textContent = "No matching airport found";
-        dropdown.appendChild(empty);
+      if (!q) {
+        found = [
+          "BLR", "DEL", "BOM", "DXB",
+          "SIN", "LHR", "JFK", "DOH"
+        ].map(code => byCode.get(code));
       }
 
-      matches.forEach((airport, index) => {
-        const option = document.createElement("div");
-        option.className = "omora-airport-option";
-        option.setAttribute("role", "option");
+      list.replaceChildren();
+      active = -1;
+
+      if (!found.length) {
+        const message = document.createElement("div");
+        message.className = "omora-airport-option";
+        message.textContent = "No matching airport";
+        list.appendChild(message);
+      }
+
+      found.forEach((a, index) => {
+        const row = document.createElement("div");
+
+        row.className = "omora-airport-option";
+        row.setAttribute("role", "option");
 
         const details = document.createElement("div");
-        details.className = "omora-airport-details";
-
-        const city = document.createElement("div");
-        city.className = "omora-airport-city";
-        city.textContent =
-          "✈ " + airport.city + ", " + airport.country;
 
         const name = document.createElement("div");
         name.className = "omora-airport-name";
-        name.textContent = airport.name;
+        name.textContent = "✈ " + a.city;
+
+        const country = document.createElement("div");
+        country.className = "omora-airport-country";
+        country.textContent = a.country;
+
+        details.append(name, country);
 
         const code = document.createElement("span");
         code.className = "omora-airport-code";
-        code.textContent = airport.code;
+        code.textContent = a.code;
 
-        details.append(city, name);
-        option.append(details, code);
+        row.append(details, code);
 
-        option.addEventListener("mousedown", e => {
+        row.addEventListener("mousedown", e => {
           e.preventDefault();
         });
 
-        option.addEventListener("click", () => {
-          selectAirport(airport);
+        row.addEventListener("click", () => {
+          selectAirport(a);
         });
 
-        dropdown.appendChild(option);
+        list.appendChild(row);
       });
 
-      dropdown.style.display = "block";
+      list.hidden = false;
       input.setAttribute("aria-expanded", "true");
     }
 
     input.addEventListener("focus", () => {
       input.select();
-
-      const known = byCode.get(
-        input.value.trim().toUpperCase()
-      );
-
-      render(known ? "" : input.value);
+      render("");
     });
 
     input.addEventListener("input", () => {
@@ -1551,325 +1546,526 @@ VLI|Port Vila|Vanuatu
         input.value.trim().toUpperCase()
       );
 
-      if (cityLabel) {
-        cityLabel.textContent = known
-          ? known.city + ", " + known.country
-          : "Select an airport";
-      }
+      cityLabel.textContent = known
+        ? known.city + ", " + known.country
+        : "Select an airport";
 
       if (document.activeElement === input) {
         render(input.value);
-      } else {
-        close();
       }
     });
 
     input.addEventListener("keydown", e => {
-      if (dropdown.style.display !== "block") return;
+      if (list.hidden) return;
 
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
+      const options = list.querySelectorAll(
+        ".omora-airport-option"
+      );
 
-        if (!matches.length) return;
-
-        activeIndex = (activeIndex + 1) % matches.length;
-
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-
-        if (!matches.length) return;
-
-        activeIndex =
-          (activeIndex - 1 + matches.length) % matches.length;
-
-      } else if (e.key === "Enter") {
-        if (!matches.length) return;
-
-        e.preventDefault();
-
-        selectAirport(
-          matches[Math.max(activeIndex, 0)]
-        );
-
-        return;
-
-      } else if (e.key === "Escape") {
+      if (e.key === "Escape") {
         close();
-        return;
-
-      } else {
         return;
       }
 
-      dropdown.querySelectorAll(
-        ".omora-airport-option"
-      ).forEach((option, index) => {
+      if (e.key === "ArrowDown" && found.length) {
+        e.preventDefault();
+        active = (active + 1) % found.length;
+      }
+
+      if (e.key === "ArrowUp" && found.length) {
+        e.preventDefault();
+        active =
+          (active - 1 + found.length) % found.length;
+      }
+
+      if (e.key === "Enter" && found.length) {
+        e.preventDefault();
+        selectAirport(found[Math.max(0, active)]);
+        return;
+      }
+
+      options.forEach((option, index) => {
         option.classList.toggle(
           "active",
-          index === activeIndex
+          index === active
         );
+      });
+
+      options[active]?.scrollIntoView({
+        block: "nearest"
       });
     });
 
-    document.addEventListener("click", e => {
-      if (!field.contains(e.target)) {
+    document.addEventListener("pointerdown", e => {
+      if (!input.parentElement.contains(e.target)) {
         close();
+      }
+    });
+  }
+
+  setupAirport(
+    "omoraOrigin",
+    "originSuggestions",
+    "originCity"
+  );
+
+  setupAirport(
+    "omoraDestination",
+    "destinationSuggestions",
+    "destinationCity"
+  );
+
+  /* PREPARE AIRPORTS FOR EXISTING APP.JS */
+
+  function prepareInput(input) {
+    const v = input.value.trim();
+    const upper = v.toUpperCase();
+
+    const airport = byCode.get(upper) ||
+      airports.find(a =>
+        a.city.toLowerCase() === v.toLowerCase()
+      );
+
+    if (airport) {
+      input.value = airport.code;
+      input.setCustomValidity("");
+      return true;
+    }
+
+    if (/^[A-Z]{3}$/.test(upper)) {
+      input.value = upper;
+      input.setCustomValidity("");
+      return true;
+    }
+
+    input.setCustomValidity(
+      "Choose an airport from the suggestions."
+    );
+
+    input.reportValidity();
+    input.focus();
+    return false;
+  }
+
+  function prepareSearch() {
+    if (!prepareInput(origin)) return false;
+    if (!prepareInput(destination)) return false;
+
+    if (origin.value === destination.value) {
+      destination.setCustomValidity(
+        "From and To airports must be different."
+      );
+      destination.reportValidity();
+      return false;
+    }
+
+    destination.setCustomValidity("");
+
+    return form.reportValidity();
+  }
+
+  /* SAMPLE FLIGHTS — NOT LIVE */
+
+  const outboundSamples = [
+    {
+      airline: "IndiGo",
+      depart: "05:25",
+      arrive: "11:25",
+      duration: "6h 00m",
+      stop: "1 stop",
+      price: 17759
+    },
+    {
+      airline: "IndiGo",
+      depart: "13:00",
+      arrive: "18:30",
+      duration: "5h 30m",
+      stop: "1 stop",
+      price: 17867
+    },
+    {
+      airline: "IndiGo",
+      depart: "17:00",
+      arrive: "22:55",
+      duration: "5h 55m",
+      stop: "1 stop",
+      price: 17867
+    }
+  ];
+
+  const returnSamples = [
+    {
+      airline: "IndiGo",
+      depart: "20:00",
+      arrive: "00:35 +1",
+      duration: "4h 35m",
+      stop: "1 stop",
+      price: 9420
+    },
+    {
+      airline: "IndiGo",
+      depart: "18:35",
+      arrive: "00:55 +1",
+      duration: "6h 20m",
+      stop: "1 stop",
+      price: 9499
+    },
+    {
+      airline: "IndiGo",
+      depart: "20:05",
+      arrive: "00:55 +1",
+      duration: "4h 50m",
+      stop: "1 stop",
+      price: 9499
+    }
+  ];
+
+  const comparison = document.getElementById(
+    "omoraComparison"
+  );
+
+  const columns = document.getElementById(
+    "flightColumns"
+  );
+
+  const summary = document.getElementById(
+    "fareSummary"
+  );
+
+  const notice = document.getElementById(
+    "comparisonNotice"
+  );
+
+  let selectedOut = 0;
+  let selectedReturn = 0;
+  let showingSamples = false;
+
+  function money(value) {
+    return "₹" + value.toLocaleString("en-IN");
+  }
+
+  function getSamples(data) {
+    let flights = [...data];
+
+    const oneStop = document.getElementById(
+      "filterOneStop"
+    ).checked;
+
+    const nonStop = document.getElementById(
+      "filterNonStop"
+    ).checked;
+
+    if (oneStop && !nonStop) {
+      flights = flights.filter(f =>
+        f.stop === "1 stop"
+      );
+    }
+
+    if (nonStop && !oneStop) {
+      flights = flights.filter(f =>
+        f.stop === "Non stop"
+      );
+    }
+
+    const sort = document.querySelector(
+      'input[name="demoSort"]:checked'
+    ).value;
+
+    flights.sort((a, b) => {
+      if (sort === "earliest") {
+        return a.depart.localeCompare(b.depart);
+      }
+
+      return a.price - b.price;
+    });
+
+    return flights;
+  }
+
+  function createCard(flight, from, to, leg, selected) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className =
+      "omora-card" + (selected ? " selected" : "");
+
+    button.innerHTML = `
+      <div class="omora-card-airline">
+        <span class="omora-plane">✈</span>
+        <span>${flight.airline}</span>
+      </div>
+
+      <div class="omora-flight-timing">
+        <div>
+          <strong>${flight.depart}</strong>
+          <small>${from}</small>
+        </div>
+
+        <div class="omora-flight-duration">
+          ${flight.duration}
+          <div>────────→</div>
+          ${flight.stop}
+        </div>
+
+        <div style="text-align:right">
+          <strong>${flight.arrive}</strong>
+          <small>${to}</small>
+        </div>
+      </div>
+
+      <div class="omora-flight-price">
+        <strong>${money(flight.price)}</strong>
+        <span>${selected ? "✓ Selected" : "Select Sample"}</span>
+      </div>
+    `;
+
+    button.addEventListener("click", () => {
+      if (leg === "out") {
+        selectedOut = flight;
+      } else {
+        selectedReturn = flight;
+      }
+
+      renderSampleResults();
+    });
+
+    return button;
+  }
+
+  function buildColumn(title, flights, from, to, leg) {
+    const column = document.createElement("div");
+    column.className = "omora-flight-column";
+
+    const heading = document.createElement("div");
+    heading.className = "omora-column-heading";
+    heading.textContent = title;
+
+    column.appendChild(heading);
+
+    if (!flights.length) {
+      const empty = document.createElement("div");
+      empty.className = "omora-empty";
+      empty.textContent = "No matching sample flights.";
+      column.appendChild(empty);
+    }
+
+    flights.forEach(flight => {
+      const selected = leg === "out"
+        ? flight === selectedOut
+        : flight === selectedReturn;
+
+      column.appendChild(
+        createCard(flight, from, to, leg, selected)
+      );
+    });
+
+    return column;
+  }
+
+  function setHeadings() {
+    const from = origin.value.toUpperCase();
+    const to = destination.value.toUpperCase();
+    const round = roundTrip.checked;
+
+    document.getElementById("resultsTitle").textContent =
+      round
+        ? `Flights ${from} → ${to}, and back`
+        : `Flights from ${from} to ${to}`;
+
+    document.getElementById("resultsSub").textContent =
+      round
+        ? "Compare outgoing and return flights."
+        : "Compare available outgoing flights.";
+  }
+
+  function openComparison() {
+    comparison.hidden = false;
+
+    document.getElementById("results").style.display =
+      "none";
+
+    setHeadings();
+
+    document.getElementById("resultsSection")
+      .scrollIntoView({ behavior: "smooth" });
+  }
+
+  function renderSampleResults() {
+    showingSamples = true;
+
+    const from = origin.value.toUpperCase();
+    const to = destination.value.toUpperCase();
+
+    const round = roundTrip.checked;
+
+    const outward = getSamples(outboundSamples);
+    const inward = getSamples(returnSamples);
+
+    if (typeof selectedOut !== "object") {
+      selectedOut = outboundSamples[0];
+    }
+
+    if (typeof selectedReturn !== "object") {
+      selectedReturn = returnSamples[0];
+    }
+
+    notice.textContent =
+      "DEMO ONLY: These are illustrative flight timings " +
+      "and prices, not live fares or bookable flights.";
+
+    columns.replaceChildren();
+
+    columns.classList.toggle("one-way", !round);
+
+    columns.appendChild(
+      buildColumn(
+        from + " → " + to,
+        outward,
+        from,
+        to,
+        "out"
+      )
+    );
+
+    if (round) {
+      columns.appendChild(
+        buildColumn(
+          to + " → " + from,
+          inward,
+          to,
+          from,
+          "return"
+        )
+      );
+    }
+
+    const total =
+      selectedOut.price +
+      (round ? selectedReturn.price : 0);
+
+    document.getElementById("totalFare").textContent =
+      money(total);
+
+    summary.hidden = false;
+
+    openComparison();
+  }
+
+  function showPendingResults() {
+    showingSamples = false;
+
+    const from = origin.value.toUpperCase();
+    const to = destination.value.toUpperCase();
+
+    notice.textContent =
+      "Live round-trip fares are not connected yet. " +
+      "The comparison layout is ready, but flight " +
+      "availability requires backend integration.";
+
+    columns.replaceChildren();
+    columns.classList.remove("one-way");
+
+    [from + " → " + to, to + " → " + from]
+      .forEach(route => {
+        const column = document.createElement("div");
+        column.className = "omora-flight-column";
+
+        const heading = document.createElement("div");
+        heading.className = "omora-column-heading";
+        heading.textContent = route;
+
+        const empty = document.createElement("div");
+        empty.className = "omora-empty";
+        empty.textContent =
+          "Live flight results will appear here " +
+          "after round-trip API integration.";
+
+        column.append(heading, empty);
+        columns.appendChild(column);
+      });
+
+    summary.hidden = true;
+
+    openComparison();
+  }
+
+  /* PREVIEW BUTTON */
+
+  document.getElementById("previewFlights")
+    .addEventListener("click", () => {
+      if (!prepareSearch()) return;
+      renderSampleResults();
+    });
+
+  /* FILTER EVENTS */
+
+  document.querySelectorAll(
+    '#filterOneStop, #filterNonStop, input[name="demoSort"]'
+  ).forEach(control => {
+    control.addEventListener("change", () => {
+      if (showingSamples) {
+        renderSampleResults();
       }
     });
   });
 
-  // EXISTING APP.JS COMPATIBILITY
-  // Convert city names into 3-letter IATA airport codes.
-
-  form.addEventListener("submit", e => {
-    for (const input of inputs) {
-      const value = input.value.trim();
-      const upper = value.toUpperCase();
-
-      const airport = byCode.get(upper) ||
-        airports.find(a =>
-          normalize(a.city) === normalize(value)
-        );
-
-      if (airport) {
-        input.value = airport.code;
-        input.setCustomValidity("");
-
-      } else if (/^[A-Z]{3}$/.test(upper)) {
-        input.value = upper;
-        input.setCustomValidity("");
-
-      } else {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-
-        input.setCustomValidity(
-          "Please select an airport from suggestions."
-        );
-
-        input.reportValidity();
-        input.focus();
-        return;
-      }
-    }
-
-    if (
-      inputs.length === 2 &&
-      inputs[0].value === inputs[1].value
-    ) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-
-      inputs[1].setCustomValidity(
-        "Departure and destination must be different."
-      );
-
-      inputs[1].reportValidity();
-      inputs[1].focus();
-    }
-  }, true);
-
-})();
-</script>
-
-<!-- OMORA TRAVELS RETURN FLIGHT SYSTEM -->
-
-<script>
-(() => {
-  "use strict";
-
-  const form = document.getElementById("searchForm");
-
-  if (!form) return;
-
-  const departure = form.querySelector(
-    'input[name="date"]'
-  );
-
-  const oneWay = form.querySelector(
-    'input[name="tripType"][value="oneway"]'
-  );
-
-  const roundTrip = form.querySelector(
-    'input[name="tripType"][value="return"]'
-  );
-
-  if (!departure || !oneWay || !roundTrip) return;
-
-  // Prevent duplicate return fields
-  if (document.getElementById("omoraReturnField")) {
-    return;
-  }
-
-  // CREATE RETURN DATE FIELD
-
-  const returnField = document.createElement("label");
-
-  returnField.className = "field";
-  returnField.id = "omoraReturnField";
-
-  returnField.innerHTML = `
-    <span>RETURN DATE</span>
-    <input
-      type="date"
-      id="omoraReturnDate"
-      name="returnDate"
-      aria-label="Return date"
-    >
-  `;
-
-  const departureField = departure.closest(".field");
-
-  departureField.insertAdjacentElement(
-    "afterend",
-    returnField
-  );
-
-  const returnDate = document.getElementById(
-    "omoraReturnDate"
-  );
-
-  // TODAY'S LOCAL DATE
-
-  function localDate() {
-    const now = new Date();
-
-    const year = now.getFullYear();
-
-    const month = String(
-      now.getMonth() + 1
-    ).padStart(2, "0");
-
-    const day = String(
-      now.getDate()
-    ).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-  }
-
-  const today = localDate();
-
-  // DO NOT ALLOW PAST DEPARTURE DATES
-
-  if (!departure.min || departure.min < today) {
-    departure.min = today;
-  }
-
-  // UPDATE RETURN DATE LIMIT
-
-  function updateReturnLimit() {
-    const minimum = departure.value || today;
-
-    returnDate.min = minimum;
-
-    if (
-      returnDate.value &&
-      returnDate.value < minimum
-    ) {
-      returnDate.value = "";
-    }
-  }
-
-  // SHOW/HIDE RETURN DATE
-
-  function updateTripType() {
-    const isReturn = roundTrip.checked;
-
-    returnField.style.display = isReturn
-      ? ""
-      : "none";
-
-    returnDate.disabled = !isReturn;
-
-    returnDate.required = isReturn;
-
-    updateReturnLimit();
-  }
-
-  // RADIO BUTTON EVENTS
-
-  oneWay.addEventListener(
-    "change",
-    updateTripType
-  );
-
-  roundTrip.addEventListener(
-    "change",
-    updateTripType
-  );
-
-  // DEPARTURE DATE EVENT
-
-  departure.addEventListener(
-    "change",
-    updateReturnLimit
-  );
-
-  departure.addEventListener(
-    "input",
-    updateReturnLimit
-  );
-
-  // VALIDATE RETURN DATE
+  /* FORM SEARCH */
 
   form.addEventListener("submit", event => {
-
-    if (!roundTrip.checked) return;
-
-    if (!departure.value) {
+    if (!prepareSearch()) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      departure.reportValidity();
       return;
     }
 
-    if (
-      !returnDate.value ||
-      returnDate.value < departure.value
-    ) {
+    if (roundTrip.checked) {
       event.preventDefault();
       event.stopImmediatePropagation();
 
-      returnDate.setCustomValidity(
-        "Select a return date on or after departure."
-      );
-
-      returnDate.reportValidity();
-      returnDate.focus();
-
+      showPendingResults();
       return;
     }
 
-    returnDate.setCustomValidity("");
+    // One-way uses the existing /app.js handler.
+    comparison.hidden = true;
+
+    document.getElementById("results").style.display =
+      "";
 
   }, true);
 
-  returnDate.addEventListener("change", () => {
-    returnDate.setCustomValidity("");
+  /* DESTINATION CARDS */
+
+  document.querySelectorAll(
+    ".omora-destination-card"
+  ).forEach(card => {
+    card.addEventListener("click", () => {
+      const airport = byCode.get(card.dataset.code);
+
+      destination.value = card.dataset.code;
+
+      if (airport) {
+        document.getElementById(
+          "destinationCity"
+        ).textContent = airport.city;
+      }
+
+      destination.dispatchEvent(
+        new Event("change", { bubbles: true })
+      );
+
+      document.getElementById("search")
+        .scrollIntoView({ behavior: "smooth" });
+
+      departDate.focus({ preventScroll: true });
+    });
   });
-
-  // INITIALIZE
-
-  updateTripType();
 
 })();
 </script>
 
+<!-- EXISTING LIVE ONE-WAY SEARCH SCRIPT -->
 <script src="/app.js"></script>
 
 </body>
 </html>
-<!-- Return flight script ends -->
-</script>
-
-<script src="/app.js"></script>
-
-</body>
-</html>
-
-/* DEPARTURE & RETURN DATE CAPITAL LETTERS */
-
-input[type="date"],
-input[type="date"]::-webkit-datetime-edit {
-  text-transform: uppercase !important;
-}
