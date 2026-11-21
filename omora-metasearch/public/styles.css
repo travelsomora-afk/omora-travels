@@ -1638,3 +1638,90 @@ footer .brand img {
   }
 
 }
+/* Fare section compact */
+.fare-section {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #d9e1ea;
+}
+
+.fare-section-head {
+  margin-bottom: 10px;
+}
+
+.fare-section-head h4 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #183153;
+}
+
+.fare-chip-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.fare-chip {
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid #cfd9e6;
+  background: #f7f9fc;
+  color: #183153;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fare-chip:hover {
+  transform: translateY(-1px);
+  border-color: #18b3ad;
+}
+
+.fare-chip.active {
+  background: #e9fbf8;
+  border-color: #18b3ad;
+  color: #0d7f7a;
+  box-shadow: 0 0 0 2px rgba(24, 179, 173, 0.08);
+}
+
+.fare-note {
+  margin: 8px 0 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #5f738c;
+}
+
+/* remove extra gap from parent rows if present */
+.search-box,
+.search-card,
+.booking-card,
+.form-card {
+  row-gap: 14px;
+}
+
+/* mobile */
+@media (max-width: 900px) {
+  .fare-chip-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .fare-chip-row {
+    grid-template-columns: 1fr;
+  }
+
+  .fare-chip {
+    height: 48px;
+    font-size: 14px;
+  }
+
+  .fare-section-head h4 {
+    font-size: 15px;
+  }
+}
