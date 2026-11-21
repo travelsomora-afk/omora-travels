@@ -9,6 +9,60 @@
 <title>Omora Travels — Compare flights, choose your deal</title>
 <link rel="icon" href="/logo.jpeg" type="image/jpeg">
 <link rel="stylesheet" href="/styles.css?v=3">
+<style>
+
+/* OMORA AIRPORT AUTOCOMPLETE — scoped to From/To fields */
+.airport-field { position: relative; min-width: 0; overflow: visible !important; }
+.airport-input-wrap { position: relative; width: 100%; min-width: 0; overflow: visible !important; }
+.airport-input-wrap > input { width: 100%; min-width: 0; box-sizing: border-box; }
+.airport-suggestions[hidden] { display: none !important; }
+.airport-suggestions {
+  position: absolute;
+  z-index: 9999;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  background: #fff;
+  color: #18263b;
+  border: 1px solid #dce4f0;
+  border-radius: 13px;
+  box-shadow: 0 16px 38px rgba(5, 19, 39, .22);
+  max-height: 290px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+}
+.airport-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  line-height: 1.3;
+  user-select: none;
+}
+.airport-option:hover, .airport-option.is-active {
+  background: #eef5ff;
+}
+.airport-option .airport-plane { font-size: 17px; flex: 0 0 auto; }
+.airport-option .airport-info { min-width: 0; flex: 1; }
+.airport-option .airport-city { font-size: 14px; font-weight: 700; color: #122949; }
+.airport-option .airport-name { font-size: 12px; color: #5d6d7e; margin-top: 2px; white-space: normal; }
+.airport-option .airport-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  background: #e6edf8;
+  color: #15375c;
+  border-radius: 7px;
+  padding: 6px;
+  flex: 0 0 auto;
+}
+.airport-empty { padding: 12px; font-size: 13px; color: #54677e; }
+.search-card, .search-card .fields, .search-card form { overflow: visible !important; }
+
+</style>
 </head>
 
 <body>
@@ -109,15 +163,29 @@
 
         <div class="fields">
 
-          <label class="field">
-            <span>FROM · AIRPORT CODE</span>
-            <input name="origin" value="BLR" maxlength="3" pattern="[A-Za-z]{3}" required>
+          <label class="field airport-field">
+            <span>FROM · CITY OR AIRPORT</span>
+            <div class="airport-input-wrap">
+              <input id="omoraOrigin" type="text" name="origin" value="BLR"
+                     placeholder="City or airport code" autocomplete="off"
+                     aria-autocomplete="list" aria-controls="omoraOriginOptions"
+                     aria-expanded="false" required spellcheck="false">
+              <div id="omoraOriginOptions" class="airport-suggestions"
+                   role="listbox" aria-label="Departure airport suggestions" hidden></div>
+            </div>
             <small>Bengaluru</small>
           </label>
 
-          <label class="field">
-            <span>TO · AIRPORT CODE</span>
-            <input name="destination" value="DEL" maxlength="3" pattern="[A-Za-z]{3}" required>
+          <label class="field airport-field">
+            <span>TO · CITY OR AIRPORT</span>
+            <div class="airport-input-wrap">
+              <input id="omoraDestination" type="text" name="destination" value="DEL"
+                     placeholder="City or airport code" autocomplete="off"
+                     aria-autocomplete="list" aria-controls="omoraDestinationOptions"
+                     aria-expanded="false" required spellcheck="false">
+              <div id="omoraDestinationOptions" class="airport-suggestions"
+                   role="listbox" aria-label="Destination airport suggestions" hidden></div>
+            </div>
             <small>New Delhi</small>
           </label>
 
@@ -412,385 +480,237 @@ document.querySelectorAll('.destination-card').forEach(card => {
   </div>
 </footer>
 
-<script src="/app.js"></script>
-
-  
 <script>
-/* OMORA TRAVELS — AIRPORT AUTOCOMPLETE */
-
+/* OMORA airport suggestions. Offline list; existing /app.js continues to receive IATA codes. */
 (() => {
+  'use strict';
   const airports = [
-    ["Bengaluru", "BLR", "Kempegowda International"],
-    ["Delhi", "DEL", "Indira Gandhi International"],
-    ["Mumbai", "BOM", "Chhatrapati Shivaji Maharaj International"],
-    ["Hyderabad", "HYD", "Rajiv Gandhi International"],
-    ["Chennai", "MAA", "Chennai International"],
-    ["Kolkata", "CCU", "Netaji Subhas Chandra Bose International"],
-    ["Pune", "PNQ", "Pune Airport"],
-    ["Ahmedabad", "AMD", "Sardar Vallabhbhai Patel International"],
-    ["Goa", "GOI", "Dabolim Airport"],
-    ["North Goa", "GOX", "Manohar International"],
-    ["Jaipur", "JAI", "Jaipur International"],
-    ["Lucknow", "LKO", "Chaudhary Charan Singh International"],
-    ["Kochi", "COK", "Cochin International"],
-    ["Thiruvananthapuram", "TRV", "Trivandrum International"],
-    ["Kozhikode", "CCJ", "Calicut International"],
-    ["Kannur", "CNN", "Kannur International"],
-    ["Mangaluru", "IXE", "Mangalore International"],
-    ["Varanasi", "VNS", "Lal Bahadur Shastri International"],
-    ["Ayodhya", "AYJ", "Maharishi Valmiki International"],
-    ["Prayagraj", "IXD", "Prayagraj Airport"],
-    ["Kanpur", "KNU", "Kanpur Airport"],
-    ["Gorakhpur", "GOP", "Gorakhpur Airport"],
-    ["Agra", "AGR", "Agra Airport"],
-    ["Dehradun", "DED", "Jolly Grant Airport"],
-    ["Chandigarh", "IXC", "Shaheed Bhagat Singh International"],
-    ["Amritsar", "ATQ", "Sri Guru Ram Dass Jee International"],
-    ["Jammu", "IXJ", "Jammu Airport"],
-    ["Srinagar", "SXR", "Sheikh ul-Alam International"],
-    ["Leh", "IXL", "Kushok Bakula Rimpochee Airport"],
-    ["Dharamshala", "DHM", "Kangra Airport"],
-    ["Kullu", "KUU", "Kullu Manali Airport"],
-    ["Udaipur", "UDR", "Maharana Pratap Airport"],
-    ["Jodhpur", "JDH", "Jodhpur Airport"],
-    ["Jaisalmer", "JSA", "Jaisalmer Airport"],
-    ["Surat", "STV", "Surat Airport"],
-    ["Vadodara", "BDQ", "Vadodara Airport"],
-    ["Indore", "IDR", "Devi Ahilyabai Holkar Airport"],
-    ["Bhopal", "BHO", "Raja Bhoj Airport"],
-    ["Nagpur", "NAG", "Dr Babasaheb Ambedkar International"],
-    ["Nashik", "ISK", "Nashik Airport"],
-    ["Raipur", "RPR", "Swami Vivekananda Airport"],
-    ["Ranchi", "IXR", "Birsa Munda Airport"],
-    ["Patna", "PAT", "Jay Prakash Narayan Airport"],
-    ["Gaya", "GAY", "Gaya Airport"],
-    ["Darbhanga", "DBR", "Darbhanga Airport"],
-    ["Bhubaneswar", "BBI", "Biju Patnaik International"],
-    ["Guwahati", "GAU", "Lokpriya Gopinath Bordoloi International"],
-    ["Dibrugarh", "DIB", "Dibrugarh Airport"],
-    ["Silchar", "IXS", "Silchar Airport"],
-    ["Imphal", "IMF", "Bir Tikendrajit International"],
-    ["Agartala", "IXA", "Maharaja Bir Bikram Airport"],
-    ["Shillong", "SHL", "Shillong Airport"],
-    ["Aizawl", "AJL", "Lengpui Airport"],
-    ["Dimapur", "DMU", "Dimapur Airport"],
-    ["Bagdogra", "IXB", "Bagdogra Airport"],
-    ["Port Blair", "IXZ", "Veer Savarkar International"],
-    ["Visakhapatnam", "VTZ", "Visakhapatnam Airport"],
-    ["Vijayawada", "VGA", "Vijayawada Airport"],
-    ["Tirupati", "TIR", "Tirupati Airport"],
-    ["Rajahmundry", "RJA", "Rajahmundry Airport"],
-    ["Coimbatore", "CJB", "Coimbatore International"],
-    ["Madurai", "IXM", "Madurai Airport"],
-    ["Tiruchirappalli", "TRZ", "Tiruchirappalli International"],
-    ["Tuticorin", "TCR", "Tuticorin Airport"],
-    ["Hubballi", "HBX", "Hubli Airport"],
-    ["Belagavi", "IXG", "Belgaum Airport"],
-    ["Mysuru", "MYQ", "Mysore Airport"],
-    ["Kolhapur", "KLH", "Kolhapur Airport"],
-    ["Shirdi", "SAG", "Shirdi Airport"]
-  ];
+    ['BLR','Bengaluru','Kempegowda International Airport','Bangalore'],
+    ['DEL','New Delhi','Indira Gandhi International Airport','Delhi'],
+    ['BOM','Mumbai','Chhatrapati Shivaji Maharaj International Airport','Bombay'],
+    ['HYD','Hyderabad','Rajiv Gandhi International Airport',''],
+    ['MAA','Chennai','Chennai International Airport','Madras'],
+    ['CCU','Kolkata','Netaji Subhas Chandra Bose International Airport','Calcutta'],
+    ['GOI','Goa (Dabolim)','Dabolim Airport','Goa'],
+    ['GOX','Goa (Mopa)','Manohar International Airport','Goa North Goa'],
+    ['PNQ','Pune','Pune Airport',''],
+    ['AMD','Ahmedabad','Sardar Vallabhbhai Patel International Airport',''],
+    ['LKO','Lucknow','Chaudhary Charan Singh International Airport',''],
+    ['JAI','Jaipur','Jaipur International Airport',''],
+    ['COK','Kochi','Cochin International Airport','Cochin Kerala'],
+    ['TRV','Thiruvananthapuram','Thiruvananthapuram International Airport','Trivandrum Kerala'],
+    ['CCJ','Kozhikode','Calicut International Airport','Calicut Kerala'],
+    ['CNN','Kannur','Kannur International Airport','Kerala'],
+    ['IXZ','Port Blair','Veer Savarkar International Airport','Andaman Sri Vijaya Puram'],
+    ['SXR','Srinagar','Sheikh ul-Alam International Airport','Kashmir'],
+    ['IXL','Leh','Kushok Bakula Rimpochee Airport','Ladakh'],
+    ['IXJ','Jammu','Jammu Airport',''],
+    ['ATQ','Amritsar','Sri Guru Ram Dass Jee International Airport',''],
+    ['IXC','Chandigarh','Shaheed Bhagat Singh International Airport','Mohali'],
+    ['DED','Dehradun','Jolly Grant Airport',''],
+    ['DHM','Dharamshala','Kangra Airport','Gaggal'],
+    ['KUU','Kullu','Kullu–Manali Airport','Bhuntar Manali'],
+    ['VNS','Varanasi','Lal Bahadur Shastri International Airport','Banaras'],
+    ['PAT','Patna','Jay Prakash Narayan Airport',''],
+    ['GAY','Gaya','Gaya International Airport','Bodh Gaya'],
+    ['BBI','Bhubaneswar','Biju Patnaik International Airport',''],
+    ['GAU','Guwahati','Lokpriya Gopinath Bordoloi International Airport','Assam'],
+    ['DIB','Dibrugarh','Dibrugarh Airport','Assam'],
+    ['IXB','Bagdogra','Bagdogra Airport','Siliguri Darjeeling'],
+    ['IXA','Agartala','Maharaja Bir Bikram Airport','Tripura'],
+    ['IMF','Imphal','Bir Tikendrajit International Airport','Manipur'],
+    ['AJL','Aizawl','Lengpui Airport','Mizoram'],
+    ['SHL','Shillong','Shillong Airport','Meghalaya'],
+    ['DMU','Dimapur','Dimapur Airport','Nagaland'],
+    ['VTZ','Visakhapatnam','Visakhapatnam International Airport','Vizag'],
+    ['VGA','Vijayawada','Vijayawada International Airport',''],
+    ['TIR','Tirupati','Tirupati Airport',''],
+    ['RJA','Rajahmundry','Rajahmundry Airport',''],
+    ['IXM','Madurai','Madurai Airport',''],
+    ['TRZ','Tiruchirappalli','Tiruchirappalli International Airport','Trichy'],
+    ['CJB','Coimbatore','Coimbatore International Airport',''],
+    ['IXE','Mangaluru','Mangaluru International Airport','Mangalore'],
+    ['HBX','Hubballi','Hubballi Airport','Hubli'],
+    ['MYQ','Mysuru','Mysore Airport','Mysore'],
+    ['IDR','Indore','Devi Ahilya Bai Holkar Airport',''],
+    ['BHO','Bhopal','Raja Bhoj Airport',''],
+    ['JLR','Jabalpur','Jabalpur Airport',''],
+    ['NAG','Nagpur','Dr. Babasaheb Ambedkar International Airport',''],
+    ['IXU','Chhatrapati Sambhajinagar','Aurangabad Airport','Aurangabad'],
+    ['STV','Surat','Surat International Airport',''],
+    ['BDQ','Vadodara','Vadodara Airport','Baroda'],
+    ['RAJ','Rajkot','Rajkot International Airport','Hirasar'],
+    ['JGA','Jamnagar','Jamnagar Airport',''],
+    ['UDR','Udaipur','Maharana Pratap Airport',''],
+    ['JDH','Jodhpur','Jodhpur Airport',''],
+    ['JSA','Jaisalmer','Jaisalmer Airport',''],
+    ['IXD','Prayagraj','Prayagraj Airport','Allahabad'],
+    ['GOP','Gorakhpur','Gorakhpur Airport',''],
+    ['AGR','Agra','Agra Airport',''],
+    ['RPR','Raipur','Swami Vivekananda Airport',''],
+    ['IXR','Ranchi','Birsa Munda Airport',''],
+    ['DBR','Darbhanga','Darbhanga Airport',''],
+    ['ISK','Nashik','Nashik Airport','Ozar'],
+    ['KLH','Kolhapur','Kolhapur Airport',''],
+    ['HDO','Hindon','Hindon Airport','Ghaziabad Delhi NCR'],
+    ['DIU','Diu','Diu Airport','']
+  ].filter((item, index, all) => all.findIndex(a => a[0] === item[0]) === index)
+   .map(([code, city, name, aliases]) => ({code, city, name, aliases}));
 
-  const style = document.createElement("style");
-
-  style.textContent = `
-    #searchForm .field {
-      position: relative;
-      overflow: visible;
-    }
-
-    #searchForm .fields,
-    #searchForm .search-card {
-      overflow: visible;
-    }
-
-    .omora-suggestions {
-      position: absolute;
-      top: calc(100% + 7px);
-      left: 0;
-      width: max(100%, 280px);
-      max-width: min(350px, 90vw);
-      max-height: 280px;
-      overflow-y: auto;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      box-shadow: 0 15px 35px rgba(0,0,0,.18);
-      z-index: 9999;
-      display: none;
-      padding: 6px;
-      color: #14213d;
-    }
-
-    .omora-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px;
-      cursor: pointer;
-      border-radius: 8px;
-    }
-
-    .omora-option:hover,
-    .omora-option.active {
-      background: #eef4ff;
-    }
-
-    .omora-option .city {
-      font-size: 14px;
-      font-weight: 700;
-      color: #081a33;
-    }
-
-    .omora-option .airport {
-      font-size: 11px;
-      color: #64748b;
-      margin-top: 3px;
-    }
-
-    .omora-option .iata {
-      font-size: 12px;
-      font-weight: 700;
-      color: #a38440;
-      background: #f8f4e9;
-      border-radius: 6px;
-      padding: 6px;
-    }
-
-    .omora-no-results {
-      padding: 14px;
-      font-size: 13px;
-      color: #64748b;
-    }
-
-    @media(max-width:600px) {
-      .omora-suggestions {
-        width: max(100%, 220px);
-        max-width: 85vw;
-      }
-    }
-  `;
-
-  document.head.appendChild(style);
-
-  const form = document.getElementById("searchForm");
+  const form = document.getElementById('searchForm');
   if (!form) return;
+  const inputs = ['origin', 'destination'].map(name => form.querySelector(`input[name="${name}"]`));
+  if (inputs.some(input => !input)) return;
+  const byCode = new Map(airports.map(a => [a.code, a]));
 
-  const inputs = [
-    form.querySelector('input[name="origin"]'),
-    form.querySelector('input[name="destination"]')
-  ].filter(Boolean);
-
-  const menus = [];
-
+  function matches(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) return airports.slice(0, 8);
+    return airports
+      .map(a => {
+        const city = a.city.toLowerCase();
+        const code = a.code.toLowerCase();
+        const alias = a.aliases.toLowerCase();
+        const words = `${city} ${a.name.toLowerCase()} ${alias}`;
+        const rank = code === q ? 0 : code.startsWith(q) ? 1 : city.startsWith(q) ? 2 :
+          alias.startsWith(q) ? 3 : words.includes(q) ? 4 : 99;
+        return {a, rank};
+      })
+      .filter(x => x.rank !== 99)
+      .sort((x,y) => x.rank - y.rank || x.a.city.localeCompare(y.a.city))
+      .slice(0, 8).map(x => x.a);
+  }
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function dropdownOf(input) { return document.getElementById(input.getAttribute('aria-controls')); }
+  function close(input) {
+    const list = dropdownOf(input); list.hidden = true; list.innerHTML = '';
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    input.dataset.activeIndex = '-1';
+  }
+  function closeAll(except) { inputs.forEach(i => { if(i !== except) close(i); }); }
+  function cityHint(input, airport) {
+    const label = input.closest('.field').querySelector('small');
+    if (label) label.textContent = airport ? airport.city : 'Select an airport from suggestions';
+  }
+  function selectAirport(input, airport) {
+    input.value = airport.code; // Keep existing app.js and destination-card logic working.
+    input.setCustomValidity('');
+    cityHint(input, airport);
+    close(input);
+    input.dispatchEvent(new Event('change', {bubbles:true}));
+    input.focus({preventScroll:true});
+  }
+  function highlight(input, index) {
+    const list = dropdownOf(input);
+    const options = [...list.querySelectorAll('.airport-option')];
+    if (!options.length) return;
+    const next = (index + options.length) % options.length;
+    input.dataset.activeIndex = String(next);
+    options.forEach((el,i) => {
+      el.classList.toggle('is-active',i === next);
+      el.setAttribute('aria-selected',String(i === next));
+    });
+    input.setAttribute('aria-activedescendant',options[next].id);
+    options[next].scrollIntoView({block:'nearest'});
+  }
+  function render(input, query) {
+    const list = dropdownOf(input);
+    const found = matches(query);
+    closeAll(input);
+    input.dataset.activeIndex = '-1';
+    input.removeAttribute('aria-activedescendant');
+    list.innerHTML = found.length ? found.map((a,i) => `
+      <div class="airport-option" role="option" id="${list.id}-option-${i}"
+           aria-selected="false" data-code="${escapeHtml(a.code)}">
+        <span class="airport-plane" aria-hidden="true">✈</span>
+        <span class="airport-info">
+          <span class="airport-city">${escapeHtml(a.city)}</span>
+          <span class="airport-name">${escapeHtml(a.name)}</span>
+        </span>
+        <span class="airport-code">${escapeHtml(a.code)}</span>
+      </div>`).join('') : '<div class="airport-empty">No matching airport in this list. You can also enter a 3-letter IATA code.</div>';
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
   inputs.forEach(input => {
-    input.removeAttribute("maxlength");
-    input.removeAttribute("pattern");
-    input.autocomplete = "off";
-    input.spellcheck = false;
-
-    const field = input.closest(".field");
-    const cityLabel = field.querySelector("small");
-    const menu = document.createElement("div");
-
-    menu.className = "omora-suggestions";
-    menu.setAttribute("role", "listbox");
-    field.appendChild(menu);
-    menus.push(menu);
-
-    let matches = [];
-    let activeIndex = 0;
-    let internalUpdate = false;
-
-    function close() {
-      menu.style.display = "none";
-      input.setAttribute("aria-expanded", "false");
-    }
-
-    function selectAirport(airport) {
-      internalUpdate = true;
-
-      input.value = airport[1];
-      if (cityLabel) cityLabel.textContent = airport[0];
-
-      input.dispatchEvent(
-        new Event("input", { bubbles: true })
-      );
-
-      input.dispatchEvent(
-        new Event("change", { bubbles: true })
-      );
-
-      internalUpdate = false;
-      close();
-    }
-
-    function render() {
-      menus.forEach(m => {
-        if (m !== menu) m.style.display = "none";
-      });
-
-      const query = input.value.trim().toLowerCase();
-
-      matches = airports.filter(a =>
-        a.join(" ").toLowerCase().includes(query)
-      ).slice(0, 7);
-
-      menu.replaceChildren();
-      activeIndex = 0;
-
-      if (!matches.length) {
-        const empty = document.createElement("div");
-        empty.className = "omora-no-results";
-        empty.textContent = "No matching airport found";
-        menu.appendChild(empty);
-      }
-
-      matches.forEach((airport, index) => {
-        const option = document.createElement("div");
-
-        option.className = "omora-option";
-        option.setAttribute("role", "option");
-
-        if (index === activeIndex) {
-          option.classList.add("active");
-        }
-
-        const details = document.createElement("div");
-
-        const city = document.createElement("div");
-        city.className = "city";
-        city.textContent = "✈ " + airport[0];
-
-        const airportName = document.createElement("div");
-        airportName.className = "airport";
-        airportName.textContent = airport[2];
-
-        const code = document.createElement("span");
-        code.className = "iata";
-        code.textContent = airport[1];
-
-        details.append(city, airportName);
-        option.append(details, code);
-
-        option.addEventListener("mousedown", e => {
-          e.preventDefault();
-        });
-
-        option.addEventListener("click", e => {
-          e.preventDefault();
-          selectAirport(airport);
-        });
-
-        menu.appendChild(option);
-      });
-
-      menu.style.display = "block";
-      input.setAttribute("aria-expanded", "true");
-    }
-
-    input.addEventListener("focus", render);
-
-    input.addEventListener("input", () => {
-      if (internalUpdate) return;
-
-      const exact = airports.find(
-        a => a[1] === input.value.trim().toUpperCase()
-      );
-
-      if (cityLabel) {
-        cityLabel.textContent = exact
-          ? exact[0]
-          : "Select an airport";
-      }
-
-      if (document.activeElement === input) render();
+    input.dataset.activeIndex = '-1';
+    const list = dropdownOf(input);
+    input.addEventListener('focus', () => {
+      input.select();
+      const airport = byCode.get(input.value.trim().toUpperCase());
+      render(input, airport ? '' : input.value);
     });
-
-    input.addEventListener("keydown", e => {
-      if (menu.style.display !== "block") return;
-
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        if (!matches.length) return;
-
-        activeIndex = (activeIndex + 1) % matches.length;
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        if (!matches.length) return;
-
-        activeIndex =
-          (activeIndex - 1 + matches.length) % matches.length;
-      } else if (e.key === "Enter" && matches.length) {
-        e.preventDefault();
-        selectAirport(matches[activeIndex]);
-        return;
-      } else if (e.key === "Escape") {
-        close();
-        return;
-      } else {
-        return;
-      }
-
-      menu.querySelectorAll(".omora-option").forEach(
-        (option, index) => {
-          option.classList.toggle(
-            "active", index === activeIndex
-          );
-        }
-      );
-
-      menu.children[activeIndex]?.scrollIntoView({
-        block: "nearest"
-      });
+    input.addEventListener('input', () => {
+      input.setCustomValidity('');
+      const current = byCode.get(input.value.trim().toUpperCase());
+      cityHint(input, current);
+      if (document.activeElement === input) render(input, input.value);
+      else close(input); // destination cards set destination programmatically
     });
-
-    document.addEventListener("click", e => {
-      if (!field.contains(e.target)) close();
+    input.addEventListener('keydown', event => {
+      const open = !list.hidden;
+      if (event.key === 'Escape' && open) { event.preventDefault(); close(input); return; }
+      if (['ArrowDown','ArrowUp'].includes(event.key)) {
+        event.preventDefault();
+        if (!open) render(input, input.value);
+        const amount = list.querySelectorAll('.airport-option').length;
+        if (!amount) return;
+        const current = Number(input.dataset.activeIndex || -1);
+        highlight(input, event.key === 'ArrowDown' ? current + 1 : current < 0 ? amount - 1 : current - 1);
+      } else if (event.key === 'Enter' && open) {
+        const options = [...list.querySelectorAll('.airport-option')];
+        if (options.length) {
+          event.preventDefault();
+          const index = Math.max(0, Number(input.dataset.activeIndex || '-1'));
+          selectAirport(input, byCode.get(options[index].dataset.code));
+        }
+      }
+    });
+    list.addEventListener('mousedown', event => { if (event.target.closest('.airport-option')) event.preventDefault(); });
+    list.addEventListener('click', event => {
+      const option = event.target.closest('.airport-option');
+      if (option) { event.preventDefault(); selectAirport(input, byCode.get(option.dataset.code)); }
     });
   });
 
-  // Keep flight search compatible with IATA-code based app.js
-  form.addEventListener("submit", e => {
+  document.addEventListener('pointerdown', event => {
+    if (!event.target.closest('.airport-field')) closeAll();
+  });
+  document.addEventListener('focusin', event => {
+    if (!inputs.includes(event.target)) closeAll();
+  });
+  function resolve(input) {
+    const value = input.value.trim();
+    const upper = value.toUpperCase();
+    const listed = byCode.get(upper) || airports.find(a =>
+      a.city.toLowerCase() === value.toLowerCase() || a.aliases.toLowerCase() === value.toLowerCase()
+    );
+    if (listed) { input.value = listed.code; cityHint(input, listed); return true; }
+    if (/^[A-Z]{3}$/.test(upper)) { input.value = upper; cityHint(input, null); return true; }
+    return false;
+  }
+  // Capture before any existing app.js submit listener to preserve IATA-only search params.
+  form.addEventListener('submit', event => {
     for (const input of inputs) {
-      const value = input.value.trim();
-
-      const airport = airports.find(a =>
-        a[0].toLowerCase() === value.toLowerCase() ||
-        a[1].toLowerCase() === value.toLowerCase() ||
-        a[2].toLowerCase() === value.toLowerCase()
-      );
-
-      if (airport) {
-        input.value = airport[1];
-      } else if (/^[a-z]{3}$/i.test(value)) {
-        input.value = value.toUpperCase();
-      } else {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        input.setCustomValidity(
-          "Please select an airport from suggestions."
-        );
+      if (!resolve(input)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        input.setCustomValidity('Choose an airport from suggestions or enter its 3-letter code.');
         input.reportValidity();
-        input.setCustomValidity("");
         input.focus();
         return;
       }
-    }
-
-    if (
-      inputs.length === 2 &&
-      inputs[0].value === inputs[1].value
-    ) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      alert("Departure and destination cannot be the same.");
+      input.setCustomValidity('');
+      close(input);
     }
   }, true);
-
 })();
 </script>
+
+<script src="/app.js"></script>
 
 </body>
 </html>
