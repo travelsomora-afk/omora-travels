@@ -1494,16 +1494,19 @@
       return /^\d{10,15}$/.test(CONFIG.whatsappNumber);
     }
 
-    function sendEmail(subject, body) {
-      if (!hasEmail()) return false;
+   
+function sendEmail(subject, body) {
+  if (!hasEmail()) return false;
 
-      const url = "mailto:" + CONFIG.email +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
+  const url = "https://mail.google.com/mail/?view=cm&fs=1" +
+    "&to=" + encodeURIComponent(CONFIG.email) +
+    "&su=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
 
-      window.location.href = url;
-      return true;
-    }
+  window.open(url, "_blank", "noopener,noreferrer");
+  return true;
+}
+
 
     function sendWhatsApp(message) {
       if (!hasWhatsApp()) return false;
