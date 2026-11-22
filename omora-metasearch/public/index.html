@@ -1007,6 +1007,188 @@
       </div>
     </section>
 
+<!-- EXPLORE DESTINATIONS -->
+
+<style>
+  .omora-destinations {
+    padding: 75px 0;
+    background: #ffffff;
+  }
+
+  .omora-destinations .destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .omora-destinations .destination-card {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: 17px;
+    height: 260px;
+    width: 100%;
+    padding: 0;
+    cursor: pointer;
+    background: #102c50;
+    text-align: left;
+  }
+
+  .destination-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+  }
+
+  .destination-card:hover img {
+    transform: scale(1.07);
+  }
+
+  .destination-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(3, 16, 34, .9),
+      rgba(3, 16, 34, 0) 70%
+    );
+  }
+
+  .destination-content {
+    position: absolute;
+    bottom: 22px;
+    left: 23px;
+    right: 20px;
+    color: white;
+  }
+
+  .destination-content h3 {
+    font-size: 23px;
+    margin: 0 0 5px;
+  }
+
+  .destination-content p {
+    font-size: 12px;
+    color: #ebd4ab;
+    margin: 0;
+  }
+
+  @media(max-width:760px) {
+    .omora-destinations .destination-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .omora-destinations .destination-card {
+      height: 210px;
+    }
+
+    .destination-content {
+      left: 13px;
+      bottom: 14px;
+    }
+
+    .destination-content h3 {
+      font-size: 17px;
+    }
+  }
+</style>
+
+<section class="omora-destinations" id="destinations">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="eyebrow">Explore India</span>
+      <h2>Discover your next destination.</h2>
+      <p>
+        From tropical beaches to breathtaking mountains,
+        explore incredible places with Omora Travels.
+      </p>
+    </div>
+
+    <div class="destination-grid">
+
+      <button class="destination-card"
+              data-destination="Port Blair (IXZ)">
+        <img src="/andaman.jpeg" alt="Andaman" loading="lazy">
+        <div class="destination-overlay"></div>
+        <div class="destination-content">
+          <h3>Andaman</h3>
+          <p>Explore Flights</p>
+        </div>
+      </button>
+
+      <button class="destination-card"
+              data-destination="Goa (GOI)">
+        <img src="/goa.jpg" alt="Goa" loading="lazy">
+        <div class="destination-overlay"></div>
+        <div class="destination-content">
+          <h3>Goa</h3>
+          <p>Explore Flights</p>
+        </div>
+      </button>
+
+      <button class="destination-card"
+              data-destination="Jaipur (JAI)">
+        <img src="/jaipur.jpg" alt="Jaipur" loading="lazy">
+        <div class="destination-overlay"></div>
+        <div class="destination-content">
+          <h3>Jaipur</h3>
+          <p>Explore Flights</p>
+        </div>
+      </button>
+
+      <button class="destination-card"
+              data-destination="Srinagar (SXR)">
+        <img src="/kashmir.jpg" alt="Kashmir" loading="lazy">
+        <div class="destination-overlay"></div>
+        <div class="destination-content">
+          <h3>Kashmir</h3>
+          <p>Explore Flights</p>
+        </div>
+      </button>
+
+      <button class="destination-card"
+              data-destination="Kochi (COK)">
+        <img src="/kerala.jpg" alt="Kerala" loading="lazy">
+        <div class="destination-overlay"></div>
+        <div class="destination-content">
+          <h3>Kerala</h3>
+          <p>Explore Flights</p>
+        </div>
+      </button>
+
+      <button class="destination-card"
+              data-destination="Mumbai (BOM)">
+        <img src="/mumbai.jpg" alt="Mumbai" loading="lazy">
+        <div class="destination-overlay"></div>
+        <div class="destination-content">
+          <h3>Mumbai</h3>
+          <p>Explore Flights</p>
+        </div>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll(
+    ".destination-card[data-destination]"
+  ).forEach(card => {
+    card.addEventListener("click", () => {
+      document.getElementById("to").value =
+        card.dataset.destination;
+
+      document.getElementById("flights")
+        .scrollIntoView({ behavior: "smooth" });
+    });
+  });
+</script>
+
+<!-- END EXPLORE DESTINATIONS -->
+
     <section id="services">
       <div class="container">
 
