@@ -2,1832 +2,1882 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b2342">
-<meta name="description" content="Omora Travels — Your Journey, Our Priority.">
-<title>Omora Travels | Your Journey, Our Priority</title>
-
-<style>
-:root {
-  --navy: #0b2342;
-  --navy-light: #173c65;
-  --gold: #c69c51;
-  --teal: #087f82;
-  --text: #172a43;
-  --muted: #647991;
-  --border: #dfe7f0;
-  --background: #f5f8fc;
-  --white: #ffffff;
-  --shadow: 0 20px 65px rgba(6,23,44,.14);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: var(--text);
-  background: var(--background);
-}
-
-button, input, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid #e7b860;
-  outline-offset: 3px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.container {
-  width: min(1200px, calc(100% - 36px));
-  margin: auto;
-}
-
-.icon {
-  width: 19px;
-  height: 19px;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-  flex-shrink: 0;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 11px 19px;
-  min-height: 44px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 750;
-  transition: .2s ease;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn-primary {
-  color: white;
-  background: var(--navy);
-}
-
-.btn-primary:hover {
-  background: var(--navy-light);
-}
-
-.btn-outline {
-  border-color: #cbd8e7;
-  background: white;
-  color: var(--navy);
-}
-
-/* HEADER */
-
-.header {
-  background: white;
-  border-bottom: 1px solid var(--border);
-  position: relative;
-  z-index: 10;
-}
-
-.nav {
-  min-height: 82px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  color: var(--navy);
-  font-size: 17px;
-  font-weight: 850;
-  letter-spacing: .06em;
-}
-
-.brand-symbol {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: var(--navy);
-  color: var(--gold);
-  display: grid;
-  place-items: center;
-}
-
-.brand-symbol .icon {
-  width: 28px;
-  height: 28px;
-}
-
-.brand small {
-  display: block;
-  margin-top: 4px;
-  font-size: 10px;
-  letter-spacing: .1em;
-  color: #977642;
-}
-
-.nav-links {
-  display: flex;
-  gap: 28px;
-  align-items: center;
-  color: #465c78;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.nav-links a:hover {
-  color: var(--teal);
-}
-
-/* HERO */
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 62px 0 78px;
-  background:
-    linear-gradient(110deg,rgba(7,29,56,.96),rgba(18,59,92,.79)),
-    linear-gradient(120deg,#112a49,#326886);
-  color: white;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 85% 15%,
-    rgba(214,192,155,.19),
-    transparent 35%
-  );
-}
-
-.hero-content {
-  position: relative;
-}
-
-.eyebrow {
-  color: #eac68b;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  font-size: clamp(30px,4.3vw,50px);
-  line-height: 1.15;
-  letter-spacing: -.035em;
-  margin: 13px 0 10px;
-  max-width: 800px;
-}
-
-.hero-subtitle {
-  font-size: 16px;
-  color: #d7e1ec;
-  margin: 0 0 28px;
-}
-
-/* FLIGHT SEARCH */
-
-.booking-box {
-  background: white;
-  color: var(--text);
-  border: 1px solid #e4eaf1;
-  border-radius: 23px;
-  padding: 25px;
-  box-shadow: var(--shadow);
-}
-
-.booking-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.trip-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.trip-button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid #d8e2ee;
-  background: #f5f8fc;
-  color: #2c4764;
-  border-radius: 12px;
-  padding: 11px 17px;
-  font-size: 14px;
-  font-weight: 780;
-}
-
-.trip-button.active {
-  border-color: #079c9b;
-  color: #056c70;
-  background: #e9f7f7;
-}
-
-.trip-circle {
-  width: 13px;
-  height: 13px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-}
-
-.trip-button.active .trip-circle {
-  background: #079c9b;
-  box-shadow: inset 0 0 0 3px #e9f7f7;
-}
-
-.secure-label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #57718b;
-  font-size: 12px;
-}
-
-/* SEARCH FIELDS */
-
-.search-fields {
-  display: grid;
-  grid-template-columns: 1.25fr 1.25fr 1fr 1fr .9fr;
-  gap: 10px;
-}
-
-.search-field {
-  min-width: 0;
-  border: 1px solid #d6e0eb;
-  border-radius: 14px;
-  padding: 12px 14px;
-  background: #fafcff;
-  transition: .2s ease;
-}
-
-.search-field:focus-within {
-  border-color: #139fa0;
-  box-shadow: 0 0 0 3px rgba(19,159,160,.08);
-}
-
-.search-field label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #677d96;
-  font-size: 11px;
-  font-weight: 780;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-
-.search-field label .icon {
-  width: 15px;
-  height: 15px;
-}
-
-.search-field input,
-.search-field select {
-  width: 100%;
-  min-width: 0;
-  display: block;
-  border: 0;
-  outline: none;
-  background: transparent;
-  padding: 8px 0 2px;
-  font-size: 17px;
-  font-weight: 750;
-  color: #142b45;
-}
-
-.search-field input[type=date] {
-  font-size: 15px;
-}
-
-.field-hint {
-  display: block;
-  margin-top: 3px;
-  color: #8190a5;
-  font-size: 11px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.search-field.disabled-field {
-  opacity: .5;
-}
-
-/* SPECIAL FARES */
-
-.fare-section {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 18px 0 10px;
-  padding-top: 16px;
-  border-top: 1px solid #e3eaf2;
-}
-
-.fare-heading {
-  flex: 0 0 115px;
-  color: #213a59;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.35;
-}
-
-.fare-options {
-  display: flex;
-  flex: 1;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.fare-button {
-  flex: 1;
-  min-width: 119px;
-  text-align: left;
-  border: 1px solid #d7e1ec;
-  border-radius: 10px;
-  padding: 10px 12px;
-  background: white;
-  transition: .2s ease;
-}
-
-.fare-button:hover {
-  border-color: #159c9b;
-}
-
-.fare-button.active {
-  border-color: #109e9e;
-  background: #eaf9f7;
-  box-shadow: inset 0 0 0 1px #109e9e;
-}
-
-.fare-button strong {
-  display: block;
-  color: #203955;
-  font-size: 13px;
-}
-
-.fare-button small {
-  display: block;
-  margin-top: 3px;
-  color: #71859c;
-  font-size: 10px;
-}
-
-.fare-note {
-  color: #61758f;
-  font-size: 12px;
-  margin: 9px 0 17px;
-}
-
-.booking-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  border-top: 1px solid #e9eef4;
-  padding-top: 17px;
-}
-
-.booking-footer p {
-  max-width: 690px;
-  margin: 0;
-  color: #6f8196;
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.search-button {
-  background: var(--navy);
-  color: white;
-  min-width: 200px;
-  min-height: 49px;
-}
-
-.search-button:hover {
-  background: var(--navy-light);
-}
-
-/* SECTIONS */
-
-.section {
-  padding: 64px 0;
-}
-
-.section h2 {
-  margin: 0 0 9px;
-  color: var(--navy);
-  font-size: 30px;
-  letter-spacing: -.02em;
-}
-
-.section-intro {
-  color: var(--muted);
-  margin: 0 0 25px;
-}
-
-.benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 17px;
-}
-
-.benefit-card {
-  padding: 24px;
-  background: white;
-  border: 1px solid #e1e8f0;
-  border-radius: 18px;
-}
-
-.benefit-card .icon {
-  width: 27px;
-  height: 27px;
-  color: #b38b43;
-}
-
-.benefit-card h3 {
-  margin: 14px 0 7px;
-  font-size: 17px;
-}
-
-.benefit-card p {
-  margin: 0;
-  color: #657991;
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-/* ABOUT */
-
-.about-section {
-  background: #edf2f8;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: center;
-  gap: 35px;
-}
-
-.about-grid p {
-  color: #58708a;
-  line-height: 1.75;
-}
-
-.about-panel {
-  background: white;
-  padding: 28px;
-  border: 1px solid #dbe5ee;
-  border-radius: 20px;
-}
-
-.about-point {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 17px;
-  font-weight: 700;
-}
-
-.about-point:last-child {
-  margin-bottom: 0;
-}
-
-.about-point .icon {
-  color: #af8843;
-}
-
-/* CUSTOMER DASHBOARD */
-
-.dashboard {
-  display: none;
-  padding: 55px 0;
-}
-
-.dashboard.show {
-  display: block;
-}
-
-.dashboard-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.dashboard-header h1 {
-  margin: 0;
-  color: var(--navy);
-  font-size: 30px;
-}
-
-.dashboard-header p {
-  margin: 7px 0 0;
-  color: #657b92;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 16px;
-}
-
-.dashboard-card {
-  min-height: 155px;
-  padding: 23px;
-  border: 1px solid #dde7f1;
-  border-radius: 18px;
-  background: white;
-}
-
-.dashboard-card .icon {
-  width: 27px;
-  height: 27px;
-  color: #b28c49;
-}
-
-.dashboard-card h3 {
-  margin: 13px 0 6px;
-  color: #193650;
-}
-
-.dashboard-card p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.55;
-  color: #647b91;
-}
-
-.dashboard-card.wide {
-  grid-column: 1 / -1;
-}
-
-.dashboard-card.wide h3 {
-  margin-top: 0;
-}
-
-.back-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-  font-weight: 700;
-  color: #2b667e;
-}
-
-/* MODALS */
-
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  justify-content: center;
-  align-items: center;
-  padding: 18px;
-  background: rgba(8,27,49,.74);
-}
-
-.modal-overlay.show {
-  display: flex;
-}
-
-.modal {
-  position: relative;
-  width: min(480px,100%);
-  max-height: calc(100vh - 36px);
-  overflow-y: auto;
-  background: white;
-  border-radius: 22px;
-  padding: 28px;
-  box-shadow: 0 26px 80px rgba(0,0,0,.3);
-}
-
-.modal h2 {
-  margin: 0 0 8px;
-  color: var(--navy);
-}
-
-.modal p {
-  color: #61768e;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  width: 35px;
-  height: 35px;
-  border: 0;
-  border-radius: 9px;
-  background: #f0f4f8;
-  color: #344f69;
-  font-size: 24px;
-}
-
-.modal label {
-  display: block;
-  margin: 17px 0 6px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.modal input {
-  width: 100%;
-  border: 1px solid #cedbe8;
-  border-radius: 11px;
-  padding: 13px;
-  font-size: 15px;
-}
-
-.modal .btn-primary {
-  width: 100%;
-  margin-top: 18px;
-}
-
-.notice {
-  margin-top: 17px;
-  padding: 11px 13px;
-  border-left: 3px solid var(--gold);
-  border-radius: 8px;
-  background: #f2f7fc;
-  color: #516b86;
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-/* FOOTER */
-
-.footer {
-  padding: 38px 0;
-  background: #091e38;
-  color: #dce6f0;
-}
-
-.footer-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 26px;
-}
-
-.footer p {
-  margin: 6px 0;
-  font-size: 12px;
-  color: #b5c3d3;
-}
-
-/* RESPONSIVE */
-
-@media (max-width:1050px) {
-  .search-fields {
-    grid-template-columns: repeat(3,minmax(0,1fr));
-  }
-
-  .fare-section {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .fare-heading {
-    flex: none;
-  }
-
-  .fare-options {
-    width: 100%;
-  }
-}
-
-@media (max-width:700px) {
-  .container {
-    width: calc(100% - 24px);
-  }
-
-  .nav {
-    min-height: 73px;
-  }
-
-  .nav-links,
-  .secure-label {
-    display: none;
-  }
-
-  .brand {
-    font-size: 14px;
-  }
-
-  .brand-symbol {
-    width: 41px;
-    height: 41px;
-  }
-
-  .hero {
-    padding: 36px 0 47px;
-  }
-
-  .booking-box {
-    padding: 17px;
-    border-radius: 18px;
-  }
-
-  .booking-header {
-    margin-bottom: 14px;
-  }
-
-  .search-fields {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-
-  .fare-options {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-
-  .fare-button {
-    min-width: 0;
-  }
-
-  .booking-footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .search-button {
-    width: 100%;
-  }
-
-  .benefits-grid,
-  .dashboard-grid,
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section {
-    padding: 46px 0;
-  }
-
-  .section h2 {
-    font-size: 26px;
-  }
-
-  .dashboard-header {
-    align-items: flex-start;
-  }
-}
-
-@media (max-width:430px) {
-  .search-fields {
-    grid-template-columns: 1fr;
-  }
-
-  .trip-button {
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-
-  .brand small {
-    font-size: 8px;
-  }
-
-  .nav .btn {
-    padding: 9px 12px;
-    font-size: 12px;
-  }
-
-  .dashboard-header h1 {
-    font-size: 24px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081a33">
+  <meta name="description" content="Omora Travels - Your Journey, Our Priority. Search flights and request travel assistance.">
+  <title>Omora Travels | Your Journey, Our Priority</title>
+
+  <style>
+    :root {
+      --navy: #081a33;
+      --navy2: #102c50;
+      --gold: #c49b52;
+      --gold-light: #f5e9d2;
+      --white: #fff;
+      --bg: #f5f7fb;
+      --text: #1c2c43;
+      --muted: #67758a;
+      --border: #dfe5ee;
+      --shadow: 0 18px 55px rgba(8,26,51,.10);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    button, input, select { font: inherit; }
+
+    button { cursor: pointer; }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    .topline {
+      background: var(--navy);
+      color: #d9e3ef;
+      font-size: 12px;
+      padding: 8px 0;
+      text-align: center;
+      letter-spacing: .3px;
+    }
+
+    header {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 10px;
+      color: #a17d3e;
+      letter-spacing: .7px;
+      margin-top: 5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 650;
+      color: #35465d;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      padding: 12px 19px;
+      font-size: 13px;
+      font-weight: 750;
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #151d2a;
+    }
+
+    .btn-outline {
+      border-color: var(--border);
+      background: white;
+      color: var(--navy);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      color: var(--navy);
+    }
+
+    .hero {
+      position: relative;
+      padding: 70px 0 120px;
+      overflow: hidden;
+      background: linear-gradient(125deg,#081a33,#234b70);
+      color: white;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .hero-photo.visible { opacity: 1; }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(6,20,41,.91),
+        rgba(8,26,51,.69),
+        rgba(8,26,51,.33)
+      );
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #efd3a1;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px,4.4vw,58px);
+      max-width: 740px;
+      line-height: 1.12;
+      margin: 0 0 16px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero h1 span { color: #dfb976; }
+
+    .hero p {
+      color: #e0e7f0;
+      font-size: 15px;
+      margin-bottom: 30px;
+      max-width: 580px;
+    }
+
+    .search-box {
+      background: white;
+      color: var(--text);
+      padding: 27px;
+      border-radius: 20px;
+      box-shadow: 0 24px 65px rgba(0,0,0,.22);
+    }
+
+    .search-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .trip-tabs {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .trip-tabs label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    input[type=radio] { accent-color: var(--navy); }
+
+    .search-tag {
+      background: #edf3fa;
+      border: 1px solid #e1e8f2;
+      color: #506883;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1fr 1fr .85fr;
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      min-height: 51px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 12px;
+      background: white;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 650;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(196,155,82,.14);
+    }
+
+    .field input:disabled {
+      color: #99a3b1;
+      background: #f1f3f7;
+      cursor: not-allowed;
+    }
+
+    .fare-section { margin-top: 23px; }
+
+    .fare-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: .5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .fare-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .fare-option { position: relative; }
+
+    .fare-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .fare-option span {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      background: white;
+    }
+
+    .fare-option input:checked + span {
+      color: var(--navy);
+      border-color: var(--gold);
+      background: #fff8eb;
+      box-shadow: inset 0 0 0 1px var(--gold);
+    }
+
+    .fare-option input:focus-visible + span {
+      outline: 3px solid #8cb3ef;
+      outline-offset: 2px;
+    }
+
+    .search-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-top: 23px;
+    }
+
+    .search-bottom p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .search-submit {
+      padding: 15px 34px;
+      min-width: 190px;
+      font-size: 14px;
+    }
+
+    section { padding: 72px 0; }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-head .eyebrow {
+      color: #ad8542;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(27px,3vw,37px);
+      letter-spacing: -.8px;
+      color: var(--navy);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 650px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 27px 22px;
+      transition: .2s;
+    }
+
+    .feature:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-number {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+    }
+
+    .feature h3 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .feature p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .account-section { background: #fff; }
+
+    .account-layout {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .account-benefits {
+      margin: 25px 0;
+      display: grid;
+      gap: 13px;
+    }
+
+    .benefit {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .benefit strong {
+      color: var(--gold);
+      margin-right: 12px;
+    }
+
+    .dashboard {
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .dashboard-top {
+      background: var(--navy);
+      color: white;
+      padding: 23px 25px;
+    }
+
+    .dashboard-top small {
+      display: block;
+      color: #b9c9db;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .dashboard-body { padding: 22px; }
+
+    .dashboard-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 19px;
+    }
+
+    .dashboard-tab {
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      background: white;
+      color: var(--muted);
+    }
+
+    .dashboard-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    .dashboard-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 23px;
+      min-height: 160px;
+    }
+
+    .dashboard-panel h3 {
+      font-size: 16px;
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+
+    .dashboard-panel p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .preview-note {
+      font-size: 11px;
+      color: #8b6c31;
+      margin-top: 15px;
+    }
+
+    .journey-card {
+      background: var(--navy);
+      color: white;
+      border-radius: 20px;
+      padding: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .journey-card h2 {
+      margin: 0 0 10px;
+      font-size: 29px;
+      line-height: 1.2;
+    }
+
+    .journey-card p {
+      margin: 0;
+      color: #c8d6e7;
+      font-size: 13px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-text {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .about-visual {
+      min-height: 300px;
+      border-radius: 20px;
+      background: linear-gradient(135deg,#0c2444,#29547b);
+      color: white;
+      padding: 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-visual h3 {
+      font-size: 31px;
+      line-height: 1.25;
+      margin: 0 0 18px;
+    }
+
+    .about-visual span {
+      color: #e4bd77;
+    }
+
+    .about-visual p {
+      font-size: 13px;
+      color: #c5d4e6;
+    }
+
+    .faq-list { max-width: 900px; }
+
+    details {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 18px 21px;
+      margin-bottom: 12px;
+    }
+
+    summary {
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    details p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    footer {
+      background: #081a33;
+      color: #d0dbea;
+      padding: 60px 0 22px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.3fr;
+      gap: 35px;
+    }
+
+    footer h3 {
+      color: white;
+      font-size: 14px;
+      margin: 0 0 18px;
+    }
+
+    footer p, footer a, footer button {
+      display: block;
+      color: #b9c9dc;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    footer button {
+      background: none;
+      padding: 0;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    footer a:hover, footer button:hover {
+      color: #e4bd77;
+    }
+
+    .copyright {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid #25415f;
+      font-size: 11px;
+      color: #9eb1c7;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3,13,28,.72);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: white;
+      width: min(560px,100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 30px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .modal h2 {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: 23px;
+    }
+
+    .modal p, .modal li {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      border: 0;
+      background: #eef1f6;
+      border-radius: 8px;
+      width: 31px;
+      height: 31px;
+      font-size: 19px;
+    }
+
+    .itinerary-summary {
+      border: 1px solid var(--border);
+      background: #f7f9fc;
+      border-radius: 10px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+
+    .itinerary-summary p {
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .muted-note {
+      font-size: 11px !important;
+      color: #738197;
+    }
+
+    .status-message {
+      color: #a64d36;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    @media(max-width:1050px) {
+      nav { gap: 15px; }
+      .search-grid { grid-template-columns: repeat(3,1fr); }
+      .features { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width:760px) {
+      .navbar { min-height: 72px; }
+      .brand img { width: 51px; height: 51px; }
+      .brand-name { font-size: 15px; }
+      .menu-btn { display: block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 22px 5%;
+        background: white;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav.open { display: flex; }
+      .nav-actions .btn { padding: 10px 12px; }
+      .hero { padding: 52px 0 80px; }
+      .hero h1 { letter-spacing: -1px; }
+      .search-box { padding: 19px; }
+      .search-grid { grid-template-columns: repeat(2,1fr); }
+      .search-bottom { align-items: stretch; flex-direction: column; }
+      .search-submit { width: 100%; }
+      .features { grid-template-columns: repeat(2,1fr); }
+      .account-layout,.about-grid { grid-template-columns: 1fr; }
+      .account-layout { gap: 28px; }
+      .journey-card { padding: 28px; }
+      .footer-grid { grid-template-columns: repeat(2,1fr); }
+      section { padding: 54px 0; }
+    }
+
+    @media(max-width:460px) {
+      .search-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .nav-actions .btn { font-size: 11px; }
+      .hero h1 { font-size: 34px; }
+      .journey-card h2 { font-size: 25px; }
+      .about-visual { padding: 30px; }
+      .modal { padding: 25px 20px; }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- SVG ICON LIBRARY -->
-<svg xmlns="http://www.w3.org/2000/svg"
-     style="position:absolute;width:0;height:0;overflow:hidden"
-     aria-hidden="true">
-<defs>
+  <div class="topline">
+    OMORA TRAVELS &nbsp; | &nbsp; Your Journey, Our Priority
+  </div>
 
-<symbol id="icon-plane" viewBox="0 0 24 24">
-  <path d="M12 2v20M12 8 3 13v4l9-3 9 3v-4l-9-5M7 20l5-2 5 2"/>
-</symbol>
+  <header>
+    <div class="container navbar">
 
-<symbol id="icon-calendar" viewBox="0 0 24 24">
-  <rect x="3" y="5" width="18" height="16" rx="2"/>
-  <path d="M7 3v4M17 3v4M3 10h18"/>
-</symbol>
+      <a href="#home" class="brand">
+        <img src="/logo.jpeg" alt="Omora Travels Logo">
+        <div class="brand-name">
+          OMORA TRAVELS
+          <small>YOUR JOURNEY, OUR PRIORITY</small>
+        </div>
+      </a>
 
-<symbol id="icon-location" viewBox="0 0 24 24">
-  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-  <circle cx="12" cy="10" r="2.5"/>
-</symbol>
+      <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#flights">Flights</a>
+        <a href="#services">Our Services</a>
+        <a href="#about">About Us</a>
+        <a href="#support">Support</a>
+      </nav>
 
-<symbol id="icon-user" viewBox="0 0 24 24">
-  <circle cx="12" cy="8" r="4"/>
-  <path d="M4 21a8 8 0 0 1 16 0"/>
-</symbol>
-
-<symbol id="icon-users" viewBox="0 0 24 24">
-  <circle cx="9" cy="8" r="3"/>
-  <path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M17 15a5 5 0 0 1 4 5"/>
-</symbol>
-
-<symbol id="icon-search" viewBox="0 0 24 24">
-  <circle cx="10.5" cy="10.5" r="6.5"/>
-  <path d="m16 16 5 5"/>
-</symbol>
-
-<symbol id="icon-shield" viewBox="0 0 24 24">
-  <path d="M12 2 20 6v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6Z"/>
-  <path d="m9 12 2 2 4-4"/>
-</symbol>
-
-<symbol id="icon-ticket" viewBox="0 0 24 24">
-  <path d="M3 6h18v5a3 3 0 0 0 0 6v2H3v-2a3 3 0 0 0 0-6Z"/>
-  <path d="M13 6v13" stroke-dasharray="2 3"/>
-</symbol>
-
-<symbol id="icon-history" viewBox="0 0 24 24">
-  <path d="M3 12a9 9 0 1 0 3-7M3 4v5h5"/>
-  <path d="M12 7v5l4 2"/>
-</symbol>
-
-<symbol id="icon-bell" viewBox="0 0 24 24">
-  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
-</symbol>
-
-<symbol id="icon-settings" viewBox="0 0 24 24">
-  <circle cx="12" cy="12" r="3"/>
-  <path d="M19 12a7 7 0 0 0-.1-1l2-2-2-3-2.5 1a7 7 0 0 0-2-1L14 3h-4l-.4 3a7 7 0 0 0-2 1L5 6 3 9l2 2a7 7 0 0 0 0 2l-2 2 2 3 2.6-1a7 7 0 0 0 2 1L10 21h4l.4-3a7 7 0 0 0 2-1l2.6 1 2-3-2-2a7 7 0 0 0 0-1Z"/>
-</symbol>
-
-<symbol id="icon-arrow" viewBox="0 0 24 24">
-  <path d="m12 19-7-7 7-7M5 12h15"/>
-</symbol>
-
-</defs>
-</svg>
-
-<!-- HEADER -->
-
-<header class="header">
-  <nav class="container nav">
-
-    <a href="#home" class="brand" id="brandLink">
-      <span class="brand-symbol">
-        <svg class="icon"><use href="#icon-plane"/></svg>
-      </span>
-
-      <span>
-        OMORA TRAVELS
-        <small>Your Journey, Our Priority</small>
-      </span>
-    </a>
-
-    <div class="nav-links">
-      <a href="#home">Flights</a>
-      <a href="#benefits">Why Omora</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact</a>
-    </div>
-
-    <button type="button"
-            class="btn btn-outline"
-            id="accountButton">
-      <svg class="icon"><use href="#icon-user"/></svg>
-      <span id="accountButtonText">Log in / Sign up</span>
-    </button>
-
-  </nav>
-</header>
-
-<!-- MAIN WEBSITE -->
-
-<main id="mainSite">
-
-  <section class="hero" id="home">
-    <div class="container hero-content">
-
-      <div class="eyebrow">
-        Your journey starts here
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="accountButton" type="button">
+          My Account
+        </button>
+        <button class="menu-btn" id="menuButton"
+                aria-label="Toggle navigation"
+                aria-expanded="false" type="button">
+          &#9776;
+        </button>
       </div>
 
-      <h1>
-        Discover new places.
-        Travel with confidence.
-      </h1>
+    </div>
+  </header>
 
-      <p class="hero-subtitle">
-        A simpler, smarter way to plan your next journey.
-      </p>
+  <main>
 
-      <!-- FLIGHT BOOKING FORM -->
+    <section class="hero" id="home">
+      <div class="hero-photo visible" id="photoA"></div>
+      <div class="hero-photo" id="photoB"></div>
 
-      <div class="booking-box">
+      <div class="container hero-content">
 
-        <form id="flightForm">
+        <span class="eyebrow">Discover. Explore. Experience.</span>
 
-          <div class="booking-header">
+        <h1>Your next journey <span>starts here.</span></h1>
 
-            <div class="trip-options">
+        <p>
+          Explore your travel possibilities with Omora Travels.
+          Find your route, select your preferences and request
+          personalised flight assistance.
+        </p>
 
-              <button type="button"
-                      class="trip-button active"
-                      data-trip="oneway"
-                      aria-pressed="true">
-                <span class="trip-circle"></span>
-                One Way
+        <div class="search-box" id="flights">
+
+          <form id="flightForm">
+
+            <div class="search-top">
+
+              <div class="trip-tabs">
+                <label>
+                  <input type="radio" name="trip" value="oneway" checked>
+                  One Way
+                </label>
+
+                <label>
+                  <input type="radio" name="trip" value="roundtrip">
+                  Round Trip
+                </label>
+              </div>
+
+              <span class="search-tag">Flight Enquiry</span>
+            </div>
+
+            <div class="search-grid">
+
+              <div class="field">
+                <label for="from">From</label>
+                <input id="from" placeholder="City or airport"
+                       list="airports" required autocomplete="off">
+              </div>
+
+              <div class="field">
+                <label for="to">To</label>
+                <input id="to" placeholder="City or airport"
+                       list="airports" required autocomplete="off">
+              </div>
+
+              <datalist id="airports">
+                <option value="Delhi (DEL)">
+                <option value="Mumbai (BOM)">
+                <option value="Bengaluru (BLR)">
+                <option value="Hyderabad (HYD)">
+                <option value="Chennai (MAA)">
+                <option value="Kolkata (CCU)">
+                <option value="Lucknow (LKO)">
+                <option value="Goa (GOI)">
+                <option value="Pune (PNQ)">
+                <option value="Chandigarh (IXC)">
+                <option value="Jaipur (JAI)">
+                <option value="Ahmedabad (AMD)">
+                <option value="Kochi (COK)">
+                <option value="Dubai (DXB)">
+                <option value="Singapore (SIN)">
+                <option value="London Heathrow (LHR)">
+              </datalist>
+
+              <div class="field">
+                <label for="departure">Departure</label>
+                <input id="departure" type="date" required>
+              </div>
+
+              <div class="field">
+                <label for="returnDate">Return</label>
+                <input id="returnDate" type="date" disabled>
+              </div>
+
+              <div class="field">
+                <label for="travellers">Travellers</label>
+                <select id="travellers">
+                  <option value="1">1 Traveller</option>
+                  <option value="2">2 Travellers</option>
+                  <option value="3">3 Travellers</option>
+                  <option value="4">4 Travellers</option>
+                  <option value="5">5 Travellers</option>
+                  <option value="6">6 Travellers</option>
+                  <option value="7">7 Travellers</option>
+                  <option value="8">8 Travellers</option>
+                  <option value="9">9 Travellers</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="travelClass">Travel Class</label>
+                <select id="travelClass">
+                  <option>Economy</option>
+                  <option>Premium Economy</option>
+                  <option>Business</option>
+                  <option>First Class</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="fare-section">
+
+              <div class="fare-title">Special Fare Preference</div>
+
+              <div class="fare-options">
+
+                <label class="fare-option">
+                  <input type="radio" name="fare" value="Regular" checked>
+                  <span>Regular</span>
+                </label>
+
+                <label class="fare-option">
+                  <input type="radio" name="fare" value="Student">
+                  <span>Student</span>
+                </label>
+
+                <label class="fare-option">
+                  <input type="radio" name="fare" value="Senior Citizen">
+                  <span>Senior Citizen</span>
+                </label>
+
+                <label class="fare-option">
+                  <input type="radio" name="fare" value="Armed Forces">
+                  <span>Armed Forces</span>
+                </label>
+
+                <label class="fare-option">
+                  <input type="radio" name="fare" value="Doctor/Nurse">
+                  <span>Doctor / Nurse</span>
+                </label>
+
+              </div>
+            </div>
+
+            <div class="search-bottom">
+
+              <p>
+                Fares and special discounts are subject to airline
+                availability, eligibility and applicable rules.
+              </p>
+
+              <button class="btn btn-gold search-submit" type="submit">
+                Request Flights &rarr;
               </button>
-
-              <button type="button"
-                      class="trip-button"
-                      data-trip="roundtrip"
-                      aria-pressed="false">
-                <span class="trip-circle"></span>
-                Round Trip
-              </button>
-
             </div>
 
-            <span class="secure-label">
-              <svg class="icon">
-                <use href="#icon-shield"/>
-              </svg>
-              Simple and transparent
-            </span>
+            <div class="status-message" id="formError"
+                 role="alert" hidden></div>
+          </form>
 
-          </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- SEARCH INPUTS -->
+    <section id="services">
+      <div class="container">
 
-          <div class="search-fields">
-
-            <div class="search-field">
-              <label for="from">
-                <svg class="icon"><use href="#icon-location"/></svg>
-                From
-              </label>
-
-              <input type="text"
-                     id="from"
-                     name="from"
-                     value="BLR"
-                     placeholder="City or airport"
-                     maxlength="60"
-                     required>
-
-              <span class="field-hint">
-                Origin city or airport code
-              </span>
-            </div>
-
-            <div class="search-field">
-              <label for="to">
-                <svg class="icon"><use href="#icon-location"/></svg>
-                To
-              </label>
-
-              <input type="text"
-                     id="to"
-                     name="to"
-                     value="DEL"
-                     placeholder="City or airport"
-                     maxlength="60"
-                     required>
-
-              <span class="field-hint">
-                Destination city or airport code
-              </span>
-            </div>
-
-            <div class="search-field">
-              <label for="depart">
-                <svg class="icon"><use href="#icon-calendar"/></svg>
-                Departure
-              </label>
-
-              <input type="date"
-                     id="depart"
-                     name="depart"
-                     required>
-
-              <span class="field-hint">
-                Choose travel date
-              </span>
-            </div>
-
-            <div class="search-field disabled-field"
-                 id="returnField">
-
-              <label for="returnDate">
-                <svg class="icon"><use href="#icon-calendar"/></svg>
-                Return
-              </label>
-
-              <input type="date"
-                     id="returnDate"
-                     name="returnDate"
-                     disabled>
-
-              <span class="field-hint">
-                Round trip only
-              </span>
-            </div>
-
-            <div class="search-field">
-
-              <label for="travellers">
-                <svg class="icon"><use href="#icon-user"/></svg>
-                Travellers
-              </label>
-
-              <select id="travellers" name="travellers">
-                <option value="1">1 Adult</option>
-                <option value="2">2 Adults</option>
-                <option value="3">3 Adults</option>
-                <option value="4">4 Adults</option>
-                <option value="5">5 Adults</option>
-                <option value="6">6 Adults</option>
-              </select>
-
-              <span class="field-hint">
-                Adult travellers
-              </span>
-            </div>
-
-          </div>
-
-          <!-- SPECIAL FARES -->
-
-          <div class="fare-section">
-
-            <div class="fare-heading">
-              Select a<br>special fare
-            </div>
-
-            <div class="fare-options"
-                 role="group"
-                 aria-label="Special fare category">
-
-              <button type="button"
-                      class="fare-button active"
-                      data-fare="regular"
-                      aria-pressed="true">
-                <strong>Regular</strong>
-                <small>Standard fare</small>
-              </button>
-
-              <button type="button"
-                      class="fare-button"
-                      data-fare="student"
-                      aria-pressed="false">
-                <strong>Student</strong>
-                <small>Eligibility applies</small>
-              </button>
-
-              <button type="button"
-                      class="fare-button"
-                      data-fare="senior"
-                      aria-pressed="false">
-                <strong>Senior Citizen</strong>
-                <small>Age proof may apply</small>
-              </button>
-
-              <button type="button"
-                      class="fare-button"
-                      data-fare="armed"
-                      aria-pressed="false">
-                <strong>Armed Forces</strong>
-                <small>Service ID may apply</small>
-              </button>
-
-            </div>
-
-          </div>
-
-          <p class="fare-note" id="fareNote" aria-live="polite">
-            Regular fare selected. Airline-specific fares
-            and eligibility are subject to availability.
+        <div class="section-head">
+          <span class="eyebrow">Our Services</span>
+          <h2>Travel made simple.</h2>
+          <p>
+            From planning your first flight to managing the details
+            of your journey, Omora Travels is here to help.
           </p>
+        </div>
 
-          <div class="booking-footer">
+        <div class="features">
 
+          <article class="feature">
+            <div class="feature-number">01 / FLIGHTS</div>
+            <h3>Flight Assistance</h3>
             <p>
-              Flight search preview only. No real-time fares,
-              reservations, ticket issuance or payments
-              are connected yet.
+              Enquire about domestic and international flight
+              options for your preferred route and dates.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-number">02 / FARES</div>
+            <h3>Special Fare Requests</h3>
+            <p>
+              Tell us if you are eligible for student, senior
+              citizen or other applicable airline concessions.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-number">03 / SUPPORT</div>
+            <h3>Travel Support</h3>
+            <p>
+              Contact our team for booking enquiries,
+              itinerary questions and travel assistance.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-number">04 / PLANNING</div>
+            <h3>Personalised Travel</h3>
+            <p>
+              Share your travel preferences so we can assist
+              with suitable options for your journey.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="account-section" id="account">
+      <div class="container account-layout">
+
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">Customer Experience</span>
+            <h2>All your journeys. One account.</h2>
+            <p>
+              We're designing a simpler way for customers to
+              access their booking information and travel history.
+            </p>
+          </div>
+
+          <div class="account-benefits">
+            <div class="benefit"><strong>01</strong> Upcoming Trips</div>
+            <div class="benefit"><strong>02</strong> Booking History</div>
+            <div class="benefit"><strong>03</strong> Tickets &amp; Invoices</div>
+            <div class="benefit"><strong>04</strong> Profile Management</div>
+            <div class="benefit"><strong>05</strong> Booking Notifications</div>
+          </div>
+
+          <button class="btn btn-primary" id="accountPreviewButton">
+            Explore Account Features
+          </button>
+        </div>
+
+        <div class="dashboard">
+          <div class="dashboard-top">
+            <strong>Omora Account</strong>
+            <small>Customer dashboard concept</small>
+          </div>
+
+          <div class="dashboard-body">
+
+            <div class="dashboard-tabs">
+              <button class="dashboard-tab active"
+                      data-panel="upcoming">Upcoming</button>
+              <button class="dashboard-tab"
+                      data-panel="history">History</button>
+              <button class="dashboard-tab"
+                      data-panel="documents">Documents</button>
+              <button class="dashboard-tab"
+                      data-panel="profile">Profile</button>
+            </div>
+
+            <div class="dashboard-panel" id="dashboardPanel">
+              <h3>Upcoming Trips</h3>
+              <p>
+                Once secure customer accounts and a booking
+                system are connected, confirmed upcoming
+                journeys will appear here.
+              </p>
+            </div>
+
+            <p class="preview-note">
+              Interface preview only. No customer account
+              or booking data is currently connected.
             </p>
 
-            <button type="submit"
-                    class="btn search-button">
-              <svg class="icon">
-                <use href="#icon-search"/>
-              </svg>
-              Search Flights
-            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section id="support">
+      <div class="container">
+        <div class="journey-card">
+
+          <div>
+            <h2>Need help planning your trip?</h2>
+            <p>
+              Share your travel details with Omora Travels
+              and request personalised assistance.
+            </p>
           </div>
 
-        </form>
+          <button class="btn btn-gold" id="supportButton">
+            Contact Our Team
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">About Omora Travels</span>
+            <h2>More than a destination. A better journey.</h2>
+          </div>
+
+          <div class="about-text">
+            <p>
+              At Omora Travels, we believe the journey deserves
+              as much care as the destination.
+            </p>
+
+            <p>
+              Based in Bengaluru, Karnataka, Omora Travels is
+              focused on making flight enquiries and travel
+              assistance straightforward and approachable.
+            </p>
+
+            <p>
+              Whether you are travelling for work, education,
+              a family visit or a well-earned holiday, our goal
+              is to make your travel planning experience
+              simpler, clearer and more convenient.
+            </p>
+
+            <p>
+              <strong>Your Journey, Our Priority.</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="about-visual">
+          <span class="eyebrow">The Omora Promise</span>
+          <h3>Every journey <span>begins with confidence.</span></h3>
+          <p>
+            Thoughtful travel assistance with a focus
+            on clarity, convenience and customer service.
+          </p>
+        </div>
 
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section id="faq">
+      <div class="container">
 
-  <!-- BENEFITS -->
+        <div class="section-head">
+          <span class="eyebrow">Help Centre</span>
+          <h2>Frequently asked questions.</h2>
+        </div>
 
-  <section class="section" id="benefits">
+        <div class="faq-list">
+
+          <details>
+            <summary>Can I book a flight directly on this website?</summary>
+            <p>
+              The current website accepts flight enquiry details.
+              Direct ticket booking and payments will be available
+              only after a secure booking system and airline
+              integrations are enabled.
+            </p>
+          </details>
+
+          <details>
+            <summary>Are student and senior citizen fares guaranteed?</summary>
+            <p>
+              No. Eligibility, documentation, availability and
+              discounts depend on the airline's fare conditions.
+              Selecting a fare category only records your preference.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I cancel or reschedule my flight?</summary>
+            <p>
+              Changes to confirmed tickets depend on airline
+              rules, ticket conditions and any applicable fees.
+              Contact Omora Travels with your booking details
+              for assistance.
+            </p>
+          </details>
+
+          <details>
+            <summary>How do I receive my flight ticket?</summary>
+            <p>
+              Ticket delivery details are provided during
+              the actual booking process. An enquiry submission
+              alone does not create or confirm a ticket.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does Omora Travels support international flights?</summary>
+            <p>
+              You can request information for international routes.
+              Available booking options depend on the travel
+              supplier and the services enabled by the agency.
+            </p>
+          </details>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
     <div class="container">
 
-      <h2>Travel with confidence</h2>
+      <div class="footer-grid">
 
-      <p class="section-intro">
-        Everything important, without the clutter.
-      </p>
-
-      <div class="benefits-grid">
-
-        <article class="benefit-card">
-          <svg class="icon"><use href="#icon-search"/></svg>
-          <h3>Simple flight planning</h3>
+        <div>
+          <h3>OMORA TRAVELS</h3>
+          <p>Your Journey, Our Priority.</p>
           <p>
-            Find your route and travel dates through a clear,
-            easy-to-use booking interface.
+            Making travel planning simpler,
+            clearer and more convenient.
           </p>
-        </article>
-
-        <article class="benefit-card">
-          <svg class="icon"><use href="#icon-ticket"/></svg>
-          <h3>One place for your trips</h3>
-          <p>
-            A dedicated customer area designed for bookings,
-            tickets and travel history when integrated.
-          </p>
-        </article>
-
-        <article class="benefit-card">
-          <svg class="icon"><use href="#icon-shield"/></svg>
-          <h3>Clarity at every step</h3>
-          <p>
-            Fare conditions, eligibility and booking status
-            explained without misleading promises.
-          </p>
-        </article>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ABOUT US -->
-
-  <section class="section about-section" id="about">
-
-    <div class="container about-grid">
-
-      <div>
-
-        <div class="eyebrow" style="color:#a98240">
-          About Omora
+          <p>Bengaluru, Karnataka, India</p>
         </div>
 
-        <h2>Your journey, our priority.</h2>
-
-        <p>
-          Omora Travels is building a thoughtful travel experience
-          that makes flight planning feel simple, approachable
-          and dependable.
-        </p>
-
-        <p>
-          From exploring routes to keeping travel information
-          organized, our goal is to make every step easier
-          for our customers.
-        </p>
-
-        <p>
-          Live airline search, confirmed reservations and customer
-          travel records will become available only after their
-          required integrations are enabled.
-        </p>
-
-      </div>
-
-      <div class="about-panel">
-
-        <div class="about-point">
-          <svg class="icon"><use href="#icon-plane"/></svg>
-          Convenient flight planning
+        <div>
+          <h3>Explore</h3>
+          <a href="#home">Home</a>
+          <a href="#flights">Flight Enquiry</a>
+          <a href="#services">Services</a>
+          <a href="#about">About Us</a>
         </div>
 
-        <div class="about-point">
-          <svg class="icon"><use href="#icon-users"/></svg>
-          Easy traveller management
+        <div>
+          <h3>Customer Care</h3>
+          <a href="#faq">FAQs</a>
+          <a href="#support">Contact Support</a>
+          <button id="footerAccount">Customer Account</button>
         </div>
 
-        <div class="about-point">
-          <svg class="icon"><use href="#icon-history"/></svg>
-          Organized trip history
-        </div>
-
-        <div class="about-point">
-          <svg class="icon"><use href="#icon-shield"/></svg>
-          Transparent experience
+        <div>
+          <h3>Policies</h3>
+          <button data-policy="privacy">Privacy Policy</button>
+          <button data-policy="terms">Terms &amp; Conditions</button>
+          <button data-policy="refund">Cancellation &amp; Refunds</button>
+          <p>Business and support details will be provided before launch.</p>
         </div>
 
       </div>
 
+      <div class="copyright">
+        &copy; <span id="year"></span> Omora Travels.
+        All Rights Reserved.
+      </div>
+
     </div>
+  </footer>
 
-  </section>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true"
+         aria-labelledby="modalTitle">
 
-</main>
+      <button class="modal-close" id="modalClose"
+              aria-label="Close dialog">&times;</button>
 
-<!-- CUSTOMER DASHBOARD -->
+      <h2 id="modalTitle"></h2>
+      <div id="modalContent"></div>
 
-<section class="dashboard container"
-         id="dashboard"
-         aria-label="Customer dashboard">
-
-  <a href="#home" class="back-home" id="backHome">
-    <svg class="icon"><use href="#icon-arrow"/></svg>
-    Back to flights
-  </a>
-
-  <div class="dashboard-header">
-
-    <div>
-      <h1>My Travel Dashboard</h1>
-      <p id="dashboardGreeting">
-        Your Omora Travels account preview
-      </p>
     </div>
-
-    <button type="button"
-            class="btn btn-outline"
-            id="logoutButton">
-      Log out
-    </button>
-
   </div>
 
-  <div class="dashboard-grid">
+  <script>
+    "use strict";
 
-    <article class="dashboard-card">
-      <svg class="icon"><use href="#icon-plane"/></svg>
-      <h3>My Bookings</h3>
-      <p>
-        Your upcoming flight reservations will appear here
-        when your booking system is connected.
-      </p>
-    </article>
+    /*
+     * OMORA TRAVELS CONFIGURATION
+     *
+     * Replace these values with your business
+     * contact details before going live.
+     *
+     * Use your existing six photographs with names:
+     * /images/slide1.jpg through /images/slide6.jpg
+     */
 
-    <article class="dashboard-card">
-      <svg class="icon"><use href="#icon-history"/></svg>
-      <h3>Flight History</h3>
-      <p>
-        Past completed journeys will be shown here once
-        real booking data is available.
-      </p>
-    </article>
+    const CONFIG = {
+      email: "",
+      whatsappNumber: "",
+      photos: [
+        "/images/slide1.jpg",
+        "/images/slide2.jpg",
+        "/images/slide3.jpg",
+        "/images/slide4.jpg",
+        "/images/slide5.jpg",
+        "/images/slide6.jpg"
+      ]
+    };
 
-    <article class="dashboard-card">
-      <svg class="icon"><use href="#icon-ticket"/></svg>
-      <h3>Tickets & Invoices</h3>
-      <p>
-        Download issued tickets and invoices from confirmed
-        bookings when integrated.
-      </p>
-    </article>
+    const $ = id => document.getElementById(id);
 
-    <article class="dashboard-card">
-      <svg class="icon"><use href="#icon-bell"/></svg>
-      <h3>Notifications</h3>
-      <p>
-        Booking and travel alerts will appear once the
-        live notification service is enabled.
-      </p>
-    </article>
+    $("year").textContent = new Date().getFullYear();
 
-    <article class="dashboard-card">
-      <svg class="icon"><use href="#icon-users"/></svg>
-      <h3>Saved Travellers</h3>
-      <p>
-        Store passenger profiles securely after account
-        services are integrated.
-      </p>
-    </article>
+    // Mobile navigation
 
-    <article class="dashboard-card">
-      <svg class="icon"><use href="#icon-settings"/></svg>
-      <h3>Profile & Settings</h3>
-      <p>
-        Account profile editing will be added with
-        secure authentication.
-      </p>
-    </article>
+    const menuButton = $("menuButton");
+    const navigation = $("navigation");
 
-    <article class="dashboard-card wide">
-
-      <h3>Account preview</h3>
-
-      <p>
-        This dashboard is a design demonstration.
-        The email entered is not authenticated.
-        No real bookings or personal account records
-        are stored or retrieved from a server.
-      </p>
-
-    </article>
-
-  </div>
-
-</section>
-
-<!-- FOOTER -->
-
-<footer class="footer" id="contact">
-
-  <div class="container footer-content">
-
-    <div>
-      <strong>OMORA TRAVELS</strong>
-      <p>Your Journey, Our Priority</p>
-    </div>
-
-    <p>
-      Flight booking and customer account integrations
-      are under development.
-    </p>
-
-  </div>
-
-</footer>
-
-<!-- LOGIN MODAL -->
-
-<div class="modal-overlay" id="loginModal">
-
-  <div class="modal"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="loginTitle">
-
-    <button type="button"
-            class="modal-close"
-            id="closeLogin"
-            aria-label="Close dialog">
-      &times;
-    </button>
-
-    <h2 id="loginTitle">
-      Welcome to Omora Travels
-    </h2>
-
-    <p>
-      Preview your personal travel dashboard.
-    </p>
-
-    <form id="loginForm">
-
-      <label for="loginEmail">
-        Email address
-      </label>
-
-      <input type="email"
-             id="loginEmail"
-             autocomplete="email"
-             placeholder="you@example.com"
-             required>
-
-      <button type="submit" class="btn btn-primary">
-        Continue to Dashboard
-      </button>
-
-    </form>
-
-    <div class="notice">
-      Demo access only. This is not real login or sign-up.
-      Do not enter passwords or sensitive information.
-    </div>
-
-  </div>
-
-</div>
-
-<!-- FLIGHT SEARCH PREVIEW MODAL -->
-
-<div class="modal-overlay" id="infoModal">
-
-  <div class="modal"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="infoTitle">
-
-    <button type="button"
-            class="modal-close"
-            id="closeInfo"
-            aria-label="Close dialog">
-      &times;
-    </button>
-
-    <h2 id="infoTitle">
-      Search preview
-    </h2>
-
-    <p id="infoText"></p>
-
-    <div class="notice">
-      No live airline API is connected. This preview
-      does not retrieve fares or create a booking.
-    </div>
-
-    <button type="button"
-            class="btn btn-primary"
-            id="closeInfoButton">
-      Got it
-    </button>
-
-  </div>
-
-</div>
-
-<!-- JAVASCRIPT -->
-
-<script>
-(function () {
-  "use strict";
-
-  const get = (id) => document.getElementById(id);
-
-  const today = new Date();
-
-  function formatDate(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-  }
-
-  const tomorrow = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate() + 1
-  );
-
-  get("depart").min = formatDate(today);
-  get("depart").value = formatDate(tomorrow);
-
-  get("returnDate").min = get("depart").value;
-
-  let selectedTrip = "oneway";
-  let selectedFare = "regular";
-
-  /* TRIP TYPE */
-
-  const tripButtons = document.querySelectorAll("[data-trip]");
-
-  function updateTripType(type) {
-    selectedTrip = type;
-
-    tripButtons.forEach((button) => {
-      const active = button.dataset.trip === type;
-
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
+    menuButton.addEventListener("click", () => {
+      const open = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
     });
 
-    const roundTrip = type === "roundtrip";
-
-    const returnInput = get("returnDate");
-
-    returnInput.disabled = !roundTrip;
-    returnInput.required = roundTrip;
-
-    get("returnField").classList.toggle(
-      "disabled-field",
-      !roundTrip
-    );
-
-    if (!roundTrip) {
-      returnInput.value = "";
-    } else if (!returnInput.value) {
-      const departure = new Date(
-        get("depart").value + "T12:00:00"
-      );
-
-      departure.setDate(departure.getDate() + 1);
-
-      returnInput.value = formatDate(departure);
-    }
-  }
-
-  tripButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      updateTripType(button.dataset.trip);
-    });
-  });
-
-  /* DATE VALIDATION */
-
-  get("depart").addEventListener("change", () => {
-    const departure = get("depart").value;
-    const returnInput = get("returnDate");
-
-    returnInput.min = departure;
-
-    if (returnInput.value && returnInput.value < departure) {
-      returnInput.value = departure;
-    }
-  });
-
-  /* SPECIAL FARES */
-
-  const fareDescriptions = {
-    regular:
-      "Regular fare selected. Airline-specific fares and eligibility are subject to availability.",
-
-    student:
-      "Student fare selected. A valid student ID and airline-specific eligibility requirements may apply.",
-
-    senior:
-      "Senior Citizen fare selected. Age proof and airline-specific eligibility requirements may apply.",
-
-    armed:
-      "Armed Forces fare selected. Valid service identification and airline rules may apply."
-  };
-
-  const fareButtons = document.querySelectorAll("[data-fare]");
-
-  fareButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      selectedFare = button.dataset.fare;
-
-      fareButtons.forEach((item) => {
-        const active = item === button;
-
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-pressed", String(active));
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
       });
-
-      get("fareNote").textContent =
-        fareDescriptions[selectedFare];
     });
-  });
 
-  /* MODAL FUNCTIONS */
+    // Date validation
 
-  function openModal(id) {
-    get(id).classList.add("show");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeModal(id) {
-    get(id).classList.remove("show");
-
-    const anyModalOpen = document.querySelector(
-      ".modal-overlay.show"
+    const departure = $("departure");
+    const returnDate = $("returnDate");
+    const tripRadios = document.querySelectorAll(
+      'input[name="trip"]'
     );
 
-    if (!anyModalOpen) {
-      document.body.style.overflow = "";
+    const today = new Date();
+    const localToday = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    departure.min = localToday;
+    returnDate.min = localToday;
+
+    const currentTrip = () =>
+      document.querySelector('input[name="trip"]:checked').value;
+
+    function updateTripMode() {
+      const roundTrip = currentTrip() === "roundtrip";
+      returnDate.disabled = !roundTrip;
+      returnDate.required = roundTrip;
+
+      if (!roundTrip) {
+        returnDate.value = "";
+      }
+
+      updateReturnMinimum();
     }
-  }
 
-  get("closeLogin").addEventListener("click", () => {
-    closeModal("loginModal");
-  });
+    function updateReturnMinimum() {
+      returnDate.min = departure.value || localToday;
 
-  get("closeInfo").addEventListener("click", () => {
-    closeModal("infoModal");
-  });
+      if (returnDate.value &&
+          returnDate.value < returnDate.min) {
+        returnDate.value = "";
+      }
+    }
 
-  get("closeInfoButton").addEventListener("click", () => {
-    closeModal("infoModal");
-  });
+    tripRadios.forEach(radio => {
+      radio.addEventListener("change", updateTripMode);
+    });
 
-  ["loginModal", "infoModal"].forEach((id) => {
-    get(id).addEventListener("click", (event) => {
-      if (event.target === get(id)) {
-        closeModal(id);
+    departure.addEventListener("change", updateReturnMinimum);
+
+    // Accessible modal
+
+    const backdrop = $("modalBackdrop");
+    let previousFocus = null;
+
+    function openModal(title, content) {
+      previousFocus = document.activeElement;
+      $("modalTitle").textContent = title;
+      $("modalContent").replaceChildren(content);
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      $("modalClose").focus();
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+      if (previousFocus) previousFocus.focus();
+    }
+
+    $("modalClose").addEventListener("click", closeModal);
+
+    backdrop.addEventListener("click", event => {
+      if (event.target === backdrop) closeModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (!backdrop.classList.contains("open")) return;
+
+      if (event.key === "Escape") {
+        closeModal();
+      }
+
+      if (event.key === "Tab") {
+        const focusable = Array.from(
+          backdrop.querySelectorAll(
+            'button:not(:disabled), a[href], input:not(:disabled)'
+          )
+        );
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey &&
+                   document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
-  });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeModal("loginModal");
-      closeModal("infoModal");
-    }
-  });
-
-  /* FLIGHT SEARCH */
-
-  get("flightForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const from = get("from").value.trim();
-    const to = get("to").value.trim();
-
-    if (!from || !to) {
-      return;
+    function makeElement(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
     }
 
-    if (from.toLowerCase() === to.toLowerCase()) {
-      get("infoTitle").textContent =
-        "Choose different airports";
-
-      get("infoText").textContent =
-        "Your origin and destination cannot be the same.";
-
-      openModal("infoModal");
-      return;
+    function makeButton(label, onClick, variant = "btn-primary") {
+      const button = makeElement("button", label, "btn " + variant);
+      button.type = "button";
+      button.addEventListener("click", onClick);
+      return button;
     }
 
-    const departure = get("depart").value;
-    const returnDate = get("returnDate").value;
-
-    const tripLabel =
-      selectedTrip === "roundtrip" ? "Round Trip" : "One Way";
-
-    const travellerLabel =
-      get("travellers").selectedOptions[0].textContent;
-
-    const fareLabel =
-      selectedFare.charAt(0).toUpperCase() +
-      selectedFare.slice(1);
-
-    let summary =
-      `${from.toUpperCase()} to ${to.toUpperCase()} · ` +
-      `${tripLabel} · Departure: ${departure}`;
-
-    if (selectedTrip === "roundtrip") {
-      summary += ` · Return: ${returnDate}`;
+    function makeParagraph(text) {
+      return makeElement("p", text);
     }
 
-    summary += ` · ${travellerLabel} · ${fareLabel} fare`;
+    // Contact actions
 
-    get("infoTitle").textContent =
-      "Your flight search preview";
-
-    get("infoText").textContent = summary;
-
-    openModal("infoModal");
-  });
-
-  /* CUSTOMER ACCOUNT DEMO */
-
-  function getDemoAccount() {
-    try {
-      return sessionStorage.getItem("omora-demo-email");
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function saveDemoAccount(email) {
-    try {
-      sessionStorage.setItem("omora-demo-email", email);
-    } catch (error) {
-      // Continue showing the demo for this page session.
-    }
-  }
-
-  function clearDemoAccount() {
-    try {
-      sessionStorage.removeItem("omora-demo-email");
-    } catch (error) {
-      // Storage may be disabled in the browser.
-    }
-  }
-
-  function showDashboard(email) {
-    get("mainSite").classList.add("hidden");
-
-    get("dashboard").classList.add("show");
-
-    get("dashboardGreeting").textContent =
-      `Preview account: ${email}`;
-
-    get("accountButtonText").textContent =
-      "My Account";
-
-    window.scrollTo(0, 0);
-  }
-
-  function showHome() {
-    get("dashboard").classList.remove("show");
-
-    get("mainSite").classList.remove("hidden");
-
-    window.scrollTo(0, 0);
-  }
-
-  get("accountButton").addEventListener("click", () => {
-    const email = getDemoAccount();
-
-    if (email) {
-      showDashboard(email);
-    } else {
-      openModal("loginModal");
-    }
-  });
-
-  get("loginForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const email = get("loginEmail").value.trim();
-
-    if (!email) {
-      return;
+    function hasEmail() {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONFIG.email);
     }
 
-    saveDemoAccount(email);
+    function hasWhatsApp() {
+      return /^\d{10,15}$/.test(CONFIG.whatsappNumber);
+    }
 
-    closeModal("loginModal");
+    function sendEmail(subject, body) {
+      if (!hasEmail()) return false;
 
-    showDashboard(email);
-  });
+      const url = "mailto:" + CONFIG.email +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
 
-  get("backHome").addEventListener("click", (event) => {
-    event.preventDefault();
-    showHome();
-  });
+      window.location.href = url;
+      return true;
+    }
 
-  get("brandLink").addEventListener("click", () => {
-    showHome();
-  });
+    function sendWhatsApp(message) {
+      if (!hasWhatsApp()) return false;
 
-  get("logoutButton").addEventListener("click", () => {
-    clearDemoAccount();
+      const url = "https://wa.me/" + CONFIG.whatsappNumber +
+        "?text=" + encodeURIComponent(message);
 
-    get("accountButtonText").textContent =
-      "Log in / Sign up";
+      window.open(url, "_blank", "noopener,noreferrer");
+      return true;
+    }
 
-    get("loginEmail").value = "";
+    function showContact() {
+      const content = document.createElement("div");
 
-    showHome();
-  });
+      content.append(
+        makeParagraph(
+          "Contact Omora Travels for flight enquiries and travel assistance."
+        )
+      );
 
-  if (getDemoAccount()) {
-    get("accountButtonText").textContent = "My Account";
-  }
+      const actions = makeElement("div", undefined, "modal-actions");
 
-})();
-</script>
+      if (hasWhatsApp()) {
+        actions.append(
+          makeButton("WhatsApp Support", () => {
+            sendWhatsApp(
+              "Hello Omora Travels, I need assistance with travel."
+            );
+          })
+        );
+      }
+
+      if (hasEmail()) {
+        actions.append(
+          makeButton("Email Support", () => {
+            sendEmail(
+              "Travel Assistance - Omora Travels",
+              "Hello Omora Travels,\n\nI need assistance with my travel."
+            );
+          }, "btn-outline")
+        );
+      }
+
+      if (!hasWhatsApp() && !hasEmail()) {
+        content.append(
+          makeParagraph(
+            "Contact details are being configured. " +
+            "Please check back after they are published."
+          )
+        );
+      }
+
+      content.append(actions);
+      openModal("Contact Omora Travels", content);
+    }
+
+    $("supportButton").addEventListener("click", showContact);
+
+    // Flight enquiry
+
+    const formError = $("formError");
+
+    $("flightForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      formError.hidden = true;
+      formError.textContent = "";
+
+      const from = $("from").value.trim();
+      const to = $("to").value.trim();
+      const date = departure.value;
+      const ret = returnDate.value;
+      const trip = currentTrip();
+
+      if (!from || !to || !date) {
+        formError.textContent = "Please complete your flight details.";
+        formError.hidden = false;
+        return;
+      }
+
+      if (from.toLowerCase() === to.toLowerCase()) {
+        formError.textContent =
+          "Departure and destination must be different.";
+        formError.hidden = false;
+        return;
+      }
+
+      if (date < localToday) {
+        formError.textContent =
+          "Please select a future departure date.";
+        formError.hidden = false;
+        return;
+      }
+
+      if (trip === "roundtrip" && (!ret || ret < date)) {
+        formError.textContent =
+          "Choose a valid return date.";
+        formError.hidden = false;
+        return;
+      }
+
+      const fare = document.querySelector(
+        'input[name="fare"]:checked'
+      ).value;
+
+      const details = [
+        "From: " + from,
+        "To: " + to,
+        "Trip: " + (trip === "roundtrip" ? "Round Trip" : "One Way"),
+        "Departure: " + date,
+        "Return: " + (trip === "roundtrip" ? ret : "Not applicable"),
+        "Travellers: " + $("travellers").value,
+        "Class: " + $("travelClass").value,
+        "Fare preference: " + fare
+      ];
+
+      const summary = document.createElement("div");
+
+      summary.append(
+        makeParagraph(
+          "Your flight preferences are ready. " +
+          "This is an enquiry, not a confirmed booking."
+        )
+      );
+
+      const summaryBox = makeElement(
+        "div", undefined, "itinerary-summary"
+      );
+
+      details.forEach(line => {
+        summaryBox.append(makeParagraph(line));
+      });
+
+      summary.append(summaryBox);
+
+      summary.append(
+        makeParagraph(
+          "Prices, baggage allowance and ticket conditions " +
+          "must be confirmed with the travel supplier."
+        )
+      );
+
+      const actions = makeElement("div", undefined, "modal-actions");
+
+      const message =
+        "Hello Omora Travels,\n\n" +
+        "I would like flight assistance:\n\n" +
+        details.join("\n") +
+        "\n\nPlease share available options and the total fare.";
+
+      if (hasWhatsApp()) {
+        actions.append(
+          makeButton("Send via WhatsApp", () => {
+            sendWhatsApp(message);
+          })
+        );
+      }
+
+      if (hasEmail()) {
+        actions.append(
+          makeButton("Send via Email", () => {
+            sendEmail("Flight Enquiry - Omora Travels", message);
+          }, "btn-outline")
+        );
+      }
+
+      if (!hasWhatsApp() && !hasEmail()) {
+        actions.append(
+          makeButton("Copy Enquiry", async () => {
+            try {
+              await navigator.clipboard.writeText(message);
+              alert("Enquiry copied.");
+            } catch {
+              alert("Copy unavailable. Please copy your trip details manually.");
+            }
+          })
+        );
+
+        summary.append(
+          makeParagraph(
+            "Business contact information has not been configured yet."
+          )
+        );
+      }
+
+      summary.append(actions);
+
+      summary.append(
+        makeParagraph(
+          "No booking or payment has been processed."
+        )
+      );
+
+      openModal("Your Flight Enquiry", summary);
+    });
+
+    // Customer account preview
+
+    const dashboardContent = {
+      upcoming: {
+        title: "Upcoming Trips",
+        text: "Confirmed upcoming journeys will appear here after the booking and account systems are integrated."
+      },
+      history: {
+        title: "Booking History",
+        text: "Customers will be able to review previous journeys and booking records securely."
+      },
+      documents: {
+        title: "Tickets & Invoices",
+        text: "Downloadable tickets and invoices will be available for eligible, confirmed bookings."
+      },
+      profile: {
+        title: "Your Profile",
+        text: "Customers will be able to manage their personal details through secure account settings."
+      }
+    };
+
+    document.querySelectorAll(".dashboard-tab").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".dashboard-tab")
+          .forEach(tab => tab.classList.remove("active"));
+
+        button.classList.add("active");
+
+        const data = dashboardContent[button.dataset.panel];
+        const panel = $("dashboardPanel");
+
+        panel.replaceChildren(
+          makeElement("h3", data.title),
+          makeParagraph(data.text)
+        );
+      });
+    });
+
+    function showAccount() {
+      const content = document.createElement("div");
+
+      content.append(
+        makeParagraph(
+          "The Omora customer account experience is in development."
+        ),
+        makeParagraph(
+          "Planned features include booking history, upcoming trips, " +
+          "tickets, invoices, profile settings and booking notifications."
+        ),
+        makeParagraph(
+          "Secure login requires authentication, a private database " +
+          "and integration with the booking system."
+        )
+      );
+
+      const link = makeElement(
+        "button", "View Dashboard Preview", "btn btn-primary"
+      );
+
+      link.addEventListener("click", () => {
+        closeModal();
+        $("account").scrollIntoView({ behavior: "smooth" });
+      });
+
+      content.append(link);
+
+      openModal("Omora Customer Account", content);
+    }
+
+    [
+      "accountButton",
+      "accountPreviewButton",
+      "footerAccount"
+    ].forEach(id => {
+      $(id).addEventListener("click", showAccount);
+    });
+
+    // Policy previews
+
+    const policies = {
+      privacy: {
+        title: "Privacy Policy",
+        paragraphs: [
+          "Omora Travels respects customer privacy. This is a preliminary policy notice for the demonstration website.",
+          "Flight enquiry information is processed in the browser. If a customer chooses WhatsApp or email, their enquiry is passed to that selected service.",
+          "This website currently does not operate a customer-account database or payment processing system.",
+          "Before public launch, the final Privacy Policy must disclose the business contact, data collected, purposes, service providers, retention, security practices and applicable customer rights."
+        ]
+      },
+      terms: {
+        title: "Terms & Conditions",
+        paragraphs: [
+          "This website currently provides flight enquiry functionality only. An enquiry does not constitute a reservation or confirmed ticket.",
+          "Flight fares, seat availability, taxes, baggage allowance and other conditions are determined by the relevant supplier.",
+          "Special fare categories may require supporting documents and are subject to airline eligibility requirements.",
+          "Final contractual terms, agency fees, payment conditions and responsibilities must be published before accepting bookings."
+        ]
+      },
+      refund: {
+        title: "Cancellation & Refunds",
+        paragraphs: [
+          "Cancellation, rescheduling and refund eligibility depend on the fare purchased, airline rules and applicable law.",
+          "Some fares may be non-refundable and changes may involve airline or agency charges.",
+          "Refund processing and timelines must be clearly stated at the time of an actual booking.",
+          "This is a preliminary notice. A complete cancellation and refund policy must be finalised before payments are accepted."
+        ]
+      }
+    };
+
+    document.querySelectorAll("[data-policy]").forEach(button => {
+      button.addEventListener("click", () => {
+        const policy = policies[button.dataset.policy];
+        const content = document.createElement("div");
+
+        policy.paragraphs.forEach(text => {
+          content.append(makeParagraph(text));
+        });
+
+        content.append(
+          makeParagraph(
+            "Draft notice: review and replace this text before launch."
+          )
+        );
+
+        openModal(policy.title, content);
+      });
+    });
+
+    // Scenic image slideshow
+    // Loads only images that exist, and otherwise retains
+    // the gradient background.
+
+    async function loadPhoto(url) {
+      return new Promise(resolve => {
+        const img = new Image();
+
+        img.onload = () => resolve(url);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function startSlideshow() {
+      const results = await Promise.all(
+        CONFIG.photos.map(loadPhoto)
+      );
+
+      const available = results.filter(Boolean);
+      if (!available.length) return;
+
+      let index = 0;
+      let active = $("photoA");
+      let inactive = $("photoB");
+
+      active.style.backgroundImage = `url("${available[0]}")`;
+      active.classList.add("visible");
+
+      if (available.length === 1) return;
+
+      setInterval(() => {
+        index = (index + 1) % available.length;
+
+        inactive.style.backgroundImage =
+          `url("${available[index]}")`;
+
+        inactive.classList.add("visible");
+        active.classList.remove("visible");
+
+        const previous = active;
+        active = inactive;
+        inactive = previous;
+      }, 6000);
+    }
+
+    startSlideshow();
+
+  </script>
 
 </body>
 </html>
