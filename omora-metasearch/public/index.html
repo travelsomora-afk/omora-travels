@@ -3002,5 +3002,98 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MDEpSePYUSUIDrRXNmJa4Q_BOpoKDEx
       }
     });
   </script>
+  
+<style>
+#logoutButton {
+  position: static !important;
+  width: auto !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  color: #b42323 !important;
+  border: 1px solid #e5d5d5 !important;
+  border-radius: 9px !important;
+  background: #ffffff !important;
+  white-space: nowrap;
+}
+
+#logoutButton[hidden] {
+  display: none !important;
+}
+
+.nav-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.logout-icon {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #logoutButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px !important;
+    padding: 8px !important;
+  }
+
+  .logout-text {
+    display: none;
+  }
+
+  .logout-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+}
+</style>
+
+<script>
+(function () {
+  const logout = document.getElementById("logoutButton");
+  const account = document.getElementById("accountButton");
+
+  if (!logout || !account) return;
+
+  logout.setAttribute("aria-label", "Log Out");
+  logout.title = "Log Out";
+
+  logout.innerHTML = `
+    <svg class="logout-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M10 17l5-5-5-5"/>
+      <path d="M15 12H3"/>
+      <path d="M14 3h5a2 2 0 0 1 2 2v14
+      a2 2 0 0 1-2 2h-5"/>
+    </svg>
+    <span class="logout-text">Log Out</span>
+  `;
+
+  account.after(logout);
+
+  function syncLogout() {
+    logout.hidden =
+      account.textContent.trim() !== "My Account";
+  }
+
+  new MutationObserver(syncLogout).observe(account, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+
+  syncLogout();
+})();
+</script>
+
 </body>
 </html>
