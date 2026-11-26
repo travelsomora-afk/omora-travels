@@ -967,6 +967,457 @@
         padding: 10px;
       }
     }
+    /* OMORA TRAVELS — MOBILE UI FIX */
+
+@media (max-width: 760px) {
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    width: 100%;
+    margin: 0;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .container {
+    width: calc(100% - 28px) !important;
+    max-width: 100% !important;
+    margin-inline: auto;
+  }
+
+  /* MOBILE HEADER */
+
+  .topline {
+    font-size: 8px !important;
+    letter-spacing: 0.5px !important;
+    padding: 7px 8px !important;
+    text-align: center;
+  }
+
+  .nav-wrap {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    min-height: 65px !important;
+    gap: 6px !important;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 7px !important;
+  }
+
+  .brand img {
+    width: 40px !important;
+    height: 40px !important;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .brand strong {
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  .brand small {
+    font-size: 7px !important;
+    letter-spacing: 0 !important;
+  }
+
+  .nav-actions {
+    display: flex !important;
+    align-items: center;
+    gap: 5px !important;
+    flex-shrink: 0;
+  }
+
+  #accountButton {
+    font-size: 11px !important;
+    padding: 8px !important;
+    min-height: 40px;
+    white-space: nowrap;
+    border-radius: 8px;
+  }
+
+  .menu-btn {
+    display: block !important;
+    width: 44px;
+    height: 44px;
+    padding: 0 !important;
+  }
+
+  .nav-links {
+    top: 100% !important;
+    width: 100%;
+    z-index: 1000;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  /* HERO SECTION */
+
+  .hero {
+    padding: 32px 0 35px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 42px) !important;
+    line-height: 1.13 !important;
+    letter-spacing: -1px !important;
+    margin: 12px 0 !important;
+  }
+
+  .hero-intro {
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+    margin-bottom: 22px !important;
+  }
+
+  .hero .eyebrow {
+    font-size: 10px !important;
+  }
+
+  /* FLIGHT SEARCH CARD */
+
+  .search-box {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 15px !important;
+    border-radius: 18px !important;
+    margin: 0 !important;
+  }
+
+  #flightForm {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-top {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin-bottom: 15px !important;
+  }
+
+  .trip-choice {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .trip-choice label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-size: 12px !important;
+    padding: 8px !important;
+    white-space: nowrap;
+  }
+
+  .search-top .tag {
+    white-space: normal !important;
+    font-size: 10px !important;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  /* FLIGHT INPUT ALIGNMENT */
+
+  .search-grid {
+    display: grid !important;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .search-grid .field {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 11px !important;
+    border-radius: 11px !important;
+  }
+
+  .search-grid .field:nth-child(1),
+  .search-grid .field:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .field label {
+    font-size: 11px !important;
+  }
+
+  .field input,
+  .field select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    font-size: 16px !important;
+    min-height: 32px;
+  }
+
+  input[type="date"] {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* SPECIAL FARES */
+
+  .fare-title {
+    font-size: 12px !important;
+    margin-top: 18px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .fare-options {
+    display: grid !important;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .fare-options label {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px !important;
+    min-width: 0 !important;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px !important;
+    font-size: 11px !important;
+    white-space: normal !important;
+  }
+
+  .fare-options label span {
+    font-size: 11px !important;
+    line-height: 1.3;
+  }
+
+  .fare-options input {
+    flex-shrink: 0;
+  }
+
+  /* SEARCH BUTTON */
+
+  .search-bottom {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .search-bottom .btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 50px !important;
+    border-radius: 11px !important;
+    font-size: 15px !important;
+    text-align: center;
+  }
+
+  .search-bottom small {
+    font-size: 10px !important;
+    text-align: center;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+
+  /* DESTINATIONS */
+
+  section.content {
+    padding: 38px 0 !important;
+  }
+
+  .section-head {
+    margin-bottom: 22px !important;
+  }
+
+  .section-head h2 {
+    font-size: 26px !important;
+    line-height: 1.2 !important;
+  }
+
+  .section-head p {
+    font-size: 13px !important;
+    line-height: 1.6;
+  }
+
+  .destination-grid {
+    display: grid !important;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .destination-card {
+    position: relative;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 185px !important;
+    border-radius: 13px !important;
+    overflow: hidden;
+  }
+
+  .destination-card img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+
+  .destination-caption {
+    left: 12px !important;
+    right: 10px !important;
+    bottom: 13px !important;
+    text-align: left !important;
+  }
+
+  .destination-caption strong {
+    font-size: 19px !important;
+    overflow-wrap: anywhere;
+  }
+
+  .destination-caption small {
+    font-size: 10px !important;
+  }
+
+  /* SERVICES AND CUSTOMER ACCOUNT */
+
+  .features,
+  .account-grid,
+  .about-grid,
+  .profile-grid {
+    display: grid !important;
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  .feature {
+    padding: 20px !important;
+  }
+
+  .account-benefit {
+    font-size: 13px !important;
+    line-height: 1.5;
+  }
+
+  .contact-band {
+    padding: 23px !important;
+    border-radius: 15px !important;
+  }
+
+  /* LOGIN AND SIGNUP POPUPS */
+
+  .modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 20px !important;
+    border-radius: 17px !important;
+  }
+
+  .auth-form input,
+  .auth-form select {
+    font-size: 16px !important;
+    max-width: 100%;
+    min-height: 44px;
+  }
+
+  .auth-tabs {
+    width: 100%;
+  }
+
+  .auth-tabs button {
+    min-width: 0;
+    font-size: 12px !important;
+  }
+
+  .action-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .action-row .btn {
+    width: 100% !important;
+    min-height: 44px;
+  }
+
+  /* FOOTER */
+
+  .footer-grid {
+    display: grid !important;
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+    gap: 25px !important;
+  }
+
+  footer {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* EXTRA SMALL MOBILE SCREENS */
+
+@media (max-width: 360px) {
+
+  .brand small {
+    display: none;
+  }
+
+  .brand img {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .brand strong {
+    font-size: 10px !important;
+  }
+
+  #accountButton {
+    font-size: 10px !important;
+  }
+
+  .search-box {
+    padding: 12px !important;
+  }
+
+  .search-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .destination-card {
+    height: 160px !important;
+  }
+
+  .destination-caption strong {
+    font-size: 16px !important;
+  }
+}
   </style>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
