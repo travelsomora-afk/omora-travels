@@ -1725,3 +1725,435 @@ footer .brand img {
     font-size: 15px;
   }
 }
+
+/* ======================================
+   OMORA TRAVELS - MOBILE APP UI
+   ====================================== */
+
+@media screen and (max-width: 768px) {
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    background: #f7f8fc;
+    font-family: -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  .topline {
+    display: none !important;
+  }
+
+  header {
+    background: #ffffff !important;
+    box-shadow: 0 1px 8px #00000008;
+  }
+
+  .container, .wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  .nav-wrap {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 68px;
+    gap: 8px;
+  }
+
+  .brand {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    color: #081a33 !important;
+  }
+
+  .brand img {
+    width: 40px !important;
+    height: 40px !important;
+    object-fit: contain;
+  }
+
+  .brand strong {
+    font-size: 13px !important;
+    color: #081a33;
+  }
+
+  .brand small {
+    font-size: 8px !important;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #accountButton {
+    border-radius: 9px !important;
+    font-size: 11px !important;
+    padding: 9px !important;
+    color: #0759ef !important;
+    border-color: #d6e3ff !important;
+  }
+
+  /* FLIGHT SEARCH BACKGROUND */
+
+  .hero {
+    background: #f7f8fc !important;
+    min-height: auto !important;
+    padding: 18px 0 24px !important;
+  }
+
+  .hero-slide,
+  .hero-slideshow,
+  .hero .eyebrow,
+  .hero-intro,
+  .hero-copy,
+  .hero-points,
+  .hero h1,
+  .hero::before,
+  .hero::after {
+    display: none !important;
+  }
+
+  .hero-grid {
+    display: block !important;
+  }
+
+  .search-box,
+  .search-card,
+  .om-form {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .search-box::before,
+  .search-card::before {
+    content: "Flight Search";
+    display: block;
+    text-align: center;
+    color: #081a33;
+    font-weight: 800;
+    font-size: 24px;
+    margin: 4px 0 20px;
+  }
+
+  .card-top {
+    display: none !important;
+  }
+
+  .search-top {
+    display: block !important;
+    margin-bottom: 14px !important;
+  }
+
+  .search-top .tag {
+    display: none !important;
+  }
+
+  /* TRIP TYPE TABS */
+
+  .trip-choice,
+  .trip-toggle,
+  .om-trip {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    width: 100%;
+    gap: 3px !important;
+    background: #e9edf4;
+    padding: 4px;
+    border: 1px solid #e1e5ed;
+    border-radius: 12px;
+    margin-bottom: 14px !important;
+  }
+
+  .trip-choice label,
+  .trip-toggle label,
+  .om-trip label {
+    position: relative;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 11px 5px !important;
+    min-height: 42px;
+    border-radius: 9px;
+    font-size: 13px !important;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #445168;
+    cursor: pointer;
+  }
+
+  .trip-choice input,
+  .trip-toggle input,
+  .om-trip input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .trip-choice label:has(input:checked),
+  .trip-toggle label:has(input:checked),
+  .om-trip label:has(input:checked) {
+    background: linear-gradient(
+      135deg, #1579ff, #0645d9
+    );
+    color: #ffffff !important;
+    box-shadow: 0 3px 8px #0645d926;
+  }
+
+  /* TWO COLUMN SEARCH GRID */
+
+  .search-grid,
+  .fields,
+  .om-fields {
+    display: grid !important;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    position: relative;
+    align-items: stretch;
+  }
+
+  .search-grid > *,
+  .fields > *,
+  .om-fields > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .search-grid .field,
+  .fields .field,
+  .om-fields .field {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0 !important;
+    min-height: 86px !important;
+    padding: 12px !important;
+    gap: 7px !important;
+    background: #ffffff !important;
+    border: 1px solid #dce2eb !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 5px #081a3305;
+  }
+
+  .field label,
+  .field > span {
+    color: #647084 !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+  }
+
+  .field input,
+  .field select {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 27px;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: #081a33 !important;
+    font-size: 16px !important;
+    font-weight: 750 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-family: inherit;
+  }
+
+  .field input::placeholder {
+    color: #7d8798;
+    font-weight: 500;
+    font-size: 13px;
+  }
+
+  .field input[type="date"] {
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 0 !important;
+    text-align: left;
+  }
+
+  .field small {
+    display: block;
+    color: #748095 !important;
+    font-size: 10px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .field:focus-within {
+    border-color: #1769ee !important;
+    box-shadow: 0 0 0 2px #1769ee15;
+  }
+
+  .field:has(#returnDate:disabled) {
+    background: #edf4ff !important;
+  }
+
+  /* SPECIAL FARES */
+
+  .special-fares,
+  .fare-options,
+  .fare-row,
+  .om-fares {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 9px !important;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 5px 0 9px;
+  }
+
+  .special-fares::-webkit-scrollbar,
+  .fare-options::-webkit-scrollbar,
+  .fare-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .special-fares label,
+  .fare-options label,
+  .fare-row label,
+  .om-fares label {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 108px;
+    min-height: 50px;
+    padding: 12px !important;
+    background: #ffffff;
+    border: 1px solid #dce2eb;
+    border-radius: 11px;
+    font-size: 12px !important;
+    font-weight: 600;
+    color: #17233b;
+  }
+
+  .fare-options label:has(input:checked),
+  .special-fares label:has(input:checked),
+  .fare-row label:has(input:checked) {
+    background: #eaf2ff !important;
+    border-color: #1769ee !important;
+    color: #0759ef !important;
+  }
+
+  /* SEARCH FLIGHTS BUTTON */
+
+  #flightForm button[type="submit"],
+  #searchForm button[type="submit"],
+  .search-btn {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    width: 100% !important;
+    min-height: 55px !important;
+    margin-top: 16px !important;
+    padding: 15px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    background: linear-gradient(
+      110deg, #29a5f9, #0865ef, #0746de
+    ) !important;
+    color: #ffffff !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    box-shadow: 0 5px 15px #0759ef25;
+  }
+
+  .form-foot {
+    text-align: center;
+    color: #748095 !important;
+    font-size: 10px !important;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+
+  /* SERVICE CARDS */
+
+  .services-grid,
+  .service-grid {
+    display: grid !important;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .service-card {
+    min-width: 0 !important;
+    padding: 15px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e7ee;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 10px #081a3308;
+  }
+
+  .service-card h3 {
+    font-size: 14px !important;
+  }
+
+  .service-card p {
+    font-size: 11px !important;
+    line-height: 1.5;
+  }
+
+  /* DESTINATION CARDS */
+
+  .destination-grid {
+    display: grid !important;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .destination-card {
+    min-width: 0 !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+  }
+
+  /* PREVENT MOBILE OVERFLOW */
+
+  img {
+    max-width: 100%;
+  }
+
+  button, input, select {
+    touch-action: manipulation;
+  }
+
+  dialog, .modal {
+    max-width: calc(100vw - 24px) !important;
+  }
+
+}
+
+/* END MOBILE APP UI */
