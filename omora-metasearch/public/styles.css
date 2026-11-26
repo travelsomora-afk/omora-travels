@@ -2157,3 +2157,94 @@ footer .brand img {
 }
 
 /* END MOBILE APP UI */
+/* ======================================
+   MOBILE FIX - SPECIAL FARE OCD PROOF
+   ====================================== */
+
+@media screen and (max-width: 768px) {
+
+  /* SPECIAL FARE SECTION TITLE */
+  .fare-options-title,
+  .special-fare-title,
+  .fare-title,
+  .search-box h4,
+  .search-card h4 {
+    margin-bottom: 12px !important;
+  }
+
+  /* SPECIAL FARE OPTIONS CONTAINER */
+  .fare-options,
+  .special-fares,
+  .fare-row,
+  .fare-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    width: 100% !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    margin-top: 10px !important;
+  }
+
+  /* EACH OPTION BOX */
+  .fare-options label,
+  .special-fares label,
+  .fare-row label,
+  .fare-grid label {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 56px !important;
+    padding: 12px 10px !important;
+    margin: 0 !important;
+    border: 1px solid #d7dee8 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: #081a33 !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+  }
+
+  /* hide radio button inside box */
+  .fare-options label input,
+  .special-fares label input,
+  .fare-row label input,
+  .fare-grid label input {
+    position: absolute !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* SELECTED STATE */
+  .fare-options label:has(input:checked),
+  .special-fares label:has(input:checked),
+  .fare-row label:has(input:checked),
+  .fare-grid label:has(input:checked) {
+    background: #fff7ea !important;
+    border: 1.5px solid #c89d56 !important;
+    color: #081a33 !important;
+    box-shadow: 0 0 0 2px rgba(200, 157, 86, 0.12) !important;
+  }
+
+  /* if odd number of options, last one should align nicely */
+  .fare-options label:last-child:nth-child(odd),
+  .special-fares label:last-child:nth-child(odd),
+  .fare-row label:last-child:nth-child(odd),
+  .fare-grid label:last-child:nth-child(odd) {
+    grid-column: 1 / 2 !important;
+  }
+
+  /* BUTTON FULL CLEAN LOOK */
+  .search-btn,
+  #flightForm button[type="submit"] {
+    margin-top: 18px !important;
+  }
+}
