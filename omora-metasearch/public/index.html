@@ -1418,6 +1418,125 @@
     font-size: 16px !important;
   }
 }
+    
+/* FINAL MOBILE ALIGNMENT FIX */
+
+@media (max-width: 768px) {
+
+  .hero {
+    padding: 18px 0 24px !important;
+    background: #f5f7fb !important;
+  }
+
+  .hero-slide {
+    display: none !important;
+  }
+
+  .search-box {
+    width: 100% !important;
+    padding: 14px !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+  }
+
+  .search-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .search-grid > .field {
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    border: 1px solid #dce3ed !important;
+    border-radius: 10px !important;
+    background: #f8f9fc !important;
+  }
+
+  .field label {
+    font-size: 10px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .field input,
+  .field select {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-size: 16px !important;
+  }
+
+  .fare-title {
+    margin: 20px 0 12px !important;
+    font-size: 12px !important;
+  }
+
+  .fare-options {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .fare-options label {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .fare-options span {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 46px !important;
+    padding: 8px !important;
+    margin: 0 !important;
+    border: 1px solid #dce3ed !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+  }
+
+  .fare-options label:last-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  .fare-options input:checked + span {
+    background: #eaf2ff !important;
+    border-color: #1769ed !important;
+    color: #0759df !important;
+  }
+
+  .search-bottom {
+    margin-top: 16px !important;
+  }
+
+  .search-bottom .btn {
+    width: 100% !important;
+    min-height: 52px !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: linear-gradient(
+      110deg, #29a5f9, #0649e8
+    ) !important;
+    color: white !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+  }
+
+}
+
   </style>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
