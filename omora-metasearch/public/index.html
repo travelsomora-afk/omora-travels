@@ -2338,7 +2338,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MDEpSePYUSUIDrRXNmJa4Q_BOpoKDEx
       }
     });
 
-    // LOG OUT
+        // LOG OUT
 
     $("logoutButton").addEventListener("click", async () => {
       if (!authClient) return;
@@ -2353,29 +2353,50 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MDEpSePYUSUIDrRXNmJa4Q_BOpoKDEx
       currentUser = null;
       updateAccountUI();
 
+      history.replaceState(null, "", location.pathname);
+
       $("customer").scrollIntoView({
         behavior: "smooth"
       });
     });
 
-    // REMEMBER LOGIN SESSION + PASSWORD RECOVERY
+    // SECURE SESSION VALIDATION
+
+    async function verifyAccount() {
+      if (!authClient) return false;
+
+      try {
+        const { data, error } = await authClient.auth.getUser();
+
+        currentUser = error ? null : data.user;
+      } catch (error) {
+        currentUser = null;
+      }
+
+      updateAccountUI();
+      return !!currentUser;
+    }
+
+    updateAccountUI();
 
     if (authClient) {
       authClient.auth.onAuthStateChange((event, session) => {
-        currentUser = session?.user || null;
-        updateAccountUI();
 
         if (event === "PASSWORD_RECOVERY") {
           showAuth("newPassword");
+          return;
         }
+
+        if (event === "SIGNED_OUT" || !session) {
+          currentUser = null;
+          updateAccountUI();
+          return;
+        }
+
+        setTimeout(() => verifyAccount(), 0);
       });
 
-      authClient.auth.getSession().then(({ data, error }) => {
-        if (!error) {
-          currentUser = data.session?.user || null;
-          updateAccountUI();
-        }
-      });
+      verifyAccount();
     }
 
     // CLOSE MODALS
