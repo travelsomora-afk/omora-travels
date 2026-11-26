@@ -2263,7 +2263,15 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MDEpSePYUSUIDrRXNmJa4Q_BOpoKDEx
 
       $("dashboardSection").hidden = !currentUser;
 
-      if (!currentUser) return;
+                  if (!currentUser) {
+        $("welcomeTitle").textContent = "";
+        $("customerEmail").textContent = "";
+        $("profileName").value = "";
+        $("profileEmail").value = "";
+        $("profileMessage").textContent = "";
+        $("profileMessage").hidden = true;
+        return;
+      }
 
       const name =
         currentUser.user_metadata?.full_name || "Traveller";
@@ -2277,7 +2285,15 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MDEpSePYUSUIDrRXNmJa4Q_BOpoKDEx
       $("profileEmail").value = currentUser.email || "";
     }
 
-    function openDashboard() {
+        async function openDashboard() {
+      const authenticated = await verifyAccount();
+
+      if (!authenticated) {
+        $("dashboardSection").hidden = true;
+        showAuth("signin");
+        return;
+      }
+
       $("dashboardSection").hidden = false;
       $("dashboardSection").scrollIntoView({
         behavior: "smooth"
